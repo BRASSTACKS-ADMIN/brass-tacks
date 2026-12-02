@@ -1,0 +1,614 @@
+{
+ "updated": "2026-12-02T23:40:17.719Z",
+ "dealers": {
+  "ammo-hero": {
+   "9mm": [
+    "https://ammohero.com/collections/9mm"
+   ],
+   ".45 ACP": [
+    "https://ammohero.com/collections/45-acp"
+   ],
+   ".380 ACP": [
+    "https://ammohero.com/collections/380-auto"
+   ],
+   "10mm": [
+    "https://ammohero.com/collections/10mm"
+   ],
+   ".357 Mag": [
+    "https://ammohero.com/collections/357-mag"
+   ],
+   ".40 S&W": [
+    "https://ammohero.com/collections/40-sw"
+   ],
+   ".38 Special": [
+    "https://ammohero.com/collections/38-special"
+   ],
+   ".44 Mag": [
+    "https://ammohero.com/collections/44-magnum"
+   ],
+   ".32 ACP": [
+    "https://ammohero.com/collections/32-acp"
+   ],
+   ".45 Colt": [
+    "https://ammohero.com/collections/45-colt"
+   ],
+   ".357 SIG": [
+    "https://ammohero.com/collections/357-sig"
+   ],
+   ".30 Super Carry": [
+    "https://ammohero.com/collections/30-super-carry"
+   ],
+   ".45 GAP": [
+    "https://ammohero.com/collections/45-gap-ammo"
+   ],
+   ".454 Casull": [
+    "https://ammohero.com/collections/454-casull"
+   ],
+   ".500 S&W": [
+    "https://ammohero.com/collections/500-sw-mag"
+   ],
+   ".25 ACP": [
+    "https://ammohero.com/collections/25-acp"
+   ]
+  },
+  "ammo-steals": {},
+  "ammo-asap": {
+   "9mm": [
+    "https://ammoasap.com/collections/9mm-ammo"
+   ],
+   ".45 ACP": [
+    "https://ammoasap.com/collections/45-acp-ammo"
+   ],
+   ".380 ACP": [
+    "https://ammoasap.com/collections/380-auto-ammo"
+   ],
+   "10mm": [
+    "https://ammoasap.com/collections/10mm-ammo"
+   ],
+   ".357 Mag": [
+    "https://ammoasap.com/collections/357-mag-ammo"
+   ],
+   ".40 S&W": [
+    "https://ammoasap.com/collections/40-sw-ammo"
+   ],
+   ".38 Special": [
+    "https://ammoasap.com/collections/38-special-ammo"
+   ],
+   ".44 Mag": [
+    "https://ammoasap.com/collections/44-magnum-ammo"
+   ],
+   ".32 ACP": [
+    "https://ammoasap.com/collections/32-acp-ammo"
+   ],
+   ".45 Colt": [
+    "https://ammoasap.com/collections/45-colt-ammo"
+   ],
+   ".357 SIG": [
+    "https://ammoasap.com/collections/357-sig-ammo"
+   ],
+   ".30 Super Carry": [
+    "https://ammoasap.com/collections/30-super-carry"
+   ],
+   ".45 GAP": [
+    "https://ammoasap.com/collections/45-gap"
+   ],
+   ".454 Casull": [
+    "https://ammoasap.com/collections/454-casull-ammo"
+   ],
+   ".500 S&W": [
+    "https://ammoasap.com/collections/500-sw-mag-ammo"
+   ],
+   ".25 ACP": [
+    "https://ammoasap.com/collections/25-acp-ammo"
+   ]
+  },
+  "ammoboard": {},
+  "ammofast": {},
+  "able-ammo": {},
+  "aim-surplus": {},
+  "american-marksman": {},
+  "300-blackout-club": {},
+  "ae-ammo": {},
+  "ammo-supply-warehouse": {},
+  "bangitammo": {},
+  "angelfire-ammunition": {},
+  "alexander-arms": {},
+  "black-butterfly": {},
+  "black-basin": {
+   "9mm": [
+    "https://blackbasin.com/collections/9mm-ammo"
+   ],
+   ".45 ACP": [
+    "https://blackbasin.com/collections/45-acp-ammo"
+   ],
+   ".380 ACP": [
+    "https://blackbasin.com/collections/380-auto-ammo"
+   ],
+   "10mm": [
+    "https://blackbasin.com/collections/10mm-ammo"
+   ],
+   ".357 Mag": [
+    "https://blackbasin.com/collections/357-mag-ammo"
+   ],
+   ".38 Special": [
+    "https://blackbasin.com/collections/38-special-ammo"
+   ],
+   ".44 Mag": [
+    "https://blackbasin.com/collections/44-magnum-ammo"
+   ],
+   ".32 ACP": [
+    "https://blackbasin.com/collections/32-acp-ammo"
+   ],
+   ".45 Colt": [
+    "https://blackbasin.com/collections/45-colt-ammo"
+   ],
+   ".44 Special": [
+    "https://blackbasin.com/collections/44-special-ammo"
+   ],
+   "9mm Makarov": [
+    "https://blackbasin.com/collections/9mm-makarov-ammo"
+   ],
+   ".357 SIG": [
+    "https://blackbasin.com/collections/357-sig-ammo"
+   ],
+   ".30 Super Carry": [
+    "https://blackbasin.com/collections/30-super-carry-ammo"
+   ],
+   ".45 GAP": [
+    "https://blackbasin.com/collections/45-gap-ammo"
+   ]
+  },
+  "brownells": {},
+  "bone-frog-gun-club": {
+   "9mm": [
+    "https://www.bonefrogammunition.com/collections/9mm"
+   ],
+   ".45 ACP": [
+    "https://www.bonefrogammunition.com/collections/45-acp"
+   ]
+  },
+  "beebe-family-arms": {},
+  "castle-arms": {},
+  "ammunitionstore-com": {},
+  "choice-ammunition": {},
+  "civilian-marksmanship-program": {},
+  "clt-ammo": {},
+  "centerfire-systems": {
+   "9mm": [
+    "https://centerfiresystems.com/collections/ammunition-handgun-ammo-9mm"
+   ],
+   ".45 ACP": [
+    "https://centerfiresystems.com/collections/ammunition-handgun-ammo-45-acp"
+   ],
+   ".380 ACP": [
+    "https://centerfiresystems.com/collections/ammunition-handgun-ammo-380-acp"
+   ],
+   ".40 S&W": [
+    "https://centerfiresystems.com/collections/ammunition-handgun-ammo-40-s-w"
+   ]
+  },
+  "atlanta-arms": {},
+  "buds-gun-shop": {},
+  "armed-in-michigan": {},
+  "dodd-s-sporting-goods": {},
+  "defender-ammunition": {
+   "9mm": [
+    "https://www.defenderammunition.com/collections/9mm"
+   ],
+   ".45 ACP": [
+    "https://www.defenderammunition.com/collections/45-acp"
+   ],
+   ".380 ACP": [
+    "https://www.defenderammunition.com/collections/380-acp"
+   ],
+   "10mm": [
+    "https://www.defenderammunition.com/collections/10mm"
+   ],
+   ".357 Mag": [
+    "https://www.defenderammunition.com/collections/357-magnum"
+   ],
+   ".40 S&W": [
+    "https://www.defenderammunition.com/collections/40-s-w"
+   ],
+   ".38 Special": [
+    "https://www.defenderammunition.com/collections/38-special"
+   ],
+   ".44 Mag": [
+    "https://www.defenderammunition.com/collections/44-magnum"
+   ],
+   ".45 Colt": [
+    "https://www.defenderammunition.com/collections/45-long-colt"
+   ],
+   ".44 Special": [
+    "https://www.defenderammunition.com/collections/44-special"
+   ],
+   ".357 SIG": [
+    "https://www.defenderammunition.com/collections/357-sig"
+   ]
+  },
+  "doubletap-ammunition": {
+   ".45 ACP": [
+    "https://doubletapammo.com/collections/45-acp"
+   ],
+   ".380 ACP": [
+    "https://doubletapammo.com/collections/380-acp"
+   ],
+   "10mm": [
+    "https://doubletapammo.com/collections/10mm"
+   ],
+   ".357 Mag": [
+    "https://doubletapammo.com/collections/357-magnum"
+   ],
+   ".40 S&W": [
+    "https://doubletapammo.com/collections/40-s-w"
+   ],
+   ".38 Special": [
+    "https://doubletapammo.com/collections/38-special"
+   ],
+   ".44 Mag": [
+    "https://doubletapammo.com/collections/44-magnum"
+   ],
+   ".45 Colt": [
+    "https://doubletapammo.com/collections/45-colt"
+   ],
+   ".44 Special": [
+    "https://doubletapammo.com/collections/44-special"
+   ],
+   ".357 SIG": [
+    "https://doubletapammo.com/collections/357-sig"
+   ],
+   ".45 GAP": [
+    "https://doubletapammo.com/collections/45-gap"
+   ],
+   ".454 Casull": [
+    "https://doubletapammo.com/collections/454-casull"
+   ]
+  },
+  "extreme-reloading": {},
+  "fields-ammo": {},
+  "ammunition-depot": {},
+  "creedmoor-sports": {},
+  "dance-s-sporting-goods": {},
+  "good-shooting": {},
+  "gorilla-ammunition": {},
+  "buffalo-bore-ammunition": {},
+  "ar15-discounts": {
+   "9mm": [
+    "https://ar15discounts.com/collections/ammunition/handgun-ammo/9mm-ammo/"
+   ],
+   ".308 Win": [
+    "https://ar15discounts.com/collections/barrels/ar-308-barrels/"
+   ]
+  },
+  "gunbuyer-com": {},
+  "drifter-s-gear": {},
+  "firearms-depot": {},
+  "flip-ammo": {},
+  "killough-shooting-sports": {
+   "9mm": [
+    "https://www.killoughshootingsports.com/collections/9mm"
+   ]
+  },
+  "liberty-tree-collectors": {},
+  "j-g-sales": {},
+  "georgia-arms": {},
+  "mass-ammo": {},
+  "gun-prime": {},
+  "max-arms": {},
+  "midwest-gunworks": {},
+  "green-acres": {},
+  "lg-outdoors": {},
+  "mountain-city-supply": {},
+  "norma-shooting": {},
+  "omusha-firearms": {},
+  "midsouth-shooter-supply": {
+   "9mm": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/9mm-luger"
+   ],
+   ".45 ACP": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/45-auto"
+   ],
+   ".380 ACP": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/380-auto"
+   ],
+   ".357 Mag": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/357-magnum"
+   ],
+   ".38 Special": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/38-special"
+   ],
+   ".44 Mag": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/44-magnum"
+   ],
+   ".45 Colt": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/45-colt"
+   ],
+   "5.56 NATO": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/5-point-56-nato"
+   ],
+   ".223 Rem": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/223-remington"
+   ],
+   ".308 Win": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/308-winchester"
+   ],
+   "6.5 Creedmoor": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-creedmoor"
+   ],
+   ".30-06": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/30-06-springfield"
+   ],
+   ".45-70": [
+    "https://www.midsouthshooterssupply.com/dept/reloading/dies/45-70-government"
+   ],
+   "6.5 Grendel": [
+    "https://www.midsouthshooterssupply.com/dept/reloading/rifle-brass/6-point-5-grendel"
+   ],
+   "6mm ARC": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6mm-arc"
+   ],
+   ".243 Win": [
+    "https://www.midsouthshooterssupply.com/dept/reloading/dies/243-winchester"
+   ],
+   ".300 PRC": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/300-prc"
+   ],
+   ".22 LR": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/22-long-rifle"
+   ],
+   ".22 WMR": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/-point-22-magnum"
+   ],
+   ".22 Short": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/22-short"
+   ],
+   "12ga": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/shotgun/12-gauge"
+   ]
+  },
+  "peak-performance-ammunition": {},
+  "pine-valley-munitions": {},
+  "madison-guns": {},
+  "maryland-munitions": {},
+  "powder-valley": {},
+  "precision-one-ammunition": {},
+  "military-shooters": {},
+  "prime-ammunition": {},
+  "mile-high-shooting": {},
+  "collector-rifle-ammo": {},
+  "outdoor-limited": {},
+  "precision-delta": {},
+  "precision-firearms": {},
+  "rainier-arms": {},
+  "recoil-gunworks": {},
+  "prepper-gun-shop": {},
+  "shooters-pro-shop": {},
+  "kosher-surplus": {},
+  "rogers-sporting-goods": {},
+  "selway-armory": {},
+  "southern-munitions": {},
+  "shaw-arms": {},
+  "stillwood-ammo": {},
+  "shoot-ammo": {},
+  "swfa-outdoors": {},
+  "simpson-limited": {},
+  "steinel-ammunition-co": {},
+  "shop-tactical-com": {},
+  "targetsportsusa": {
+   "9mm": [
+    "https://www.targetsportsusa.com/collections/9mm-luger-ammo-c-51"
+   ],
+   ".45 ACP": [
+    "https://www.targetsportsusa.com/collections/45-acp-auto-ammo-c-70"
+   ],
+   ".380 ACP": [
+    "https://www.targetsportsusa.com/collections/380-acp-auto-ammo-c-50"
+   ],
+   "10mm": [
+    "https://www.targetsportsusa.com/collections/10mm-auto-ammo-c-60"
+   ],
+   ".357 Mag": [
+    "https://www.targetsportsusa.com/collections/357-magnum-ammo-c-57"
+   ],
+   ".40 S&W": [
+    "https://www.targetsportsusa.com/collections/40-sw-ammo-c-59"
+   ],
+   ".38 Special": [
+    "https://www.targetsportsusa.com/collections/38-special-ammo-c-56"
+   ],
+   ".357 SIG": [
+    "https://www.targetsportsusa.com/collections/357-sig-ammo-c-54"
+   ],
+   "5.56 NATO": [
+    "https://www.targetsportsusa.com/collections/556mm-nato-ammo-c-2719"
+   ],
+   ".223 Rem": [
+    "https://www.targetsportsusa.com/collections/223-remington-ammo-c-83"
+   ],
+   ".300 BLK": [
+    "https://www.targetsportsusa.com/collections/300-aac-blackout-ammo-c-969"
+   ],
+   ".308 Win": [
+    "https://www.targetsportsusa.com/collections/308-winchester-ammo-c-101"
+   ],
+   "6.5 Creedmoor": [
+    "https://www.targetsportsusa.com/collections/65-creedmoor-ammo-c-776"
+   ],
+   ".30-06": [
+    "https://www.targetsportsusa.com/collections/30-06-springfield-ammo-c-105"
+   ],
+   ".22 LR": [
+    "https://www.targetsportsusa.com/collections/22-long-rifle-ammo-c-202"
+   ],
+   ".22 WMR": [
+    "https://www.targetsportsusa.com/collections/22-wmr-ammo-c-203"
+   ],
+   ".17 HMR": [
+    "https://www.targetsportsusa.com/collections/17-hmr-ammo-c-198"
+   ],
+   ".17 WSM": [
+    "https://www.targetsportsusa.com/collections/17-wsm-ammo-c-988"
+   ],
+   "12ga": [
+    "https://www.targetsportsusa.com/collections/12-gauge-shotgun-ammo-c-747"
+   ],
+   "20ga": [
+    "https://www.targetsportsusa.com/collections/20-gauge-shotgun-ammo-c-749"
+   ]
+  },
+  "sniper-central": {},
+  "red-river-reloading": {},
+  "texas-gun-experience": {},
+  "true-shot": {
+   "9mm": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-9mm"
+   ],
+   ".45 ACP": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-45-acp"
+   ],
+   ".380 ACP": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-380-auto"
+   ],
+   "10mm": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-10mm"
+   ],
+   ".357 Mag": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-357-magnum"
+   ],
+   ".40 S&W": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-40-sw"
+   ],
+   ".38 Special": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-38-special"
+   ],
+   ".44 Mag": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-44-magnum"
+   ],
+   ".45 Colt": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-45-colt-long"
+   ],
+   ".44 Special": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-44-special"
+   ],
+   ".32 S&W Long": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-32-sw-long"
+   ],
+   ".38 Super": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-38-super"
+   ],
+   "9mm Makarov": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-9mm-makarov"
+   ],
+   ".357 SIG": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-357-sig"
+   ],
+   "7.62x25": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-7-62x25-tokarev"
+   ],
+   ".30 Super Carry": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-30-super-carry"
+   ],
+   ".45 GAP": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-45-gap"
+   ],
+   ".454 Casull": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-454-casull"
+   ],
+   ".500 S&W": [
+    "https://trueshotammo.com/collections/ammunition-pistol-ammo-500-sw"
+   ],
+   "5.56 NATO": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-5-56x45mm"
+   ],
+   ".223 Rem": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-223-rem"
+   ],
+   ".300 BLK": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-300-blackout"
+   ],
+   ".308 Win": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-308-win"
+   ],
+   "7.62x51": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-7-62x51"
+   ],
+   "7.62x39": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-7-62x39"
+   ],
+   "6.5 Creedmoor": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-6-5-creedmoor"
+   ],
+   ".30-06": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-30-06"
+   ],
+   "7.62x54R": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-7-62x54r"
+   ],
+   "8mm Mauser": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-8mm-mauser"
+   ],
+   ".45-70": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-45-70-government"
+   ],
+   ".300 Win Mag": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-300-win-mag"
+   ],
+   "6.5 Grendel": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-6-5-grendel"
+   ],
+   "6mm ARC": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-6mm-arc"
+   ],
+   ".243 Win": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-243-win"
+   ],
+   ".270 Win": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-270-win"
+   ],
+   "5.45x39": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-5-45x39"
+   ],
+   ".30 Carbine": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-30-carbine"
+   ],
+   "7mm Rem Mag": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-7mm-rem-mag"
+   ],
+   ".450 Bushmaster": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-450-bushmaster"
+   ],
+   ".50 BMG": [
+    "https://trueshotammo.com/collections/ammunition-rifle-ammo-50-bmg"
+   ],
+   ".22 LR": [
+    "https://trueshotammo.com/collections/ammunition-rimfire-ammo-22-long-rifle"
+   ],
+   ".22 WMR": [
+    "https://trueshotammo.com/collections/ammunition-rimfire-ammo-22-mag"
+   ],
+   ".17 HMR": [
+    "https://trueshotammo.com/collections/ammunition-rimfire-ammo-17-hmr"
+   ]
+  },
+  "surplusammo-com": {},
+  "vitalis-precision": {},
+  "velocity-ammunition-sales": {},
+  "underwood-ammo": {},
+  "weaponspro": {},
+  "top-gun-supply": {},
+  "tnt-munitions": {},
+  "we-kick-brass": {},
+  "zincpoint": {},
+  "reeds-family-outdoor-outfitters": {
+   "12ga": [
+    "https://www.reedsgunsandammo.com/ammunition"
+   ]
+  },
+  "ventura-munitions": {},
+  "west-coast-armory": {},
+  "wholesale-hunter": {},
+  "tombstone-tactical": {},
+  "wildhorse-ammunition": {},
+  "white-birch-armory": {}
+ }
+}
