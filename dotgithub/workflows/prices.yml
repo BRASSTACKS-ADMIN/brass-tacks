@@ -1,0 +1,54 @@
+# Refreshes the saved prices every hour and publishes the app + prices together on GitHub Pages.
+# Every caliber is refreshed every hour (EVERY_CALIBER_HOURLY in crawler/calibers.js; set it to false for hot-hourly / warm-3h / cold-daily).
+# NOT active until you put this repository on GitHub and turn on Pages (Settings → Pages → Source: GitHub Actions).
+name: Refresh prices and publish
+on:
+  schedule:
+    - cron: '17 * * * *'      # every hour at :17 (UTC) — off the top of the hour, when everything else runs
+  workflow_dispatch:
+    inputs:
+      all:
+        description: 'Refresh every caliber now (not just the ones due)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false     # never cut a publish in half
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Have dealer pages been found yet?
+        id: ready
+        run: |
+          if [ -f crawler/pages.json ]; then echo "go=true" >> "$GITHUB_OUTPUT"; else echo 'Publishing the app without prices; run "Find dealer pages" once (Actions tab) to start the prices.'; echo "go=false" >> "$GITHUB_OUTPUT"; fi
+      - name: Restore the previous prices
+        if: steps.ready.outputs.go == 'true'
+        run: node crawler/fetch-prev.mjs --base "${{ vars.SITE_URL }}/data/" --out prev
+      - name: Install the picture resizer
+        if: steps.ready.outputs.go == 'true'
+        run: npm install --no-save --no-audit --no-fund sharp
+      - name: Check dealer prices
+        if: steps.ready.outputs.go == 'true'
+        run: node crawler/crawl.mjs --prev prev --out site/data ${{ inputs.all && '--all' || '' }}
+      - name: Assemble the site (app files + prices when there are any)
+        run: |
+          mkdir -p site
+          rsync -a --exclude site --exclude prev --exclude crawler --exclude proxy --exclude tests --exclude node_modules --exclude .github --exclude '*.md' --exclude package.json ./ site/
+          if [ "${{ steps.ready.outputs.go }}" = 'true' ]; then test -s site/data/index.json; fi
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,10 @@
+{
+  "name": "ammo-cost-log",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node tests/test.mjs && node tests/proxy.test.mjs && node tests/feedback.test.mjs && node --test tests/links.test.mjs tests/filters.test.mjs tests/crawler.test.mjs tests/thumbs.test.mjs tests/health.test.mjs",
+    "start": "python3 -m http.server 8080"
+  }
+}

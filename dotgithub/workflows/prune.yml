@@ -1,0 +1,33 @@
+# Manual button: removes dealers that have had no usable prices for 3+ weekly checks from the app's dealer list,
+# then republishes. Run it after you have looked at crawler/HEALTH.md. Use "list only" first if you want to see who goes.
+name: Remove dead dealers
+on:
+  workflow_dispatch:
+    inputs:
+      weeks:
+        description: 'Remove dealers that failed this many weekly checks in a row (use 1 right after the very first check)'
+        type: string
+        default: '3'
+      apply:
+        description: 'Really remove them (leave off to only list who would go)'
+        type: boolean
+        default: false
+permissions:
+  contents: write
+  actions: write
+jobs:
+  prune:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: node crawler/prune.mjs --min-weeks "${{ inputs.weeks }}" ${{ inputs.apply && '--apply' || '' }}
+      - name: Save and republish
+        if: inputs.apply
+        run: |
+          git config user.name "brass-tacks-bot"; git config user.email "actions@users.noreply.github.com"
+          git add catalog.js
+          git diff --cached --quiet || (git commit -m "Remove dealers that stopped working" && git push && gh workflow run prices.yml)
+        env: { GH_TOKEN: "${{ github.token }}" }

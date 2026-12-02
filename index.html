@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Brass Tacks · Ammo Cost Log</title>
+  <meta name="description" content="Private, offline ammo purchase cost and inventory log. Data stays on this device.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Brass Tacks">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="format-detection" content="telephone=no">
+  <script>try{var t=localStorage.getItem("abt-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="booting">
+  <header class="topbar">
+    <p class="brand" aria-label="Brass Tacks"><span>Brass</span><span class="slab"><span>Tacks</span></span></p>
+    <button id="menu-btn" class="iconbtn" aria-label="Menu" aria-haspopup="dialog" aria-expanded="false" aria-controls="drawer">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </header>
+
+  <div id="fatal" class="banner danger" hidden></div>
+
+  <main>
+    <h1 id="screen-title" class="screen-title">Purchases</h1>
+    <section id="screen-purchases" class="screen" aria-labelledby="screen-title"></section>
+    <section id="screen-history" class="screen" hidden></section>
+    <section id="screen-inventory" class="screen" hidden></section>
+    <section id="screen-search" class="screen" hidden></section>
+  </main>
+
+  <nav class="tabbar" aria-label="Screens">
+    <button class="tab" data-tab="purchases" aria-current="page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Purchases</span>
+    </button>
+    <button class="tab" data-tab="history">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg><span>Cost History</span>
+    </button>
+    <button class="tab" data-tab="inventory">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8l9-5 9 5v8l-9 5-9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg><span>Inventory</span>
+    </button>
+    <button class="tab" data-tab="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span>Search</span>
+    </button>
+  </nav>
+
+  <div id="sheet" class="sheet" hidden>
+    <form id="sheet-form" class="sheet-panel" role="dialog" aria-modal="true" aria-labelledby="sheet-title" novalidate>
+      <div class="sheet-head"><h2 id="sheet-title"></h2></div>
+      <div id="sheet-body" class="sheet-body"></div>
+      <div class="sheet-foot">
+        <button type="button" id="sheet-cancel" class="btn secondary">Cancel</button>
+        <button type="submit" id="sheet-save" class="btn primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div id="drawer-scrim" class="drawer-scrim" hidden></div>
+  <nav id="drawer" class="drawer" hidden aria-label="Menu">
+    <p class="drawer-title">Menu</p>
+    <button type="button" data-menu="settings">Settings</button>
+    <button type="button" data-menu="faq">Help &amp; FAQ</button>
+    <button type="button" data-menu="data">Backup &amp; import</button>
+    <button type="button" data-menu="suggest">Suggest a dealer</button>
+    <button type="button" data-menu="privacy">Privacy</button>
+    <button type="button" data-menu="terms">Terms &amp; disclaimer</button>
+    <button type="button" data-menu="about">About</button>
+  </nav>
+
+  <div id="splash" class="splash" hidden aria-live="polite">
+    <p class="brand" aria-label="Brass Tacks"><span>Brass</span><span class="slab"><span>Tacks</span></span></p>
+    <p class="welcome-line">Welcome, <b id="splash-name"></b></p>
+  </div>
+  <script>try{if(localStorage.getItem("abt-name")&&localStorage.getItem("abt-pin")!=="1"){document.getElementById("splash-name").textContent=localStorage.getItem("abt-name");document.getElementById("splash").hidden=false}}catch(e){}</script>
+
+  <div id="setup" class="lock welcome" hidden role="dialog" aria-modal="true" aria-label="Set up your profile"></div>
+
+  <div id="welcome" class="lock welcome" hidden role="dialog" aria-modal="true" aria-label="Welcome"></div>
+
+  <div id="lock" class="lock" hidden role="dialog" aria-modal="true" aria-label="Enter PIN">
+    <p class="brand" aria-hidden="true"><span>Brass</span><span class="slab"><span>Tacks</span></span></p>
+    <p id="lock-welcome" class="welcome-line"></p>
+    <p id="lock-msg" role="status">Enter PIN</p>
+    <div id="lock-dots" class="pin-dots" aria-hidden="true"></div>
+    <div id="lock-pad" class="keypad"></div>
+    <button type="button" id="lock-forgot" class="btn ghost">Forgot PIN?</button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <noscript><p style="padding:16px">Ammo Cost Log needs JavaScript.</p></noscript>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

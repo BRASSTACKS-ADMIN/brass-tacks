@@ -1,0 +1,1 @@
+iPhone upload helper. After you push, rename the folder "dotgithub" to ".github" (with the dot) in Working Copy, then commit and push again.

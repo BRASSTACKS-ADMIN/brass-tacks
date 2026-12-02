@@ -1,0 +1,16 @@
+name = "ammo-cost-log-proxy"
+main = "worker.js"
+compatibility_date = "2025-01-01"
+
+[vars]
+# Exact address(es) of YOUR app, e.g. "https://ammo-log.pages.dev" (comma separated). Never "*" for a private tool.
+ALLOWED_ORIGIN = "https://CHANGE-ME.example"
+# TOKEN is a secret, set it with:  npx wrangler secret put TOKEN
+
+# Dealer messages (Update dealer / Suggest a dealer). Pick any:
+#  - email:  npx wrangler secret put RESEND_API_KEY   and set FEEDBACK_TO below to YOUR inbox (free Resend account)
+#  - a saved copy in Cloudflare: create a KV namespace and uncomment the binding
+FEEDBACK_TO = "admin.brasstacks@gmail.com"
+# [[kv_namespaces]]
+# binding = "FEEDBACK_KV"
+# id = "PASTE_NAMESPACE_ID"
