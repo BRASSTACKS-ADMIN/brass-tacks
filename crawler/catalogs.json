@@ -1,0 +1,624 @@
+{
+ "american-reloading": {
+  "kind": "shopify",
+  "base": "https://americanreloading.com"
+ },
+ "graf-and-sons": {
+  "kind": "shopify",
+  "base": "https://grafs.com"
+ },
+ "sentry-ammo": {
+  "kind": "shopify",
+  "base": "https://sentryammo.com"
+ },
+ "rooftop-defense": {
+  "kind": "woo",
+  "base": "https://www.rooftopdefense.com"
+ },
+ "hop-munitions": {
+  "kind": "woo",
+  "base": "https://hopmunitions.com"
+ },
+ "shooting-surplus": {
+  "kind": "sweep",
+  "urls": [
+   "https://shootingsurplus.com/ammunition/rifle-ammunition"
+  ]
+ },
+ "old-south-ammo": {
+  "kind": "woo",
+  "base": "https://oldsouthammo.com"
+ },
+ "free-shipping-ammo": {
+  "kind": "sweep",
+  "urls": [
+   "https://freeshippingammo.com/pistol-ammo/",
+   "https://freeshippingammo.com/rifle-ammo/"
+  ]
+ },
+ "sportsmans-outdoor-superstore": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/handgun-ammunition",
+   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/rifle-ammunition"
+  ]
+ },
+ "shadowsmith-ammo": {
+  "kind": "woo",
+  "base": "https://shadowsmith.net"
+ },
+ "classic-firearms": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.classicfirearms.com/ammo/rifle-ammo/"
+  ]
+ },
+ "ammo-asap": {
+  "kind": "shopify",
+  "base": "https://ammoasap.com"
+ },
+ "eagle-eye-guns": {
+  "kind": "sweep",
+  "urls": [
+   "https://eagleeyeguns.com/pistol-ammunition/",
+   "https://eagleeyeguns.com/rifle-ammunition/"
+  ]
+ },
+ "deguns": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.deguns.com/bulk-ammo"
+  ]
+ },
+ "max-arms": {
+  "kind": "woo",
+  "base": "https://max-arms.com"
+ },
+ "green-acres": {
+  "kind": "woo",
+  "base": "https://greenacressporting.com"
+ },
+ "firearms-depot": {
+  "kind": "sweep",
+  "urls": [
+   "https://firearmsdepot.com/ammunition/centerfire-handgun-rounds/",
+   "https://firearmsdepot.com/ammunition/centerfire-rifle-rounds/"
+  ]
+ },
+ "drifter-s-gear": {
+  "kind": "sweep",
+  "urls": [
+   "https://driftersgear.com/ammunition/handgun-ammunition/",
+   "https://driftersgear.com/ammunition/rifle-ammunition/"
+  ]
+ },
+ "prepper-gun-shop": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.preppergunshop.com/ammunition"
+  ]
+ },
+ "ammo-supply-warehouse": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1",
+   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2"
+  ]
+ },
+ "sportsman-fulfillment": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.sportsmanfulfillment.com/shooting/ammo/pistol-ammo/"
+  ]
+ },
+ "midsouth-shooter-supply": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.midsouthshooterssupply.com/dept/ammunition/pistol"
+  ]
+ },
+ "surplusammo-com": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.montanaar15.com/pistol-ammo.html",
+   "https://www.montanaar15.com/categories/rifle-ammo.html"
+  ]
+ },
+ "shoot-ammo": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.shootammo.com/catalog/ammo/rifle"
+  ]
+ },
+ "rivertown-munitions": {
+  "kind": "woo",
+  "base": "https://rivertownmunitions.com"
+ },
+ "fox-cartridge": {
+  "kind": "woo",
+  "base": "https://foxcartridge.com"
+ },
+ "grizzly-cartridge": {
+  "kind": "woo",
+  "base": "https://grizzlycartridge.com"
+ },
+ "super-vel-ammunition": {
+  "kind": "sweep",
+  "urls": [
+   "https://supervelammunition.com/buy-ammunition/"
+  ]
+ },
+ "gunmag-warehouse": {
+  "kind": "sweep",
+  "urls": [
+   "https://gunmagwarehouse.com/sellier-bellot-rifle-7-62x39mm-ammo-124gr-fmj-20-rounds.html",
+   "https://gunmagwarehouse.com/ppu-rifle-line-30-30-winchester-ammo-150gr-flat-soft-point-20-rounds.html",
+   "https://gunmagwarehouse.com/federal-syntech-action-pistol-40-s-w-ammo-205gr-tsj-50-rounds.html",
+   "https://gunmagwarehouse.com/hornady-handgun-hunter-40-s-w-ammo-135gr-monoflex-20-rounds.html"
+  ]
+ },
+ "right-to-bear": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.righttobear.com/departments/ammo/"
+  ]
+ },
+ "stonewall-supply": {
+  "kind": "woo",
+  "base": "https://www.stonewallsupply.com"
+ },
+ "sleeping-dog-ammo": {
+  "kind": "woo",
+  "base": "https://www.sleepingdogammo.com"
+ },
+ "netti-ammo": {
+  "kind": "woo",
+  "base": "https://nettiammo.com"
+ },
+ "mcm-tactical": {
+  "kind": "woo",
+  "base": "https://mcmtactical.com"
+ },
+ "montanaar15": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.montanaar15.com/pistol-ammo.html",
+   "https://www.montanaar15.com/categories/rifle-ammo.html"
+  ]
+ },
+ "reloading-unlimited": {
+  "kind": "woo",
+  "base": "https://reloadingunlimited.com"
+ },
+ "unknown-munitions": {
+  "kind": "woo",
+  "base": "https://www.unknownmunitions.com"
+ },
+ "ammo-hero": {
+  "kind": "shopify",
+  "base": "https://ammohero.com"
+ },
+ "ammo-wholesale-usa": {
+  "kind": "sweep",
+  "urls": [
+   "https://ammowholesaleusa.com/handgun-ammo/"
+  ]
+ },
+ "barnes-bullets": {
+  "kind": "sweep",
+  "urls": [
+   "https://barnesbullets.com/ammunition/product-family/vor-tx-rifle/"
+  ]
+ },
+ "killough-shooting-sports": {
+  "kind": "shopify",
+  "base": "https://www.killoughshootingsports.com"
+ },
+ "defender-ammunition": {
+  "kind": "shopify",
+  "base": "https://www.defenderammunition.com"
+ },
+ "able-ammo": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.ableammo.com/ammo"
+  ]
+ },
+ "american-marksman": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.theamericanmarksman.com/handgun-ammo.html",
+   "https://www.theamericanmarksman.com/rifle-ammo.html"
+  ]
+ },
+ "atlanta-arms": {
+  "kind": "sweep",
+  "urls": [
+   "https://atlantaarms.com/ammo-lines/"
+  ]
+ },
+ "bulk-munitions": {
+  "kind": "sweep",
+  "urls": [
+   "https://bulkmunitions.com/rifle/"
+  ]
+ },
+ "true-shot": {
+  "kind": "shopify",
+  "base": "https://trueshotammo.com"
+ },
+ "steinel-ammunition-co": {
+  "kind": "woo",
+  "base": "https://steinelammo.com"
+ },
+ "wildhorse-ammunition": {
+  "kind": "woo",
+  "base": "https://wildhorseammunition.com"
+ },
+ "recoil-gunworks": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.recoilgunworks.com/ammo/handgun-ammo/",
+   "https://www.recoilgunworks.com/ammo/rifle-ammo/"
+  ]
+ },
+ "shaw-arms": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.shawarms.com/catalog/ammo"
+  ]
+ },
+ "we-kick-brass": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.wekickbrass.com/catalog/ammo/rifle-ammo"
+  ]
+ },
+ "fenix-ammunition": {
+  "kind": "shopify",
+  "base": "https://fenixammo.com"
+ },
+ "true-shot-ammo": {
+  "kind": "shopify",
+  "base": "https://trueshotammo.com"
+ },
+ "sgammo": {
+  "kind": "woo",
+  "base": "https://sgammo.com"
+ },
+ "ammojoy": {
+  "kind": "shopify",
+  "base": "https://www.ammojoy.com"
+ },
+ "evergreen-ballistics": {
+  "kind": "woo",
+  "base": "https://evergreenballistics.com"
+ },
+ "royal-tiger-imports": {
+  "kind": "woo",
+  "base": "https://royaltigerimports.com"
+ },
+ "bruno-shooters-supply": {
+  "kind": "woo",
+  "base": "https://www.brunoshooters.com"
+ },
+ "impact-guns": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.impactguns.com/ammo/"
+  ]
+ },
+ "new-republic-ammo": {
+  "kind": "woo",
+  "base": "https://nrammo.com"
+ },
+ "war-pig-armory": {
+  "kind": "woo",
+  "base": "https://warpigarmory.com"
+ },
+ "sportsmans-warehouse": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/handgun-ammo-hunting-shooting-sports/c/cat100130"
+  ]
+ },
+ "ammunition-planet": {
+  "kind": "woo",
+  "base": "https://ammunitionplanet.com"
+ },
+ "global-ordnance": {
+  "kind": "sweep",
+  "urls": [
+   "https://globalordnance.com/ammunition/handgun-ammunition/"
+  ]
+ },
+ "south-georgia-outdoors": {
+  "kind": "woo",
+  "base": "https://southgeorgiaoutdoors.com"
+ },
+ "locked-and-loaded": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.lockedloaded.com/category/handgun-ammo"
+  ]
+ },
+ "shark-coast-tactical": {
+  "kind": "woo",
+  "base": "https://sharkcoasttactical.com"
+ },
+ "ammofast": {
+  "kind": "shopify",
+  "base": "https://www.powdervalley.com"
+ },
+ "keen-dynamics": {
+  "kind": "sweep",
+  "urls": [
+   "https://shop.keendynamics.com/shooting-sports/ammunition/b337f993-0425-47c8-8059-a6045f4bf101/faac8f09-ccbf-4082-a428-31a4bb193fbc"
+  ]
+ },
+ "ammo-city-supply": {
+  "kind": "sweep",
+  "urls": [
+   "https://ammocitysupply.com/rifle-ammo/",
+   "https://ammocitysupply.com/shotgun-ammo/",
+   "https://ammocitysupply.com/categories/handgun-ammo.html/"
+  ]
+ },
+ "alexander-arms": {
+  "kind": "woo",
+  "base": "https://www.alexanderarms.com"
+ },
+ "skogens-outdoors": {
+  "kind": "woo",
+  "base": "https://skogensoutdoors.com"
+ },
+ "centerfire-systems": {
+  "kind": "shopify",
+  "base": "https://centerfiresystems.com"
+ },
+ "doubletap-ammunition": {
+  "kind": "shopify",
+  "base": "https://doubletapammo.com"
+ },
+ "officer-store": {
+  "kind": "sweep",
+  "urls": [
+   "https://officerstore.com/ammo",
+   "https://officerstore.com/ammunition/all-other/"
+  ]
+ },
+ "ammunitionstore-com": {
+  "kind": "sweep",
+  "urls": [
+   "https://ammunitionstore.com/categories/rifle-ammunition.html",
+   "https://ammunitionstore.com/categories/pistol-ammunition.html",
+   "https://ammunitionstore.com/categories/shotgun-ammunition.html",
+   "https://ammunitionstore.com/categories/rimfire-ammunition.html"
+  ]
+ },
+ "primary-arms": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.primaryarms.com/ammo"
+  ]
+ },
+ "buds-gun-shop": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.budsgunshop.com/categories/ammo",
+   "https://www.budsgunshop.com/categories/ammo/bulk-ammo"
+  ]
+ },
+ "armed-in-michigan": {
+  "kind": "woo",
+  "base": "https://armedinmichigan.com"
+ },
+ "mile-high-shooting": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.milehighshooting.com/ammo-reloading/ammunition/handgun-ammunition/",
+   "https://www.milehighshooting.com/ammo-reloading/ammunition/rifle-ammunition/"
+  ]
+ },
+ "gun-prime": {
+  "kind": "sweep",
+  "urls": [
+   "https://gunprime.com/tags/ammo"
+  ]
+ },
+ "ar15-discounts": {
+  "kind": "woo",
+  "base": "https://ar15discounts.com"
+ },
+ "velocity-ammunition-sales": {
+  "kind": "woo",
+  "base": "https://www.velocityammosales.com"
+ },
+ "underwood-ammo": {
+  "kind": "sweep",
+  "urls": [
+   "https://underwoodammo.com/ammo/rifle-ammo/defensive/",
+   "https://underwoodammo.com/ammo/rifle-ammo/hunting/",
+   "https://underwoodammo.com/ammo/handgun-ammo/defensive/"
+  ]
+ },
+ "ammo-nerds": {
+  "kind": "woo",
+  "base": "https://ammonerds.com"
+ },
+ "best-value-ammo": {
+  "kind": "woo",
+  "base": "https://bestvalueammo.com"
+ },
+ "hsl-ammunition": {
+  "kind": "woo",
+  "base": "https://hslammo.com"
+ },
+ "nemo-arms": {
+  "kind": "woo",
+  "base": "https://nemoarms.com"
+ },
+ "kir-ammo": {
+  "kind": "woo",
+  "base": "https://kirammo.com"
+ },
+ "dozer-munitions": {
+  "kind": "sweep",
+  "urls": [
+   "https://dozermunitions.com/ammunition/rifle/",
+   "https://dozermunitions.com/ammunition/"
+  ]
+ },
+ "gallagher-ammunition": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.gallagherammo.com/catalog/ammo/rifle"
+  ]
+ },
+ "sportsmans-guide": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.sportsmansguide.com/productlist/ammo?d=121&amp;k="
+  ]
+ },
+ "weatherby": {
+  "kind": "woo",
+  "base": "https://weatherby.com"
+ },
+ "fiocchi-usa": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.fiocchiusa.com/shotshell/"
+  ]
+ },
+ "federal-premium": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.federalpremium.com/suppressor-ammo/",
+   "https://www.federalpremium.com/shotshell/",
+   "https://www.federalpremium.com/rimfire/"
+  ]
+ },
+ "fast-ammo": {
+  "kind": "shopify",
+  "base": "https://fastammo.com"
+ },
+ "remington-direct": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.remington.com/suppressor-ammo/",
+   "https://www.remington.com/shotshell/",
+   "https://www.remington.com/rimfire/"
+  ]
+ },
+ "silver-creek-munitions": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.silvercreekmunitions.com/catalog/ammo"
+  ]
+ },
+ "united-patriot-supply": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.unitedpatriotsupply.com/catalog/ammo/rifle"
+  ]
+ },
+ "bone-frog-gun-club": {
+  "kind": "shopify",
+  "base": "https://www.bonefrogammunition.com"
+ },
+ "black-basin": {
+  "kind": "shopify",
+  "base": "https://blackbasin.com"
+ },
+ "nosler": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.nosler.com/products/ammunition/cartridge.html",
+   "https://www.nosler.com/products/ammunition.html"
+  ]
+ },
+ "j-g-sales": {
+  "kind": "woo",
+  "base": "https://www.jgsales.com"
+ },
+ "norma-shooting": {
+  "kind": "woo",
+  "base": "https://normausa.com"
+ },
+ "old-arms-of-idaho": {
+  "kind": "sweep",
+  "urls": [
+   "https://oldarmsofidaho.com/product-category/24-hour-gun-show/vintage-ammunition/",
+   "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/"
+  ]
+ },
+ "webbs-sporting-goods": {
+  "kind": "sweep",
+  "urls": [
+   "https://webbssportinggoods.com/handgun-ammo/",
+   "https://webbssportinggoods.com/rifle-ammo/"
+  ]
+ },
+ "powder-valley": {
+  "kind": "shopify",
+  "base": "https://www.powdervalley.com"
+ },
+ "ae-ammo": {
+  "kind": "sweep",
+  "urls": [
+   "https://aeammo.com/Ammo/Handgun-Ammo",
+   "https://aeammo.com/Ammo/Rifle-Ammo"
+  ]
+ },
+ "kittery-trading-post": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.kitterytradingpost.com/ammunition-magazines/rifle/"
+  ]
+ },
+ "sniper-central": {
+  "kind": "woo",
+  "base": "https://snipercentral.com"
+ },
+ "targetsportsusa": {
+  "kind": "shopify",
+  "base": "https://www.targetsportsusa.com"
+ },
+ "gibsons-sporting-goods": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.gibsonssports.com/catalog/ammo/rifle",
+   "https://www.gibsonssports.com/catalog/ammo/handgun"
+  ]
+ },
+ "madison-guns": {
+  "kind": "sweep",
+  "urls": [
+   "https://madisonguns.com/ammunition/used-guns/"
+  ]
+ },
+ "reeds-family-outdoor-outfitters": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.reedsgunsandammo.com/ammunition"
+  ]
+ },
+ "wholesale-hunter": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle"
+  ]
+ },
+ "white-birch-armory": {
+  "kind": "woo",
+  "base": "https://www.wbarmory.com"
+ },
+ "collector-rifle-ammo": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.308ammo.com/RIFLEAMMO-s/100.htm",
+   "https://www.308ammo.com/PISTOLAMMO-s/103.htm"
+  ]
+ }
+}
