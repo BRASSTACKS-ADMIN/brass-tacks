@@ -2,6 +2,7 @@
 // Deliberately does NOT try to defeat CAPTCHAs, bot walls, logins or rate limits: if a site blocks
 // automated access, we report that and stop.
 import { extractProducts, extractShopify } from './extract.js';
+import { extractCards, nextPageUrl } from './cards.js';
 
 const UA = 'Mozilla/5.0 (compatible; AmmoCostLog/1.0; personal price check)';
 const MAX_BYTES = 3 * 1024 * 1024;
@@ -52,7 +53,8 @@ export async function fetchPage(url, { checkHost, allowPrivate, fetchImpl, ua = 
     if (res.status >= 300 && res.status < 400 && res.headers.get('location')) { current = new URL(res.headers.get('location'), current); continue; }
     const type = res.headers.get('content-type') || '';
     if (res.ok && !/html|json|xml|text\//i.test(type)) throw Object.assign(new Error(`Unsupported content type "${type}".`), { code: 'bad_content' });
-    return { status: res.status, finalUrl: current.href, type, body: res.ok || res.status >= 400 ? await readCapped(res) : '' };
+    const ra = parseInt(res.headers.get('retry-after') || '', 10);
+    return { status: res.status, retryAfter: Number.isFinite(ra) && ra >= 0 ? ra : null, finalUrl: current.href, type, body: res.ok || res.status >= 400 ? await readCapped(res) : '' };
   }
   throw Object.assign(new Error('Too many redirects.'), { code: 'redirects' });
 }
@@ -60,7 +62,7 @@ export async function fetchPage(url, { checkHost, allowPrivate, fetchImpl, ua = 
 const looksBlocked = (status, body) => status === 401 || status === 403 || status === 429 || status === 503
   || (body.length < 60000 && /captcha|cf-chl|attention required|access denied|just a moment|are you a robot|px-captcha|incapsula/i.test(body.slice(0, 20000)));
 
-export async function scrapeUrl(rawUrl, { checkHost, allowPrivate = false, fetchImpl = fetch, ua = UA } = {}) {
+export async function scrapeUrl(rawUrl, { checkHost, allowPrivate = false, fetchImpl = fetch, ua = UA, cards = false } = {}) {
   let u;
   try { u = new URL(rawUrl); } catch { return fail('bad_url', 'That is not a valid web address.'); }
   let page;
@@ -68,6 +70,7 @@ export async function scrapeUrl(rawUrl, { checkHost, allowPrivate = false, fetch
   catch (e) { return fail(e.code || 'fetch_failed', e.message); }
 
   if (page.status === 404) return fail('not_found', 'The page was not found (HTTP 404). Check the address.', { status: 404 });
+  if (page.status === 429) return fail('rate_limited', 'The site asked us to slow down (HTTP 429). That is not a refusal; the crawler waits and tries again later.', { status: 429, retryAfter: page.retryAfter });
   if (looksBlocked(page.status, page.body) && !/application\/ld\+json/i.test(page.body))
     return fail('blocked', `This site blocked automated access (HTTP ${page.status}). It may not allow price checks, so it can’t be compared automatically. This app doesn’t try to get around bot protection.`, { status: page.status });
   if (page.status >= 400) return fail('http_error', `The site returned HTTP ${page.status}.`, { status: page.status });
@@ -88,10 +91,16 @@ export async function scrapeUrl(rawUrl, { checkHost, allowPrivate = false, fetch
     } catch { /* keep what we have */ }
   }
 
+  // Listing pages with no machine-readable data (BigCommerce, Magento, custom carts): read the cards the page shows to everyone.
+  if (cards && products.length < 3) {
+    const c = extractCards(page.body, page.finalUrl);
+    if (c.length > products.length) { products = c; method = 'cards'; }
+  }
+
   // A page can claim any product URL. Keep only links on the same site as the page; otherwise point back at the page.
   const baseHost = new URL(page.finalUrl).hostname.replace(/^www\./i, '').toLowerCase();
   const sameSite = (u) => { try { const h = new URL(u).hostname.replace(/^www\./i, '').toLowerCase(); return h === baseHost || h.endsWith(`.${baseHost}`) || baseHost.endsWith(`.${h}`); } catch { return false; } };
   products = products.map((p) => (sameSite(p.url) && /^https?:/i.test(p.url) ? p : { ...p, url: page.finalUrl }));
   if (!products.length) return fail('no_products', 'Loaded the page but found no machine-readable product prices. The site may load prices with JavaScript or not publish them in a standard form. Try a category/search page on the site, or a different retailer.', { status: page.status });
-  return { ok: true, finalUrl: page.finalUrl, method, count: products.length, products: products.slice(0, 500) };
+  return { ok: true, finalUrl: page.finalUrl, method, count: products.length, products: products.slice(0, 500), next: cards ? nextPageUrl(page.body, page.finalUrl) : null };
 }

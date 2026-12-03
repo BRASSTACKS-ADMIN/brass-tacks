@@ -1,5 +1,6 @@
-# Once a week (and once by hand at setup): look at each dealer's menu and re-learn which page holds each caliber. Saves crawler/pages.json
-# and a coverage report (crawler/coverage.json) showing dealers that block robots or can't be reached.
+# Once a week (and once by hand at setup): find each dealer's ammo pages. The 218 dealers are split into 4 groups that run AT THE SAME
+# TIME (about 4x faster; each dealer is still visited by only one group, at the same polite pace). A final step merges the groups,
+# writes crawler/HEALTH.md, saves dealer logos, commits, and starts a price refresh.
 name: Find dealer pages
 on:
   schedule:
@@ -8,21 +9,51 @@ on:
 permissions:
   contents: write
   actions: write
+concurrency:
+  group: discover
+  cancel-in-progress: false
 jobs:
   discover:
+    name: Dealers group ${{ matrix.shard }}
     runs-on: ubuntu-latest
-    timeout-minutes: 300
+    timeout-minutes: 200
+    strategy:
+      fail-fast: false            # one slow or failed group never cancels the others
+      matrix:
+        shard: [0, 1, 2, 3]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 20 }
+      - run: node crawler/discover.mjs --refresh --shard ${{ matrix.shard }} --of 4 --budget-min 170 --partial crawler/out/shard-${{ matrix.shard }}.json --no-logos
+      - uses: actions/upload-artifact@v4
+        if: always()              # keep whatever this group found, even if it ran out of time
+        with:
+          name: shard-${{ matrix.shard }}
+          path: crawler/out/shard-${{ matrix.shard }}.json
+          if-no-files-found: ignore
+          retention-days: 3
+  merge:
+    needs: discover
+    if: always()                  # merge the groups that finished, even if one failed
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: shard-*
+          path: crawler/out
+          merge-multiple: true
       - run: npm install --no-save --no-audit --no-fund sharp
-      - run: node crawler/discover.mjs --refresh
+      - run: node crawler/merge-shards.mjs crawler/out
       - name: Save the result
         run: |
           git config user.name "brass-tacks-bot"; git config user.email "actions@users.noreply.github.com"
-          git add crawler/pages.json crawler/coverage.json crawler/HEALTH.md crawler/last-run.txt logos
-          git diff --cached --quiet || (git commit -m "Weekly dealer check" && git push)
+          for f in crawler/pages.json crawler/coverage.json crawler/catalogs.json crawler/HEALTH.md crawler/last-run.txt logos; do [ -e "$f" ] && git add "$f"; done
+          git diff --cached --quiet || (git commit -m "Weekly dealer check" && git pull --rebase && git push)
       - name: Publish prices now (so the very first run needs no extra click)
         run: gh workflow run prices.yml -f all=true
         env: { GH_TOKEN: "${{ github.token }}" }

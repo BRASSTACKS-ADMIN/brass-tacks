@@ -1,10 +1,10 @@
 // Offline support. Bump CACHE_VERSION on every release so phones pick up new files.
-const CACHE_VERSION = 'v22';
+const CACHE_VERSION = 'v27';
 const CACHE = `ammo-cost-log-${CACHE_VERSION}`;
 const SHELL = [
-  './', 'index.html', 'styles.css', 'app.js', 'lib.js', 'db.js', 'compare.js', 'settings.js', 'catalog.js', 'config.js', 'feedback-spec.js', 'help.js', 'profile.js', 'links.js', 'snapshot.js', 'install.js', 'manifest.webmanifest',
+  './', 'index.html', 'styles.css', 'app.js', 'lib.js', 'db.js', 'compare.js', 'settings.js', 'catalog.js', 'config.js', 'feedback-spec.js', 'help.js', 'profile.js', 'links.js', 'snapshot.js', 'badges.js', 'install.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png',
-  'themes/multicam.png', 'themes/digital.png', 'themes/snow.png', 'themes/blackcam.png',
+  'themes/topo.webp', 'themes/night.webp', 'themes/woodland.webp', 'themes/transitional.webp', 'themes/arid.webp', 'themes/digital.webp', 'themes/tiger.webp', 'themes/fleck.webp', 'themes/alpine.webp',
 ];
 // Only these files are ever cached — nothing else (scraped data, other URLs) can pile up in the cache.
 const SHELL_URLS = new Set(SHELL.map((p) => new URL(p, self.registration.scope).href));

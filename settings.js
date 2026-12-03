@@ -5,11 +5,18 @@ import * as L from './lib.js';
 export const THEMES = [
   { id: 'blackout', name: 'Blackout', bar: '#000000', flat: 'linear-gradient(135deg,#0a0a0a 60%,#e10600 60%)' },
   { id: 'light', name: 'Light', bar: '#ffffff', flat: 'linear-gradient(135deg,#f1f1f1 60%,#d40000 60%)' },
-  { id: 'multicam', name: 'Multicam', bar: '#1b1d14', img: 'multicam' },
+  { id: 'topo', name: 'Topographic', bar: '#000000', img: 'topo' },
+  { id: 'night', name: 'Night', bar: '#000000', img: 'night' },
+  { id: 'woodland', name: 'Woodland', bar: '#12150d', img: 'woodland' },
+  { id: 'transitional', name: 'Transitional', bar: '#1b1d14', img: 'transitional' },
+  { id: 'arid', name: 'Arid', bar: '#221c13', img: 'arid' },
   { id: 'digital', name: 'Digital', bar: '#10170e', img: 'digital' },
-  { id: 'snow', name: 'Snow', bar: '#f6f8f9', img: 'snow' },
-  { id: 'blackcam', name: 'Black Multicam', bar: '#000000', img: 'blackcam' },
+  { id: 'tiger', name: 'Tiger Stripe', bar: '#14140c', img: 'tiger' },
+  { id: 'fleck', name: 'Fleck', bar: '#11150d', img: 'fleck' },
+  { id: 'alpine', name: 'Alpine', bar: '#f6f8f9', img: 'alpine' },
 ];
+/** Old theme names → their replacements (so nobody's choice is lost after the update). */
+export const OLD_THEMES = { multicam: 'transitional', blackcam: 'night', snow: 'alpine' };
 const DEFAULTS = { theme: 'blackout', startTab: 'purchases', wantRounds: '1000', autoRefresh: true, taxPct: '', taxBps: 0 };
 const TABS = { purchases: 'Purchases', history: 'Cost History', inventory: 'Inventory', search: 'Search' };
 const PIN_ITER = 150000;
@@ -20,6 +27,7 @@ export function initSettings(ctx) {
 
   // ---------- theme ----------
   function applyTheme(id) {
+    id = OLD_THEMES[id] || id;
     const t = THEMES.find((x) => x.id === id) ?? THEMES[0];
     if (t.id === 'blackout') delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = t.id;
     try { localStorage.setItem('abt-theme', t.id === 'blackout' ? '' : t.id); } catch { /* storage may be unavailable */ }
@@ -29,6 +37,7 @@ export function initSettings(ctx) {
   async function load() {
     const saved = await DB.getMeta('settings').catch(() => null);
     state.settings = { ...DEFAULTS, ...(saved || {}) };
+    state.settings.theme = OLD_THEMES[state.settings.theme] || state.settings.theme;
     if (!THEMES.some((t) => t.id === state.settings.theme)) state.settings.theme = 'blackout';
     applyTheme(state.settings.theme);
     state.cmp.want = String(state.settings.wantRounds);
@@ -114,7 +123,7 @@ export function initSettings(ctx) {
 
   // ---------- settings sheet ----------
   function swatch(t, sel) {
-    const style = t.img ? `background-image:url(themes/${t.img}.png)` : `background:${t.flat}`;
+    const style = t.img ? `background-image:url(themes/${t.img}.webp);background-size:cover` : `background:${t.flat}`;
     return `<button type="button" class="swatch" data-set="theme" data-val="${t.id}" aria-pressed="${sel}"><span class="sw" style="${style}"></span><span>${esc(t.name)}</span></button>`;
   }
   async function open() {

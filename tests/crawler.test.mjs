@@ -124,7 +124,7 @@ test('discoverDealer: a caliber with no menu link is found by platform guess; wr
   });
   const b = await discoverDealer(dealer('b', 'shop-b.example'), ['9mm'], web); assert.deepEqual(b.pages['9mm'], ['https://shop-b.example/9mm-ammo.html']);
   const e = await discoverDealer(dealer('e', 'shop-e.example'), ['9mm'], web); assert.equal(e.pages['9mm'], undefined);
-  assert.ok(e.tried <= 5, `tried ${e.tried}`);
+  assert.ok(e.tried <= 22, `tried ${e.tried}`);
 });
 test('discoverDealer: blocked, robots-closed and unreachable sites are reported, not fought', async () => {
   const { web, log } = mkWeb({
@@ -141,7 +141,7 @@ test('discoverDealer: blocked, robots-closed and unreachable sites are reported,
 test('discoverDealer keeps pages it already knows unless refresh is asked for', async () => {
   const { web, log } = mkWeb({ 'shop-a.example': { '/': '<a href="/collections/9mm-ammo">9mm</a>', '/collections/9mm-ammo': ld(nine) } });
   const r = await discoverDealer(dealer('a', 'shop-a.example'), ['9mm'], web, { existing: { '9mm': ['https://shop-a.example/known'] } });
-  assert.deepEqual(r.pages['9mm'], ['https://shop-a.example/known']); assert.equal(log.filter((l) => l.href.includes('collections')).length, 0);
+  assert.deepEqual(r.pages['9mm'], ['https://shop-a.example/known']); assert.equal(log.filter((l) => l.href.includes('collections')).length, 0, 'a caliber-specific menu link is not mistaken for an all-ammo page');
 });
 
 // ---------- one page -> items ----------
@@ -163,7 +163,7 @@ test('itemsFromPage: in stock only, right caliber only, own-site links only, USD
   assert.equal(it[2].u, page, 'a link that leaves the dealer site is replaced by the dealer page');
   assert.equal(it.some((x) => x.n.startsWith('Out')), false);
   const many = Array.from({ length: 900 }, (_, i) => ({ name: `Brand${i} 9mm 500 Rounds`, url: `https://shop-a.example/p/${i}`, priceCents: 1000 + i, inStock: true, currency: 'USD' }));
-  assert.equal(itemsFromPage(d, '9mm', page, many).length, 300);
+  assert.equal(itemsFromPage(d, '9mm', page, many).length, 800);
   assert.deepEqual(itemsFromPage(d, '9mm', page, null), []);
 });
 

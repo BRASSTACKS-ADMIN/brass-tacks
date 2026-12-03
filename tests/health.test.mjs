@@ -64,8 +64,8 @@ test('CSV template imports cleanly and round-trips with extra rows', () => {
 });
 
 import { deadDealers, pruneCatalog } from '../crawler/prune.mjs';
-test('prune: only dealers failing 3+ weeks with no calibers are removed, catalog stays valid JS', async () => {
-  const cov = { dealers: { a: { calibers: 0, fails: 3 }, b: { calibers: 4, fails: 0 }, c: { calibers: 0, fails: 1 }, d: { calibers: 0, fails: 5 } } };
+test('prune: only dealers whose SITE failed 3+ weeks are removed (never ok/slow ones), catalog stays valid JS', async () => {
+  const cov = { dealers: { a: { calibers: 0, fails: 3, status: 'unreachable' }, b: { calibers: 4, fails: 0, status: 'ok' }, c: { calibers: 0, fails: 1, status: 'blocked' }, d: { calibers: 0, fails: 5, status: 'robots' }, e: { calibers: 0, fails: 9, status: 'ok' }, f: { calibers: 0, fails: 9, status: 'slow' } } };
   assert.deepEqual(deadDealers(cov).sort(), ['a', 'd']);
   const src = 'export const DEALERS = [\n  ["a", "A", "https://a.com", "email", "no"],\n  ["b", "B", "https://b.com", "email", "no"],\n  ["c", "C", "https://c.com", "email", "no"],\n  ["d", "D", "https://d.com", "contact", null]\n].map(([id]) => ({ id }));\n';
   const out = pruneCatalog(src, ['a', 'd']);

@@ -55,7 +55,7 @@ function walk(node, ctx, depth = 0) {
     fromOffers(node.offers, offers);
     const name = decodeEntities(node.name ?? '').trim();
     for (const o of offers) {
-      if (name) ctx.out.push({ name, url: abs(o.url || node.url || ctx.base, ctx.base), priceCents: o.cents, currency: o.currency || 'USD', inStock: o.inStock, image: imageOf(node.image, ctx.base) });
+      if (name) ctx.out.push({ name, url: abs(o.url || node.url || ctx.base, ctx.base), priceCents: o.cents, currency: o.currency || 'USD', inStock: o.inStock, image: imageOf(node.image, ctx.base), ...(typeof node.description === 'string' && node.description ? { desc: decodeEntities(node.description).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400) } : {}) });
     }
     if (node.hasVariant) walk(node.hasVariant, ctx, depth + 1);
     return;
@@ -115,7 +115,7 @@ export function extractShopify(json, origin) {
       const cents = priceToCents(v.price);
       if (!cents) continue;
       const vt = v.title && v.title !== 'Default Title' ? ` - ${v.title}` : '';
-      out.push({ name: `${p.title ?? ''}${vt}`.trim(), url: `${origin}/products/${encodeURIComponent(String(p.handle ?? ''))}`, priceCents: cents, currency: 'USD', inStock: typeof v.available === 'boolean' ? v.available : null, image: imageOf(p.images?.[0]?.src ?? p.image?.src, origin) });
+      out.push({ name: `${p.title ?? ''}${vt}`.trim(), url: `${origin}/products/${encodeURIComponent(String(p.handle ?? ''))}`, priceCents: cents, currency: 'USD', inStock: typeof v.available === 'boolean' ? v.available : null, image: imageOf(p.images?.[0]?.src ?? p.image?.src, origin), ...(p.body_html ? { desc: String(p.body_html).replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 400) } : {}) });
     }
   }
   return out;

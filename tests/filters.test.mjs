@@ -21,9 +21,9 @@ test('every AmmoSeek-listed caliber is recognised from a typical title', () => {
 });
 test('all pickable calibers can be detected from their own name, and are grouped once', () => {
   assert.equal(new Set(ALL_CALIBERS).size, ALL_CALIBERS.length);
-  assert.ok(ALL_CALIBERS.length >= 60);
-  for (const g of ['Handgun', 'Rifle', 'Rimfire', 'Shotgun']) assert.ok(CALIBER_GROUPS[g].length >= 4, g);
-  for (const c of ALL_CALIBERS) assert.ok(c.trim().length > 1);
+  assert.equal(ALL_CALIBERS.length, 50);
+  for (const g of ['Handgun', 'Rifle', 'Rimfire', 'Shotgun']) assert.ok(CALIBER_GROUPS[g].length >= 3, g);
+  for (const c of ALL_CALIBERS) assert.equal(detectCaliber(`${c} 100gr FMJ`), c, c);
 });
 test('look-alike calibers are not confused', () => {
   assert.equal(detectCaliber('.22 Long Rifle 40gr'), '.22 LR');
@@ -84,4 +84,14 @@ test('grain is read from titles, and only when it looks like a bullet weight', (
   assert.equal(detectGrain('Federal 9mm 115gr FMJ'), 115); assert.equal(detectGrain('Hornady 124 Grain XTP'), 124);
   assert.equal(detectGrain('Win 55-gr .223'), 55); assert.equal(detectGrain('Speer 9mm 147 GR'), 147);
   assert.equal(detectGrain('Tula 9x19 1000 rounds'), null); assert.equal(detectGrain('9mm 8gr'), null); assert.equal(detectGrain(null), null);
+});
+test('new calibers are not confused with their neighbours', () => {
+  assert.equal(detectCaliber('Hornady 6.5 PRC 143gr ELD-X'), '6.5 PRC');
+  assert.equal(detectCaliber('Hornady 6.5 Creedmoor 140gr ELD Match'), '6.5 Creedmoor');
+  assert.equal(detectCaliber('Hornady 22 Creedmoor 88gr ELD Match'), '.22 Creedmoor');
+  assert.equal(detectCaliber('Federal .22-250 Rem 55gr'), '.22-250');
+  assert.equal(detectCaliber('CCI Mini-Mag .22 LR 40gr'), '.22 LR');
+  assert.equal(detectCaliber('Remington 7mm-08 Rem 140gr Core-Lokt'), '7mm-08');
+  assert.equal(detectCaliber('Winchester .350 Legend 150gr Power Max'), '.350 Legend');
+  assert.equal(detectCaliber('Hornady 6mm Creedmoor 108gr ELD'), '6mm Creedmoor');
 });

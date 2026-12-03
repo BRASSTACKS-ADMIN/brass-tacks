@@ -100,7 +100,7 @@ One file holds everything. Columns:
 `index.html` · `styles.css` · `app.js` (UI) · `compare.js` (Compare sites) · `lib.js` (all math/parsing/validation/CSV, unit-tested) · `db.js` (IndexedDB) · `sw.js` (offline cache) · `manifest.webmanifest` · `icons/` · `proxy/` (scraper: `extract.js`, `scrape.js`, `handler.js`, `worker.js`, `server.mjs`, `wrangler.toml`) · `tests/`
 
 ## Settings (cog, top-right)
-- **Themes:** Blackout (default), Light, Multicam, Digital, Snow, Black Multicam. Saved on the device and applied before first paint (no flash).
+- **Themes:** Blackout (default), Light, Topographic, Night, Woodland, Transitional, Arid, Digital, Tiger Stripe, Fleck, Alpine (original, seamless patterns in `themes/*.webp`; old Multicam/Snow/Black Multicam choices move to Transitional/Alpine/Night). Saved on the device and applied before first paint (no flash).
 - **PIN lock (4–6 digits):** set, change or remove inside the app. It is asked only when the app is opened fresh — not when you switch back from another app or tab. Stored as a salted PBKDF2 hash; 5 wrong tries → timeout that survives reloads. It is a screen lock, **not encryption**. Needs https (or localhost). "Forgot PIN?" erases all data on the device (restore from your CSV backup).
 - **Open on screen** and **default order size** for site comparison.
 - **Prices:** your purchases, sites, settings and recent searches are kept permanently. Scraped prices are only the latest snapshot: each refresh replaces that page's old results (max 300 per page), anything older than 14 days is dropped automatically, and the service worker caches only the app's own files. Opening Compare auto-refreshes prices older than 5 minutes (toggle in Settings). The proxy stores nothing.
@@ -109,7 +109,7 @@ One file holds everything. Columns:
 Tests: `npm test` (55 checks) plus the browser suites in your verify folder.
 
 ## Standard dealers (Compare → Dealers)
-`catalog.js` holds the 107 dealers from the "CA FFL03 + COE friendly ammo dealers" sheet, keeping only the columns that matter for pricing: **name, website, how they want your FFL03+COE (upload / email / account first / contact / phone), whether tax is charged at checkout, and warnings** (contact details and forum links are left out). Nothing is on by default: each person switches on the dealers to compare. Switching one off hides it (never scraped, never shown) and switching it back on restores its saved pages and rules. Your own sites appear in the same list.
+`catalog.js` holds 218 dealers: the 107 from the "CA FFL03 + COE friendly ammo dealers" sheet plus about 110 more online retailers added later, keeping only the columns that matter for pricing: **name, website, how they want your FFL03+COE (upload / email / account first / contact / phone), whether tax is charged at checkout, and warnings** (contact details and forum links are left out). Nothing is on by default: each person switches on the dealers to compare. Switching one off hides it (never scraped, never shown) and switching it back on restores its saved pages and rules. Your own sites appear in the same list.
 - **Ammo page needed:** the sheet lists store home pages, so after turning a dealer on, paste the link to its 9mm/ammo category page. That page is what gets scraped.
 - **Shipping** isn't in the sheet: set it once per dealer with Edit (the card says "Shipping not set" until you do).
 - **Tax:** "No" → 0%. "Yes" → the rate you enter in Settings. Unlisted → 0%. Editing a dealer's tax yourself overrides this.

@@ -433,7 +433,7 @@ const CAL_PATTERNS = [
   ['.45-70', /(?:^|[^\d])\.?45\s*[-/]\s*70\b/i],
   ['.45 ACP', /(?:^|[^\d])\.?45\s*(?:acp|auto)\b/i],
   ['.45 Colt', /(?:^|[^\d])\.?45\s*(?:lc|long colt|colt)\b/i],
-  ['.40 S&W', /(?:^|[^\d])\.?40\s*(?:s\s*&\s*w|sw|smith)/i],
+  ['.40 S&W', /(?:^|[^\d])\.?40\s*(?:s\s*&\s*w|sw|smith|cal(?:iber)?\b)/i],
   ['10mm', /\b10\s?mm\b/i],
   ['.38 Super', /(?:^|[^\d])\.?38\s*super\b/i],
   ['.38 Special', /(?:^|[^\d])\.?38\s*(?:spl|special)\b/i],
@@ -450,6 +450,12 @@ const CAL_PATTERNS = [
   ['7.62x25', /7\.62\s?x\s?25|tokarev/i],
   ['7.5 FK', /7\.5\s*fk/i],
   // rifle
+  ['.22-250', /(?:^|[^\d])\.?22\s*-\s*250\b/i],
+  ['.22 Creedmoor', /(?:^|[^\d.])\.?22\s*(?:creedmoor|cm)\b/i],
+  ['6mm Creedmoor', /6\s?mm\s*(?:creedmoor|cm)\b/i],
+  ['6.5 PRC', /6\.5\s*(?:mm\s*)?prc/i],
+  ['.350 Legend', /(?:^|[^\d])\.?350\s*legend/i],
+  ['7mm-08', /7\s?mm\s*-\s*08\b|7mm08/i],
   ['.300 Win Mag', /300\s*win(?:chester)?\s*mag/i],
   ['.300 PRC', /300\s*prc/i],
   ['.300 BLK', /300\s*(?:aac\s*)?(?:blackout|blk)|300\s*aac/i],
@@ -483,15 +489,20 @@ const CAL_PATTERNS = [
 ];
 
 /** For the caliber picker: every caliber the app can recognise, in sensible groups. */
-export const CALIBER_GROUPS = (() => {
-  const names = CAL_PATTERNS.map(([n]) => n);
-  const pick = (list) => list.filter((n) => names.includes(n));
-  const handgun = pick(['9mm', '.45 ACP', '.380 ACP', '10mm', '.357 Mag', '.40 S&W', '.38 Special', '5.7x28', '.44 Mag', '.32 ACP', '.45 Colt', '.44 Special', '.32 S&W Long', '.38 Super', '9mm Makarov', '.357 SIG', '7.62x25', '.30 Super Carry', '.32 H&R Mag', '7.5 FK', '.45 GAP', '.454 Casull', '.500 S&W', '.25 ACP']);
-  const rifle = pick(['5.56 NATO', '.223 Rem', '.300 BLK', '.308 Win', '7.62x51', '7.62x39', '6.5 Creedmoor', '.30-06', '7.62x54R', '8mm Mauser', '.45-70', '.300 Win Mag', '6.5 Grendel', '6mm ARC', '.243 Win', '.300 PRC', '7mm PRC', '.270 Win', '5.45x39', '.30-30 Win', '.240 Weatherby', '.30 Carbine', '7mm Rem Mag', '.450 Bushmaster', '.50 BMG']);
-  const rimfire = pick(['.22 LR', '.22 WMR', '.17 HMR', '.17 WSM', '.22 Long', '.22 Short', '.17 HM2', '.22 CB', '9mm Flobert', '.25 Stevens']);
-  const shotgun = pick(['12ga', '20ga', '16ga', '28ga', '.410 bore']);
-  return { Handgun: handgun, Rifle: rifle, Rimfire: rimfire, Shotgun: shotgun };
-})();
+/**
+ * The 50 calibers the app searches (picker + hourly crawl). Rifle order follows AmmoSeek's published search share (top 20,
+ * with .308 and 7.62x51 kept apart); the rest follows a 2025 US popularity ranking of the top 50 calibers, trimmed to what
+ * the dealers on the list actually stock. Recognising a caliber in a title (CAL_PATTERNS) still covers many more.
+ * To add one later: put its name in the right group below (and a pattern in CAL_PATTERNS if it is new).
+ */
+export const CALIBER_GROUPS = {
+  Handgun: ['9mm', '.45 ACP', '.40 S&W', '.380 ACP', '.38 Special', '.357 Mag', '10mm', '.44 Mag', '5.7x28', '.45 Colt', '.32 ACP', '.357 SIG'],
+  Rifle: ['5.56 NATO', '.308 Win', '.300 BLK', '.223 Rem', '7.62x39', '6.5 Creedmoor', '.30-06', '.45-70', '.243 Win', '5.45x39', '.300 Win Mag', '6.5 Grendel',
+    '8mm Mauser', '7.62x54R', '.22 Creedmoor', '6.5 PRC', '.30-30 Win', '6mm ARC', '7mm PRC', '.50 BMG', '7.62x51', '.270 Win', '7mm Rem Mag', '.450 Bushmaster',
+    '.350 Legend', '.300 PRC', '7mm-08', '.22-250', '6mm Creedmoor', '.30 Carbine'],
+  Rimfire: ['.22 LR', '.22 WMR', '.17 HMR'],
+  Shotgun: ['12ga', '20ga', '.410 bore', '28ga', '16ga'],
+};
 export const ALL_CALIBERS = Object.values(CALIBER_GROUPS).flat();
 
 // ---------- casing and brand, read from the product title ----------
@@ -536,8 +547,25 @@ export function detectBrand(text) {
   for (const [name, re] of BRAND_PATTERNS) if (re.test(s)) return name;
   return null;
 }
-export const brandOf = (l) => detectBrand(l?.name);
-export const casingOf = (l) => detectCasing(l?.name);
+const _brand = new WeakMap(); const _casing = new WeakMap();
+export const brandOf = (l) => { if (!l || typeof l !== 'object') return detectBrand(l?.name); if (!_brand.has(l)) _brand.set(l, detectBrand(l.name)); return _brand.get(l); };
+export const casingOf = (l) => { if (!l || typeof l !== 'object') return detectCasing(l?.name); if (!_casing.has(l)) _casing.set(l, detectCasing(l.name)); return _casing.get(l); };
+
+// ---------- free-text search over listing titles ----------
+const SYN = [[/\bgrains?\b/g, 'gr'], [/\b(rounds?|rds?|cartridges?|count|ct)\b/g, 'rd'], [/\bhollow\s*points?\b/g, 'hp'], [/\bfull\s*metal\s*jacket\b/g, 'fmj'],
+  [/\bluger\b|\bparabellum\b|\b9\s*x\s*19\b/g, '9mm'], [/\bgauge\b/g, 'ga'], [/\bremington\b/g, 'rem'], [/\bwinchester\b/g, 'win'], [/\bcreedmoor\b/g, 'cm'], [/\bblackout\b/g, 'blk'], [/\bsmith\s*(?:&|and)\s*wesson\b|\bs\s*&\s*w\b/g, 'sw']];
+/** Lowercase, synonyms folded ("grain"→"gr", "Luger"→"9mm"), "124 gr"→"124gr", punctuation gone (".45" = "45"). */
+export function searchNorm(text) {
+  let t = String(text ?? '').toLowerCase().replace(/&amp;/g, '&');
+  for (const [re, to] of SYN) t = t.replace(re, ` ${to} `);
+  t = t.replace(/(\d),(\d{3})\b/g, '$1$2').replace(/(\d)\s+(gr|rd|ga|mm)\b/g, '$1$2').replace(/[^a-z0-9]+/g, ' ');
+  return ` ${t.trim()} `;
+}
+/** Every word of the query must appear (any order): "hst 124 federal" finds "Federal Premium HST 9mm Luger 124 Grain JHP". */
+export function matchesQuery(text, q) {
+  const words = searchNorm(q).trim().split(' ').filter(Boolean); if (!words.length) return true;
+  const hay = searchNorm(text); return words.every((w) => hay.includes(w));
+}
 /** Casing filter: '', 'brass' (brass or nickel-plated), 'steel', 'aluminum', 'nosteel', 'nobrass', 'noalum'. */
 export function casingMatches(filter, c) {
   switch (filter) {
@@ -570,6 +598,7 @@ export function parseRounds(title) {
   const pats = [
     /(\d{1,6})\s*-?\s*(?:rounds?|rds?|cartridges?|shells?)\b/i,
     /(?:box|case|pack|bulk|carton|tray|bag|can)\s*(?:of|-|:)?\s*(\d{1,6})\b/i,
+    /\b(\d{1,4})\s*\/\s*(?:box|bx|pk|pack|case)\b/i,
     /(\d{1,6})\s*-?\s*(?:ct|count|pk)\b/i,
   ];
   for (const re of pats) {
@@ -577,6 +606,52 @@ export function parseRounds(title) {
     if (mm) { const n = +mm[1]; if (n >= 1 && n <= 100000) return n; }
   }
   return null;
+}
+
+/**
+ * Rounds per pack from a product DESCRIPTION, used only when the title doesn't say. Looks for "N rounds / rds / count / ct",
+ * ignores "per round" prices, and gives up (null) when the text names two different counts (e.g. "50 per box, 1000 per case")
+ * so a wrong guess never reaches the price-per-round maths.
+ */
+export function roundsFromText(text) {
+  const s = String(text ?? '').slice(0, 600).replace(/(\d),(\d{3})\b/g, '$1$2');
+  const found = new Set(); let m;
+  const re = /(?<!per\s)(?<![\d.$])(\d{1,5})\s*-?\s*(?:rounds?|rds?|ct|count|cartridges?|shells?)\b/gi;
+  while ((m = re.exec(s))) { const n = +m[1]; if (n >= 5 && n <= 20000) found.add(n); }
+  const boxes = parseRounds(s); if (boxes) found.add(boxes);
+  return found.size === 1 ? [...found][0] : null;
+}
+
+
+// ---------- last resort: a GUESSED rounds-per-pack, from the price ----------
+// Typical retail cents per round for plain target/practice ammo (rough, deliberately wide bands; they are checked, not trusted).
+const TYPICAL_CPR = { '9mm': 27, '.380 ACP': 38, '.40 S&W': 38, '10mm': 55, '.45 ACP': 45, '.38 Special': 45, '.357 Mag': 60, '.44 Mag': 90, '.32 ACP': 50,
+  '.22 LR': 9, '.22 WMR': 25, '.17 HMR': 30, '5.56 NATO': 38, '.223 Rem': 38, '.300 BLK': 60, '.308 Win': 75, '7.62x51': 75, '7.62x39': 35, '5.45x39': 35, '6.5 Creedmoor': 110,
+  '.30-06': 95, '.243 Win': 100, '.270 Win': 100, '7.62x54R': 45, '.22-250': 100, '.22 Creedmoor': 150, '6mm Creedmoor': 140, '6.5 PRC': 170, '.350 Legend': 75, '7mm-08': 110, '.45-70': 190, '.300 Win Mag': 170, '6.5 Grendel': 75, '.357 SIG': 55, '.45 Colt': 85, '5.7x28': 50, '7mm PRC': 190, '.300 PRC': 220, '7mm Rem Mag': 150, '.450 Bushmaster': 130, '8mm Mauser': 90, '6mm ARC': 105, '.30-30 Win': 95, '.50 BMG': 400, '.30 Carbine': 55, '12ga': 55, '20ga': 55, '.410 bore': 75, '16ga': 80, '28ga': 90 };
+export const PACKS = { rimfire: [50, 100, 325, 500, 525, 550, 1000, 1400, 5000], shotgun: [5, 10, 25, 100, 250], pistol: [20, 25, 50, 100, 200, 250, 500, 1000], rifle: [20, 50, 100, 200, 500, 1000] };
+export const DEFENSE = /\b(jhp|hst|gold\s*dot|hydra[\s-]*shok|critical\s*(?:defense|duty)|pdx\d?|ranger|v-?crown|defense|defence|self[\s-]*defense|personal\s*protection|bonded|xtp|hp\b|hollow\s*point|buckshot|00\s*buck|slug)\b/i;
+export const PREMIUM = /\b(accubond|partition|barnes|ttsx|tsx|vor-?tx|trophy|elk|e-?tip|nosler|berger|sierra|match(?:king)?|smk|eld-?[mx]|amax|a-max|gamechanger|hunt(?:ing|er)?|precision|deer|bonded|copper|solid|safari|premium|elite|ballistic\s*tip|sst|v-?max|tipped|lehigh|lead[\s-]*free)\b/i;
+/**
+ * Guess how many rounds are in a pack when the title, description and per-round price all failed to say.
+ * It only answers when the price points clearly to ONE standard pack size for that caliber and type of ammo; defense and
+ * premium hunting loads are expected to cost roughly double per round. Anything unclear returns null (→ "Needs a quick look").
+ * The result is ALWAYS a guess: the app labels it "estimated" and never crowns it "Cheapest".
+ */
+/** 'defense' | 'premium' | 'target', from the title. Defense and premium hunting loads cost roughly double per round. */
+export const ammoClass = (name) => (DEFENSE.test(name) ? 'defense' : PREMIUM.test(name) ? 'premium' : 'target');
+export const packGroup = (caliber) => (['.22 LR', '.22 WMR', '.17 HMR', '.17 WSM', '.22 Long', '.22 Short', '.17 HM2'].includes(caliber) ? 'rimfire' : ['12ga', '20ga', '.410 bore', '16ga', '28ga'].includes(caliber) ? 'shotgun' : /^(9mm|\.380 ACP|\.40 S&W|10mm|\.45 ACP|\.38 Special|\.357 Mag|\.44 Mag|\.32 ACP|\.45 Colt|\.44 Special|5\.7x28|\.38 Super|9mm Makarov|\.25 ACP|\.357 SIG)$/.test(caliber) ? 'pistol' : 'rifle');
+/** `learned` (optional): cents per round seen THIS crawl for this caliber, by class, from listings whose count was stated. */
+export function estimateRounds(name, priceCents, caliber, learned = null) {
+  const cls = ammoClass(name);
+  const base = learned?.[cls] ?? learned?.target ?? TYPICAL_CPR[caliber]; if (!base || !Number.isFinite(priceCents) || priceCents <= 0) return null;
+  const group = packGroup(caliber);
+  const mult = learned?.[cls] ? 1 : cls === 'defense' ? (group === 'shotgun' ? 1.7 : 2) : cls === 'premium' ? 2.2 : 1;
+  const want = base * mult; // cents per round we expect
+  const scored = PACKS[group].map((n) => ({ n, d: Math.abs(Math.log(priceCents / n / want)) })).sort((a, b) => a.d - b.d);
+  const [a, b] = scored;
+  if (a.d > Math.log(1.6)) return null;                    // nothing is close to a believable price
+  if (b && b.d - a.d < 0.4) return null;                   // two pack sizes fit about equally: don't guess
+  return a.n;
 }
 
 // ---------- comparison: site rules & estimated checkout ----------
@@ -654,7 +729,8 @@ const ALIAS_EXTRA = {
   '.380 ACP': ['380', '380-acp', '380-auto'], '.300 BLK': ['300-blackout', '300-blk', '300-aac-blackout', '300blk'], '6.5 Creedmoor': ['6.5-creedmoor', '65-creedmoor', '6.5cm'],
   '10mm': ['10mm', '10mm-auto'], '.357 Mag': ['357-mag', '357-magnum'], '.40 S&W': ['40-s-w', '40-sw', '40sw', '40-smith-wesson'], '.38 Special': ['38-special', '38-spl'],
   '.30-06': ['30-06', '3006', '30-06-springfield'], '5.7x28': ['5.7x28', '57x28'], '.44 Mag': ['44-mag', '44-magnum', '44-remington-magnum'], '7.62x54R': ['7.62x54r', '762x54r'],
-  '.22 WMR': ['22-wmr', '22-magnum', '22-win-mag'], '.17 HMR': ['17-hmr'], '.243 Win': ['243', '243-win', '243-winchester'], '.45 Colt': ['45-colt', '45-long-colt'],
+  '.22 WMR': ['22-wmr', '22-magnum', '22-win-mag'], '.22-250': ['22-250', '22-250-rem', '22-250-remington'], '.22 Creedmoor': ['22-creedmoor'], '6mm Creedmoor': ['6mm-creedmoor'],
+  '6.5 PRC': ['6.5-prc', '65-prc'], '.350 Legend': ['350-legend'], '7mm-08': ['7mm-08', '7mm-08-remington'], '.45-70': ['45-70', '45-70-govt', '45-70-government'], '.17 HMR': ['17-hmr'], '.243 Win': ['243', '243-win', '243-winchester'], '.45 Colt': ['45-colt', '45-long-colt'],
 };
 /** Normalised search words for a caliber: "5.56" → "5-56". */
 export function aliasesFor(cal) {

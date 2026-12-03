@@ -25,6 +25,32 @@ export async function loadIndex(dataBase, fetchImpl = fetch) {
   if (!j || j.format !== FORMAT || !Array.isArray(j.calibers)) return null;
   return { updated: Date.parse(j.updated) || 0, calibers: j.calibers.filter((c) => c && typeof c.name === 'string'), dealers: Array.isArray(j.dealers) ? j.dealers.filter((x) => typeof x === 'string').slice(0, 500) : null };
 }
+/** Discount notices from each dealer's home page: { dealerId: [{ c?: 'CODE', t: 'text' }] }. Always re-checked; anything odd is dropped. */
+/**
+ * Dealer notes from each home page: { offers: { id: [{ c?, t }] }, ship: { id: { all? | free? | flat? } } }.
+ * Offers older than 12 h are dropped (they change often); shipping rules are kept up to 7 days. Anything odd is dropped.
+ */
+export async function loadDealerNotes(dataBase, fetchImpl = fetch) {
+  const res = { offers: {}, ship: {} };
+  if (!base(dataBase)) return res;
+  const j = await getJson(`${base(dataBase)}promos.json`, fetchImpl);
+  if (!j || j.format !== FORMAT || typeof j.dealers !== 'object' || !j.dealers) return res;
+  const age = Date.now() - (Date.parse(j.updated) || 0); const okId = (id) => /^[a-z0-9-]{1,60}$/.test(id);
+  if (age <= 12 * 3600000) for (const [id, list] of Object.entries(j.dealers)) {
+    if (!okId(id) || !Array.isArray(list)) continue;
+    const ok = list.slice(0, 2).map((x) => ({ c: typeof x?.c === 'string' && /^[A-Z0-9_-]{3,20}$/.test(x.c) ? x.c : null, t: typeof x?.t === 'string' ? x.t.replace(/[^\x20-\x7E]/g, ' ').trim().slice(0, 160) : '' })).filter((x) => x.t.length >= 8);
+    if (ok.length) res.offers[id] = ok;
+  }
+  const cents = (v, max) => (Number.isInteger(v) && v >= 0 && v <= max ? v : null);
+  if (age <= 7 * 86400000 && j.ship && typeof j.ship === 'object') for (const [id, r] of Object.entries(j.ship)) {
+    if (!okId(id) || !r || typeof r !== 'object') continue;
+    if (r.all === true) { res.ship[id] = { all: true }; continue; }
+    const free = cents(r.free, 100000), flat = cents(r.flat, 5000);
+    if (free != null || flat != null) res.ship[id] = { ...(free != null ? { free } : {}), ...(flat != null ? { flat } : {}) };
+  }
+  return res;
+}
+export async function loadPromos(dataBase, fetchImpl = fetch) { return (await loadDealerNotes(dataBase, fetchImpl)).offers; }
 export async function loadCaliber(dataBase, cal, fetchImpl = fetch) {
   if (!base(dataBase) || !cal) return null;
   const j = await getJson(`${base(dataBase)}${fileFor(cal)}`, fetchImpl);
@@ -56,7 +82,7 @@ export function toListings(snap, sites, now = Date.now()) {
       const id = `${site.id}|${p.url}|${p.name}`; if (seen.has(id)) continue; seen.add(id);
       const tk = pics.size ? L.thumbKey(p.name, snap.caliber) : null; const tail = tk ? tk.split('/')[1] : null;
       const thumb = tail && pics.has(tail) ? `thumbs/${slug(snap.caliber)}/${tail}.webp` : null;
-      out.push({ id, siteId: site.id, pageUrl: home, name: p.name, url: p.url, priceCents: p.priceCents, inStock: p.inStock, rounds: r, caliber: snap.caliber, override: null, scrapedAt: at, fromSnapshot: true, old: it.o === 1, thumb });
+      out.push({ id, siteId: site.id, pageUrl: home, name: p.name, url: p.url, priceCents: p.priceCents, inStock: p.inStock, rounds: r, estRounds: it.e === 1 && Number.isInteger(it.r), matchedRounds: it.e === 2 && Number.isInteger(it.r), oddCount: it.q === 1, caliber: snap.caliber, override: null, scrapedAt: at, fromSnapshot: true, old: it.o === 1, thumb });
       seenDealers.add(it.d); info.oldest = Math.min(info.oldest, at); info.newest = Math.max(info.newest, at);
     } catch { /* one bad item never matters */ }
   }
