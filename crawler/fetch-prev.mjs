@@ -20,7 +20,7 @@ export async function fetchPrev(base, out, fetchImpl = fetch) {
       fs.writeFileSync(path.join(out, name), text); return true;
     } catch { return false; }
   };
-  const queue = [...ALL_CALIBERS.map((c) => `${slug(c)}.json`), 'promos.json']; const worker = async () => { for (let f = queue.shift(); f; f = queue.shift()) if (await get(f)) n++; };
+  const queue = [...ALL_CALIBERS.map((c) => `${slug(c)}.json`), 'promos.json', 'memory.json']; const worker = async () => { for (let f = queue.shift(); f; f = queue.shift()) if (await get(f)) n++; };
   await Promise.all(Array.from({ length: 6 }, worker));
   // pictures already saved last time (so they are never downloaded from dealers again)
   const jobs = [];

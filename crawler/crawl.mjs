@@ -7,12 +7,13 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { DEALERS } from '../catalog.js';
-import { detectCaliber, parseRounds, roundsFromText, thumbKey } from '../lib.js';
+import { detectCaliber, parseRounds, roundsFromText, roundsFromSuffix, suffixCount, isAmmoTitle, thumbKey } from '../lib.js';
 import { cleanProduct } from '../links.js';
 import { ALL_CALIBERS } from '../lib.js';
 import { dueCalibers, slug, tierOf } from './calibers.js';
 import { crawlPromos } from './promos.mjs';
 import { inferRounds } from './rounds.mjs';
+import { loadMemory, rememberRun, memoryStats } from './memory.mjs';
 import { makeWeb } from './web.js';
 import { buildThumbs, attachThumbs, makeResizer } from './thumbs.mjs';
 import { fetchCatalog, groupByCaliber } from './catalog.mjs';
@@ -30,12 +31,14 @@ export function itemsFromPage(dealer, cal, pageUrl, products, imgs = null) {
     const p = cleanProduct(raw, homes, pageUrl);
     if (!p || p.currency !== 'USD') continue;
     if (detectCaliber(p.name) !== cal) continue;                           // wrong caliber on a mixed page
+    if (!isAmmoTitle(p.name)) continue;                                    // magazines, guns, holsters, reloading parts…
     // A variant suffix (' - Case of 1000 Rounds') describes what this exact price buys, so it beats a count earlier in the title.
-    const tail = p.name.includes(' - ') ? parseRounds(p.name.slice(p.name.lastIndexOf(' - '))) : null;
+    const tail = p.name.includes(' - ') ? (parseRounds(p.name.slice(p.name.lastIndexOf(' - '))) ?? roundsFromSuffix(p.name)) : null;
     const r = tail ?? parseRounds(p.name) ?? roundsFromText(raw.desc);   // title, then description; missing ones are worked out by inferRounds
 
     if (imgs) { const k = thumbKey(p.name, cal); if (k && !imgs.has(k) && typeof raw.image === 'string' && /^https:\/\//i.test(raw.image)) imgs.set(k, raw.image); }
-    out.push({ d: dealer.id, n: p.name, u: p.url, p: p.priceCents, ...(r ? { r } : {}), ...(p.inStock === true ? { s: 1 } : {}) });
+    const cand = !r ? suffixCount(p.name) : null;                          // e.g. "- 5200": a bulk count or a product code?
+    out.push({ d: dealer.id, n: p.name, u: p.url, p: p.priceCents, ...(r ? { r } : {}), ...(cand && !cand.sure ? { c: cand.n } : {}), ...(p.inStock === true ? { s: 1 } : {}) });
     if (out.length >= PER_PAGE_CAP) break;
   }
   return out;
@@ -48,7 +51,8 @@ const validPrev = (j, cal) => j && j.format === FORMAT && j.caliber === cal && A
  * Crawl the due calibers. `pages` = crawler/pages.json content. Returns { files: {name: object}, report }.
  * Nothing is written here (so it is easy to test); the command line below writes the files.
  */
-export async function crawl({ pages, web, calibers, prevDir = null, now = new Date(), concurrency = 12, dealers = DEALERS, catalogs = {} }) {
+export async function crawl({ pages, web, calibers, prevDir = null, now = new Date(), concurrency = 12, dealers = DEALERS, catalogs = {}, memory = null }) {
+  const mem = memory || loadMemory(prevDir ? readJson(path.join(prevDir, 'memory.json')) : null);
   const byId = new Map(dealers.map((d) => [d.id, d]));
   const files = {}; const report = { calibers: {}, failed: [], skippedRobots: 0 };
   const tasks = [];
@@ -74,7 +78,7 @@ export async function crawl({ pages, web, calibers, prevDir = null, now = new Da
         continue;
       }
       const R = results.get(t.cal);
-      let r; try { r = await web.listing(t.url, { maxPages: 5 }); } catch (e) { r = { ok: false, error: 'exception', message: String(e?.message || e) }; }
+      let r; try { r = await web.listing(t.url, { maxPages: 8 }); } catch (e) { r = { ok: false, error: 'exception', message: String(e?.message || e) }; }
       const slot = (R.dealers[t.d.id] ||= { ok: false, at: now.toISOString(), pages: 0, okPages: 0 });
       slot.pages++;
       if (r.ok) { slot.ok = true; slot.okPages++; R.items.push(...itemsFromPage(t.d, t.cal, r.finalUrl || t.url, r.products, R.imgs)); }
@@ -83,7 +87,8 @@ export async function crawl({ pages, web, calibers, prevDir = null, now = new Da
   }));
   for (const cal of calibers) {
     const R = results.get(cal);
-    inferRounds(R.items, cal); // learn this run's prices, fill missing pack sizes, flag counts that don't add up
+    inferRounds(R.items, cal, mem); // learn this run's prices (steadied by memory), fill missing box sizes, flag counts that don't add up
+    rememberRun(mem, cal, R.items, now); // …and remember what this run taught
     const prev = prevDir ? readJson(path.join(prevDir, `${slug(cal)}.json`)) : null;
     // dealers that failed this time (or had no result) keep yesterday's prices, marked old, for up to a day
     if (validPrev(prev, cal)) {
@@ -107,6 +112,8 @@ export async function crawl({ pages, web, calibers, prevDir = null, now = new Da
     report.calibers[cal] = { items: items.length, dealers: Object.values(R.dealers).filter((d) => d.ok).length, tier: tierOf(cal) };
   }
   const candidates = {}; for (const [cal, R] of results) candidates[cal] = Object.fromEntries(R.imgs);
+  files['memory.json'] = mem;   // the robot's memory, restored at the start of the next run
+  report.memory = memoryStats(mem);
   return { files, report, candidates };
 }
 
@@ -159,6 +166,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     } catch (e) { console.log(`Discount notices skipped: ${e?.message || e}`); }
   }
   if (thumbNote) console.log(thumbNote);
+  if (report.memory) console.log(`Memory: ${report.memory.products} products remembered across ${report.memory.calibers} calibers, ${report.memory.days} day(s) of going rates`);
   console.log(`Crawled ${calibers.length} calibers in ${((Date.now() - t0) / 1000).toFixed(0)} s`);
   for (const [c, r] of Object.entries(report.calibers)) console.log(`  ${c.padEnd(14)} ${String(r.items).padStart(5)} in-stock items from ${r.dealers} dealers`);
   if (report.failed.length) console.log(`${report.failed.length} page(s) failed (details in the log above are summarised by error): ${[...new Set(report.failed.map((f) => f.error))].join(', ')}`);

@@ -78,7 +78,9 @@ export function toListings(snap, sites, now = Date.now()) {
       const home = site.homeUrl;
       const p = cleanProduct({ name: it.n, url: it.u, priceCents: it.p, inStock: it.s === 1 ? true : null, currency: 'USD' }, [home], home);
       if (!p) continue;
-      const r = Number.isInteger(it.r) && it.r > 0 && it.r <= 100000 ? it.r : L.parseRounds(p.name);
+      if (!L.isAmmoTitle(p.name)) continue;   // older price files may still hold magazines, guns, holsters…
+      let r = Number.isInteger(it.r) && it.r > 0 && it.r <= 100000 ? it.r : (L.roundsFromSuffix(p.name) ?? L.parseRounds(p.name));
+      if (!r) { const c = L.suffixCount(p.name); if (c && L.priceFitsCount(p.name, p.priceCents, snap.caliber, c.n)) r = c.n; }   // "- 5200" only if the price fits
       const id = `${site.id}|${p.url}|${p.name}`; if (seen.has(id)) continue; seen.add(id);
       const tk = pics.size ? L.thumbKey(p.name, snap.caliber) : null; const tail = tk ? tk.split('/')[1] : null;
       const thumb = tail && pics.has(tail) ? `thumbs/${slug(snap.caliber)}/${tail}.webp` : null;

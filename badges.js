@@ -15,7 +15,8 @@ export const BADGE_LEGEND_HTML = `<div class="bdg-legend">
   ${row('mid', 'Tax', 'Charges tax; set your rate in Settings to include it')}
   ${row('ok', 'No tax', 'No tax at checkout')}
   ${row('unk', 'Tax ?', 'Unknown')}
-  <h4>Shipping (for your order size)</h4>
+  ${row('mid', 'CA 11%', 'California’s 11% ammo excise tax added (turned on in Settings)')}
+  <h4>Shipping (for one box)</h4>
   ${row('ok', 'Free ship', 'Free shipping')}
   ${row('mid', 'Ship $9.95', 'Shipping cost, included in the total')}
   ${row('unk', 'Ship ?', 'Unknown, so not included in the total')}

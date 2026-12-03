@@ -9,7 +9,7 @@ import { BOT_UA } from './web.js';
 
 export const MAX_DOWNLOAD = 1_500_000;   // bytes a dealer picture may be before we give up
 export const MAX_THUMB = 30_000;         // bytes a finished thumbnail may be
-export const MAX_PER_RUN = 250;          // new pictures fetched per run (the rest come on later runs)
+export const MAX_PER_RUN = 1000;          // new pictures fetched per run (the rest come on later runs)
 const KEY_OK = /^[a-z0-9]+(?:-[a-z0-9]+)*\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 /** What kind of picture is this, judged by its first bytes (never by what the server claims). */

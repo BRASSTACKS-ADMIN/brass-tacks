@@ -1,5 +1,5 @@
 // Offline support. Bump CACHE_VERSION on every release so phones pick up new files.
-const CACHE_VERSION = 'v28';
+const CACHE_VERSION = 'v37';
 const CACHE = `ammo-cost-log-${CACHE_VERSION}`;
 const SHELL = [
   './', 'index.html', 'styles.css', 'app.js', 'lib.js', 'db.js', 'compare.js', 'settings.js', 'catalog.js', 'config.js', 'feedback-spec.js', 'help.js', 'profile.js', 'links.js', 'snapshot.js', 'badges.js', 'install.js', 'manifest.webmanifest',

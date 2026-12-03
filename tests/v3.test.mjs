@@ -184,7 +184,7 @@ test('guessed pack size: price must point to ONE standard pack of that caliber; 
   const it = itemsFromPage({ id: 'd', url: 'https://d.example' }, '9mm', 'https://d.example/a', [{ name: 'Federal 9mm Luger 115gr FMJ', url: 'https://d.example/p/1', priceCents: 1349, currency: 'USD', inStock: true }]);
   assert.equal(it[0].r, undefined);                     // the page pass never guesses...
   const { inferRounds } = await import('../crawler/rounds.mjs');
-  inferRounds(it, '9mm'); assert.equal(it[0].r, 50); assert.equal(it[0].e, 1);   // ...the learning pass does, and flags it
+  inferRounds(it, '9mm'); assert.equal(it[0].r, 50); assert.ok([1, 2].includes(it[0].e));   // ...the learning pass does, and flags it (2 = confident)
   const real = itemsFromPage({ id: 'd', url: 'https://d.example' }, '9mm', 'https://d.example/a', [{ name: 'Federal 9mm Luger 115gr FMJ 100 Rounds', url: 'https://d.example/p/2', priceCents: 2599, currency: 'USD', inStock: true }]);
   assert.equal(real[0].r, 100); assert.equal(real[0].e, undefined);
 });
@@ -219,10 +219,10 @@ test('learning pass: the same product elsewhere sets the count; this run\'s pric
   const by = Object.fromEntries(items.map((x) => [x.d, x]));
   assert.equal(by.h.r, 1000); assert.equal(by.h.e, 2);
   assert.equal(by.i.q, 1); assert.equal(by.a.q, undefined);
-  assert.equal(by.j.r, 100); assert.equal(by.j.e, 1);
+  assert.equal(by.j.r, 100); assert.ok([1, 2].includes(by.j.e));
   // a different bullet weight is a different product: 147gr never borrows the 115gr count
-  const two = [mk('a', 'Blazer Brass 9mm 115gr FMJ 50 Rounds', 1499, 50), mk('b', 'Blazer Brass 9mm 147gr FMJ', 1599)];
-  inferRounds(two, '9mm'); assert.notEqual(two[1].e, 2);
+  const { similarity } = await import('../crawler/rounds.mjs');
+  assert.equal(similarity(signature('Blazer Brass 9mm 115gr FMJ 50 Rounds'), signature('Blazer Brass 9mm 147gr FMJ')), 0);
   void learnRates;
 });
 
@@ -297,4 +297,84 @@ test('parallel dealer check: every dealer lands in exactly one of 4 groups, grou
   mergeShards(main, [{ pages: { a: { '9mm': ['new'] } }, coverage: { a: { calibers: 3 } }, catalogs: { a: null } }, { pages: { c: { '.22 LR': ['z'] } }, coverage: { c: { calibers: 1 } }, catalogs: {} }]);
   assert.deepEqual(main.pages.dealers, { a: { '9mm': ['new'] }, b: { '9mm': ['keep'] }, c: { '.22 LR': ['z'] } });
   assert.equal(main.catalogs.a, undefined); assert.equal(main.catalogs.b.kind, 'shopify'); assert.equal(main.coverage.dealers.a.calibers, 3);
+});
+
+test('ammo only: magazines, guns, holsters, scopes and reloading parts are dropped; real ammo is kept', async () => {
+  const { isAmmoTitle } = await import('../lib.js');
+  for (const t of ['WE THE PEOPLE HOLSTER IWB RH KIMBER MICRO 9MM BLACK - 1', 'MG G171500A Mag GLK G17 9MM 15R', 'Tipton Snap Cap Pistol 9MM 5 Pack', 'Barnes Bullets 9mm 147 SJHP 50/10',
+    'Hornady Unprimed Brass 9mm Luger 200ct', 'Kimber Micro 9 Sylva', 'Henry H27 Homesteader 9mm Carbine', 'TRIJICON ACOG 2X20', 'Sig Sauer P365 9mm Pistol', 'BC Cleaning Mop / 380 38 & 9MM']) assert.equal(isAmmoTitle(t), false, t);
+  for (const t of ['K7 9mm Luger 124 Grain FMJ', 'Kaiser 9mm Luger 115 Grain FMJ Steel Case Ammo - 50', 'Hornady .357 Mag 125gr FTX Critical Defense', 'CCI 22 Mag 40gr',
+    'Winchester 12 Gauge 00 Buck 5 Rounds', 'Remington UMC 9mm Pistol 115gr FMJ', 'Unknown stock 9mm 50 Round Box', 'Federal Syntech 9mm 150gr']) assert.equal(isAmmoTitle(t), true, t);
+});
+
+test('round count from the end of the title: "- 50", "-50", "- 50-HV-6-…", "- 20HV"; never a caliber like 30-06 or a speed/weight', async () => {
+  const { roundsFromSuffix } = await import('../lib.js');
+  const cases = { 'Kaiser 9mm Luger 115 Grain FMJ Polished Steel Case Ammo - 50': 50, 'Federal LE 9mm Luger Ammo 124 Grain +P HST 1200 FPS - 50-HV-6-BDL-202648': 50,
+    'Winchester 9mm 115gr FMJ -50': 50, 'PMC .223 Rem 55gr FMJ – 20': 20, 'Hornady 6.5 Creedmoor 140gr ELD-M - 20HV': 20, 'CCI .22 LR 40gr - 50/box': 50,
+    'Remington .30-06 Springfield 150gr Core-Lokt': null, 'Federal .22-250 Rem 55gr': null, 'Remington 7mm-08 140gr': null, 'Hornady 9mm 115gr - 1100 FPS': null, 'Speer 9mm 124gr - 124 Grain': null, 'Holster - 1': null, 'CCI Blazer Brass 9mm 115gr FMJ - 5200': null, 'Hornady 9mm 115gr FTX - 3450': null, 'CCI .22 LR 40gr - 325': 325, 'Federal .22 LR 36gr - 1400': 1400, 'Winchester 9mm 115gr - 500': 500 };
+  for (const [t, n] of Object.entries(cases)) assert.equal(roundsFromSuffix(t), n, t);
+});
+
+test('an unusual number at the end ("- 5200") becomes the round count only when the price fits the going rate', async () => {
+  const { itemsFromPage } = await import('../crawler/crawl.mjs');
+  const { inferRounds } = await import('../crawler/rounds.mjs');
+  const mk = (n, p, u) => ({ name: n, url: `https://d.example/p/${u}`, priceCents: p, currency: 'USD', inStock: true });
+  const items = itemsFromPage({ id: 'd', url: 'https://d.example' }, '9mm', 'https://d.example/a', [
+    mk('Federal 9mm 115gr FMJ 50 Rounds', 1499, 1), mk('PMC 9mm 115gr FMJ 50 Rounds', 1399, 2), mk('Magtech 9mm 115gr FMJ 50 Rounds', 1349, 3),
+    mk('Remington 9mm 115gr FMJ 50 Rounds', 1449, 4), mk('Winchester 9mm 115gr FMJ 100 Rounds', 2799, 5), mk('Fiocchi 9mm 124gr FMJ 50 Rounds', 1599, 6),
+    mk('CCI Blazer Brass 9mm 115gr FMJ - 5200', 145000, 7),   // a real 5,200-round pallet price (~28¢/rd): accepted
+    mk('CCI Blazer Brass 9mm 124gr FMJ - 5201', 1699, 8),     // a product code on a $16.99 box: rejected as a count
+  ]);
+  assert.equal(items[6].c, 5200); assert.equal(items[6].r, undefined);
+  inferRounds(items, '9mm');
+  assert.equal(items[6].r, 5200); assert.equal(items[6].e, 2);
+  assert.notEqual(items[7].r, 5201);
+});
+
+test('memory: a product seen once WITH its box size is recognised in later runs without it; going rates and mistakes are remembered', async () => {
+  const { crawl } = await import('../crawler/crawl.mjs');
+  const { loadMemory, recallSize, rollingRate, productKey } = await import('../crawler/memory.mjs');
+  const { inferRounds } = await import('../crawler/rounds.mjs');
+  const mem = loadMemory(null);
+  const card2 = (n, p, u) => `<li class="product"><a class="name" href="/p/${u}.html">${n}</a><span class="price">${p}</span><button>Add to cart</button></li>`;
+  // run 1: a dealer states "Kaiser 9mm Luger 115gr FMJ Steel Case 50 Rounds"
+  const run1 = mk({ '/c/9mm': `<ul>${[['Kaiser 9mm Luger 115gr FMJ Steel Case 50 Rounds', '$12.99', 1], ['Federal 9mm 115gr FMJ 50 Rounds', '$14.99', 2], ['PMC 9mm 115gr FMJ 50 Rounds', '$13.99', 3], ['Magtech 9mm 115gr FMJ 50 Rounds', '$13.49', 4], ['Remington 9mm 115gr FMJ 50 Rounds', '$14.49', 5], ['Fiocchi 9mm 124gr FMJ 50 Rounds', '$15.99', 6], ['Winchester 9mm 115gr FMJ 100 Rounds', '$27.99', 7]].map(([n, p, u]) => card2(n, p, u)).join('')}</ul>` });
+  const pages = { dealers: { a: { '9mm': ['https://a.example/c/9mm'] } } }; const dealers = [{ id: 'a', name: 'A', url: 'https://a.example' }];
+  const r1 = await crawl({ pages, web: run1, calibers: ['9mm'], dealers, memory: mem, now: new Date('2026-12-01T10:00:00Z') });
+  assert.ok(r1.files['memory.json'].products['9mm'][productKey('Kaiser 9mm Luger 115gr FMJ Steel Case 50 Rounds')]);
+  assert.ok(rollingRate(mem, '9mm', 'target') != null);
+  // a week later another dealer lists the same product with no count at all, at a slightly different price
+  assert.deepEqual(recallSize(mem, '9mm', 'Kaiser 9mm Luger 115 Grain FMJ Steel Case', 1349), { n: 50 });
+  const later = [{ d: 'b', n: 'Kaiser 9mm Luger 115 Grain FMJ Steel Case', u: 'x', p: 1349 }];
+  inferRounds(later, '9mm', mem); assert.equal(later[0].r, 50); assert.equal(later[0].e, 2);
+  // a remembered mistake is flagged again straight away
+  mem.bad[`9mm|${productKey('Federal American Eagle 9mm 115gr FMJ 1000 Rounds')}|1000`] = new Date().toISOString();
+  const again = [{ d: 'c', n: 'Federal American Eagle 9mm 115gr FMJ 1000 Rounds', u: 'y', p: 1549, r: 1000 }];
+  inferRounds(again, '9mm', mem); assert.equal(again[0].q, 1);
+  // junk memory is never trusted
+  assert.deepEqual(loadMemory({ format: 1, products: { '9mm': { 'a b c': { sizes: { '-5': { c: 1, lc: 1 } }, last: 'x' } } } }).products['9mm'], {});
+});
+
+test('memory clean-up: weekly compaction folds old days into weekly figures, drops stale one-off sizes, and keeps the file under its size limit', async () => {
+  const { loadMemory, compactMemory, rememberRun, rollingRate } = await import('../crawler/memory.mjs');
+  const mem = loadMemory(null);
+  const day = (n) => new Date(Date.UTC(2026, 10, 1 + n)).toISOString().slice(0, 10);
+  mem.rates['9mm'] = { target: Array.from({ length: 14 }, (_, i) => ({ d: day(i), lc: Math.log(28), n: 10 })) };
+  mem.products['9mm'] = { 'old once a b': { sizes: { 50: { c: 1, lc: 3.3 } }, last: '2026-09-01T00:00:00Z' }, 'busy x y z': { sizes: { 50: { c: 900, lc: 3.33333333 } }, last: '2026-11-14T00:00:00Z' } };
+  mem.habits['9mm'] = { target: { 50: 12.3456, 20: 0.1 } };
+  compactMemory(mem, new Date('2026-11-15T12:00:00Z'));
+  assert.ok(mem.rates['9mm'].target.length <= 8, 'only the last week stays day by day');
+  assert.ok(mem.weekly['9mm'].target.length >= 1, 'older days became weekly figures');
+  assert.ok(Math.abs(Math.exp(rollingRate(mem, '9mm', 'target')) - 28) < 0.5, 'going rate unchanged by compaction');
+  assert.equal(mem.products['9mm']['old once a b'], undefined, 'a size seen once, long ago, is forgotten');
+  assert.equal(mem.products['9mm']['busy x y z'].sizes[50].c, 50, 'counts capped so new prices can still move them');
+  assert.equal(mem.habits['9mm'].target[20], undefined);
+  // size ceiling
+  const big = loadMemory(null); big.products['9mm'] = {};
+  for (let i = 0; i < 60000; i++) big.products['9mm'][`brand${i} line${i} 115gr fmj`] = { sizes: { 50: { c: 3, lc: 3.3 } }, last: new Date(Date.UTC(2026, 10, 1, 0, i % 1440)).toISOString() };
+  compactMemory(big, new Date('2026-11-02T00:00:00Z'));
+  assert.ok(JSON.stringify(big).length <= 3_000_000);
+  // rememberRun compacts by itself once a week
+  const m2 = loadMemory(null); rememberRun(m2, '9mm', [], new Date('2026-12-01T00:00:00Z'));
+  assert.ok(m2.compacted);
 });

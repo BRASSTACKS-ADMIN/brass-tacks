@@ -1,10 +1,13 @@
-# Refreshes the saved prices every hour and publishes the app + prices together on GitHub Pages.
+# Refreshes the saved prices about every 2½ hours and publishes the app + prices together on GitHub Pages.
 # Every caliber is refreshed every hour (EVERY_CALIBER_HOURLY in crawler/calibers.js; set it to false for hot-hourly / warm-3h / cold-daily).
 # NOT active until you put this repository on GitHub and turn on Pages (Settings → Pages → Source: GitHub Actions).
 name: Refresh prices and publish
 on:
   schedule:
-    - cron: '17 * * * *'      # every hour at :17 (UTC) — off the top of the hour, when everything else runs
+    # About every 2½ hours (times are UTC). Two alternating schedules make the 2½-hour rhythm:
+    # 00:17 02:47 05:17 07:47 10:17 12:47 15:17 17:47 20:17 22:47 (then 1½ h to midnight). 10 runs a day.
+    - cron: '17 0,5,10,15,20 * * *'
+    - cron: '47 2,7,12,17,22 * * *'
   workflow_dispatch:
     inputs:
       all:
@@ -21,7 +24,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 100
     environment:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
@@ -45,7 +48,7 @@ jobs:
       - name: Assemble the site (app files + prices when there are any)
         run: |
           mkdir -p site
-          rsync -a --exclude site --exclude prev --exclude crawler --exclude proxy --exclude tests --exclude node_modules --exclude .github --exclude '*.md' --exclude package.json ./ site/
+          rsync -a --exclude site --exclude prev --exclude crawler --exclude proxy --exclude tests --exclude node_modules --exclude .github --exclude '*.md' --exclude package.json --exclude "*.txt" ./ site/
           if [ "${{ steps.ready.outputs.go }}" = 'true' ]; then test -s site/data/index.json; fi
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

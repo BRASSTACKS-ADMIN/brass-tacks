@@ -7,7 +7,8 @@
 // Added Dec 2026: ~110 more online ammo retailers found on AmmoSeek's retailer list, CAGuns/CalGuns threads and "best ammo vendor" roundups.
 //   Each home page was loaded and shown to sell loaded ammo, except a few big names whose sites refuse automated checks (listed anyway). Paperwork/tax
 //   are blank (unknown) unless a CAGuns post said how they handle FFL03+COE. Whether each one ships to California is for you to confirm.
-// Nothing here is turned on by default — each person picks the dealers to compare (Compare → Dealers).
+// Every dealer starts switched on for each person; they can hide any under Compare → Dealers.
+// The app always reads paperwork / tax / warnings from THIS list (not a copy saved on the phone), so edits here reach everyone.
 // Listed status can change; confirm with the dealer before you order.
 export const PAPERWORK = {
   upload: 'Upload FFL03+COE on site', email: 'Email FFL03+COE', account: 'Account first, then email docs',

@@ -215,7 +215,7 @@ test('crawl: junk previous files or a throwing web layer never break a run', asy
   const r = await crawl({ pages, web: boom, calibers: ['9mm'], dealers: D }); assert.equal(r.files['9mm.json'].items.length, 0);
   assert.ok(r.report.failed.length >= 3);
   assert.doesNotThrow(() => crawl({ pages: {}, web: boom, calibers: ['9mm'], dealers: D }));
-  const empty = await crawl({ pages: { dealers: {} }, web: boom, calibers: ['9mm', '10mm'], dealers: D }); assert.equal(Object.keys(empty.files).length, 2);
+  const empty = await crawl({ pages: { dealers: {} }, web: boom, calibers: ['9mm', '10mm'], dealers: D }); assert.equal(Object.keys(empty.files).filter((k) => k !== 'memory.json').length, 2); assert.ok(empty.files['memory.json']);
   fs.rmSync(dir, { recursive: true });
 });
 test('crawl: never more than 2 requests at once to one dealer, even with many pages', async () => {

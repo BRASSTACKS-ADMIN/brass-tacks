@@ -399,3 +399,11 @@ body.booting main, body.booting .tabbar, body.booting .topbar { visibility: hidd
 .two-btn { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .section-h { font-size: 13px; font-weight: 800; font-style: italic; text-transform: uppercase; letter-spacing: .14em; color: var(--muted); margin: 18px 0 8px; }
 details.more > summary { cursor: pointer; font-weight: 700; color: var(--accent-text); font-size: 14px; padding: 6px 0; }
+
+.thumb.ph { background: rgba(255, 255, 255, .06); border: 1px solid var(--line); }
+/* recent searches: one swipeable row of compact chips */
+#cmp-recent .chips.recent { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 2px; }
+#cmp-recent .chips.recent::-webkit-scrollbar { display: none; }
+#cmp-recent .rchip { flex: none; }
+#cmp-recent .rchip .chip { font-size: 13px; padding: 6px 10px; min-height: 0; }
+#cmp-recent .label { margin-bottom: 6px; }

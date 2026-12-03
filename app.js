@@ -18,7 +18,7 @@ const money = L.centsToDollars;
 
 const TITLES = { purchases: 'Purchases', history: 'Cost History', inventory: 'Inventory', search: 'Search Ammo' };
 const state = {
-  purchases: [], adjustments: [], sites: [], listings: [], proxy: null, tab: 'purchases', searchMode: 'mine',
+  purchases: [], adjustments: [], sites: [], listings: [], proxy: null, tab: 'purchases', searchMode: 'compare',
   hist: { caliber: '', from: '', to: '', shipping: '', sort: 'newest' },
   search: { q: '', caliber: '', maxCpr: '', shipping: '', sort: 'cpr' },
 };
@@ -80,6 +80,26 @@ function field(name, label, { type = 'text', inputmode, placeholder = '', hint =
     : `<input ${common} type="${type}" ${inputmode ? `inputmode="${inputmode}"` : ''} ${list ? `list="${list}"` : ''} placeholder="${esc(placeholder)}" value="${esc(value)}" ${type === 'text' ? 'autocapitalize="none" spellcheck="false"' : ''}>`;
   return `<div class="field" data-field="${name}"><label for="f-${name}">${esc(label)}${required ? ' <span class="req" aria-hidden="true">*</span>' : ''}</label>${control}${hint ? `<p class="hint">${hint}</p>` : ''}<p class="err" id="e-${name}" role="alert" hidden></p></div>`;
 }
+/** Caliber chooser: your own calibers first, then the app's 50 by type, and "Other…" to type any caliber. */
+function caliberPicker(value, label = 'Caliber') {
+  const mine = [...L.caliberNames(state.purchases, state.adjustments).values()].sort();
+  const known = new Set([...mine, ...L.ALL_CALIBERS].map((c) => L.calKey(c)));
+  const v = String(value || ''); const listed = !v || known.has(L.calKey(v));
+  const opt = (c) => `<option value="${esc(c)}" ${L.calKey(c) === L.calKey(v) ? 'selected' : ''}>${esc(c)}</option>`;
+  const groups = Object.entries(L.CALIBER_GROUPS).map(([g, list]) => `<optgroup label="${esc(g)}">${list.filter((c) => !mine.some((m) => L.calKey(m) === L.calKey(c))).map(opt).join('')}</optgroup>`).join('');
+  return `<div class="field" data-field="caliber"><label for="f-calsel">${esc(label)} <span class="req" aria-hidden="true">*</span></label>
+    <select id="f-calsel"><option value="" ${v ? '' : 'selected'} disabled>Choose a caliber…</option>${mine.length ? `<optgroup label="In your records">${mine.map(opt).join('')}</optgroup>` : ''}${groups}<option value="__other" ${listed ? '' : 'selected'}>Other (type it)…</option></select>
+    <input id="f-caliber" name="caliber" type="text" value="${esc(v)}" placeholder="Type the caliber, e.g. .25 ACP" autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="e-caliber" ${listed ? 'hidden' : ''} style="margin-top:8px">
+    <p class="err" id="e-caliber" role="alert" hidden></p></div>`;
+}
+let invLogOpen = false; // the adjustment log stays folded until you open it, and stays open while you edit
+document.addEventListener('toggle', (e) => { if (e.target.id === 'inv-log') invLogOpen = e.target.open; }, true);
+document.addEventListener('change', (e) => {
+  if (e.target.id !== 'f-calsel') return;
+  const inp = $('#f-caliber'); if (!inp) return;
+  if (e.target.value === '__other') { inp.hidden = false; inp.value = ''; inp.focus(); } else { inp.hidden = true; inp.value = e.target.value; }
+  inp.dispatchEvent(new Event('input', { bubbles: true }));
+});
 const caliberList = () => `<datalist id="cal-list">${[...L.caliberNames(state.purchases, state.adjustments).values()].sort().map((c) => `<option value="${esc(c)}">`).join('')}</datalist>`;
 
 // ---------- data ----------
@@ -181,13 +201,13 @@ function renderInventory() {
         <p class="breakdown">Purchased ${int(r.purchased)}${r.used ? ` · Used ${int(r.used)}` : ''} · Adjusted ${r.adjusted >= 0 ? '+' : '−'}${int(Math.abs(r.adjusted))}${r.valueCents ? ` · Est. value ${money(r.valueCents)}` : ''}</p>
         <button class="btn secondary block" data-action="new-adjust" data-cal="${esc(r.caliber)}">Adjust rounds</button>
       </article>`).join('') : '<div class="card empty"><strong>Nothing in stock yet</strong>Purchases are added to inventory automatically. Log one first, then use “Adjust rounds” to keep the count current.</div>'}
-    ${acts.length ? `<p class="sect">Adjustment log</p>${acts.map((a) => `
+    ${acts.length ? `<details class="help adjlog" id="inv-log"${invLogOpen ? ' open' : ''}><summary>Adjustment log (${int(acts.length)})</summary>${acts.map((a) => `
       <article class="card">
         <div class="card-top"><span class="chip">${esc(a.caliber)}</span><span class="muted">${esc(fmtDate(a.date))}</span></div>
         <h3>${a.delta < 0 ? '−' : '+'}${rounds(Math.abs(a.delta))} <span class="muted">· ${a.type === 'used' ? 'used' : 'adjustment'}</span></h3>
         ${a.notes ? `<p class="notes">${esc(a.notes)}</p>` : ''}
         <div class="actions two"><button class="btn secondary" data-action="edit-adj" data-id="${esc(a.id)}">Edit</button><button class="btn danger" data-action="del-adj" data-id="${esc(a.id)}">Delete</button></div>
-      </article>`).join('')}` : ''}`;
+      </article>`).join('')}</details>` : ''}`;
 }
 
 // --- Search
@@ -253,15 +273,10 @@ function renderSearchResults() {
       : '<div class="card empty"><strong>No matches</strong>Loosen the search, caliber, price or shipping filters.</div>';
 }
 function renderSearch() {
-  const m = state.searchMode;
-  $('#screen-search').innerHTML = `
-    <div class="seg two" role="radiogroup" aria-label="Search mode">
-      <input type="radio" id="sm-mine" name="smode" data-smode="mine" ${m === 'mine' ? 'checked' : ''}><label for="sm-mine">Your purchases</label>
-      <input type="radio" id="sm-compare" name="smode" data-smode="compare" ${m === 'compare' ? 'checked' : ''}><label for="sm-compare">Compare sites</label>
-    </div>
-    <div id="search-body" class="screen"></div>`;
-  if (m === 'compare') { compare.render($('#search-body')); compare.autoRefresh(); }
-  else { $('#search-body').innerHTML = searchControls(); renderStockCard(); renderSearchResults(); }
+  // Search = compare dealer prices. Your own rounds and past purchases live in the Inventory and Purchases tabs.
+  state.searchMode = 'compare';
+  $('#screen-search').innerHTML = '<div id="search-body" class="screen"></div>';
+  compare.render($('#search-body')); compare.autoRefresh();
 }
 
 function render() { renderPurchases(); renderHistory(); renderInventory(); renderSearch(); }
@@ -287,7 +302,7 @@ function purchaseForm(p, { title, isNew }) {
     title,
     body: `${caliberList()}
       ${field('date', 'Date', { type: 'date', value: v.date || today(), required: true })}
-      ${field('caliber', 'Caliber', { list: 'cal-list', value: v.caliber || '', placeholder: '9mm, .223 Rem, 12ga…', required: true })}
+      ${caliberPicker(v.caliber || '')}
       <div class="grid2">${field('brand', 'Brand', { value: v.brand || '', required: true })}${field('product', 'Product name', { value: v.product || '', placeholder: 'FMJ 115gr', required: true })}</div>
       ${field('quantity', 'Quantity (rounds)', { inputmode: 'numeric', value: v.quantity ?? '', placeholder: '500', required: true })}
       <div class="grid2">
@@ -335,7 +350,7 @@ function openAdjust({ kind = 'remove', caliber = '', editing = null }) {
     body: `${caliberList()}
       <div class="field"><label>What happened</label><div class="seg two" role="radiogroup">${seg('remove', 'Remove rounds')}${seg('add', 'Add rounds')}</div></div>
       ${field('date', 'Date', { type: 'date', value: e?.date || today(), required: true })}
-      ${field('caliber', 'Caliber', { list: 'cal-list', value: e?.caliber || caliber, required: true })}
+      ${caliberPicker(e?.caliber || caliber)}
       ${field('rounds', 'Rounds', { inputmode: 'numeric', value: e ? Math.abs(e.delta) : '', placeholder: '100', required: true })}
       <div id="preview" class="preview" aria-live="polite"></div>
       ${field('notes', 'Notes (optional)', { rows: 2, value: e?.notes || '', placeholder: 'Range day, gift, recount…' })}`,

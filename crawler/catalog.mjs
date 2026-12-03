@@ -67,7 +67,7 @@ export function groupByCaliber(products) {
   return m;
 }
 
-export const SWEEP_PAGES = 30;       // listing pages read per "all ammo" address per run
+export const SWEEP_PAGES = 50;       // listing pages read per "all ammo" address per run
 
 /**
  * Stores with no product-list feed: read their "all ammo" listing pages (every page, via the Next links), all calibers at once.

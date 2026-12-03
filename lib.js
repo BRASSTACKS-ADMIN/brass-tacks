@@ -539,6 +539,30 @@ const BRAND_PATTERNS = [
   ['Century Arms', /century\s*arms/i], ['Lapua', /lapua/i], ['Eley', /\beley\b/i], ['Atlanta Arms', /atlanta\s*arms/i], ['Capitol', /capitol\s*ammun/i],
   ['Sako', /\bsako\b/i], ['Privi', /\bprivi\b/i], ['Zero', /\bzero\s*ammunition|\bzero\b.*\bammo\b/i], ['American Tactical', /american\s*tactical/i],
   ['Liberty', /liberty\s*(?:ammunition|civil|defense)/i], ['NovX', /\bnovx\b/i], ['Rio', /\brio\s*(?:ammunition|royal|game)/i], ['Challenger', /challenger/i],
+  ['Ammo Inc', /ammo,?\s*inc|\bstreak\b/i], ['Kaiser', /\bkaiser\b/i], ['ZSR', /\bzsr\b/i], ['K7', /\bk7\b/i], ['Fort Scott', /fort\s*scott/i],
+  ['HSM', /\bhsm\b|hunting\s*shack/i], ['Buffalo Bore', /buffalo\s*bore/i], ['DoubleTap', /double\s*tap/i], ['Corbon', /cor-?bon/i], ['Glaser', /glaser/i],
+  ['Polycase', /polycase|\binceptor\b|\barx\b/i], ['Hornady', /hornady\s*black/i], ['Frontier', /\bfrontier\s*cartridge/i], ['IMI', /\bimi\b|israel\s*military/i],
+  ['Sterling', /\bsterling\b/i], ['Belom', /\bbelom\b/i], ['Nobel Sport', /nobel\s*sport|nobelsport/i], ['Kent', /\bkent\b/i], ['Boss Shotshells', /\bboss\s*(?:shot|ammo)/i],
+  ['Apex', /\bapex\s*(?:ammun|tss)/i], ['Hevi-Shot', /hevi-?(?:shot|metal|bismuth|steel)/i], ['Environ-Metal', /environ-?metal/i], ['Bismuth Cartridge', /bismuth\s*cartridge/i],
+  ['Rio', /\brio\b/i], ['Gamebore', /gamebore/i], ['Baschieri & Pellagri', /baschieri|\bb\s*&\s*p\b/i], ['Clever', /\bclever\b/i], ['Cheddite', /cheddite/i],
+  ['Estate', /\bestate\s*(?:cartridge|super|game|hv)/i], ['Lake City', /lake\s*city/i], ['Hornady', /american\s*gunner/i], ['Wilson Combat', /wilson\s*combat/i],
+  ['Weatherby', /weatherby\s*(?:select|ammo|ammun|\d)/i], ['Berger', /\bberger\b/i], ['Sierra', /\bsierra\b(?!\s*bullets)/i], ['Swift', /\bswift\s*(?:a-?frame|scirocco)/i],
+  ['Cutting Edge', /cutting\s*edge/i], ['Hornady', /superformance/i], ['Liberty', /liberty\s*ammun/i], ['Precision Delta', /precision\s*delta/i],
+  ['Georgia Arms', /georgia\s*arms/i], ['Grizzly Cartridge', /grizzly\s*(?:cartridge|ammo)/i], ['Steinel', /steinel/i], ['Gorilla', /gorilla\s*ammun/i], ['SinterFire', /sinterfire/i],
+  ['Speer', /lawman/i], ['Federal', /federal\s*premium/i], ['Winchester', /winchester\s*usa/i], ['Remington', /remington\s*umc/i],
+  ['Hornady', /hornady\s*custom/i], ['Aguila', /aguila/i], ['Hirtenberger', /hirtenberger/i], ['Prvi Partizan', /prvi/i], ['Sellier & Bellot', /sellier/i],
+  ['Tula', /tulammo/i], ['Vympel', /vympel/i], ['Wolf', /wolf\s*gold/i], ['Wolf', /polyformance/i], ['Wolf', /military\s*classic/i],
+  ['Sapsan', /sapsan/i], ['Bulgarian', /\barsenal\b|bulgarian/i], ['Romanian', /romanian/i], ['Yugo', /\byugo/i], ['Norinco', /norinco/i], ['Ammo Load Worldwide', /ammo\s*load/i],
+  ['Black Hills', /black\s*hills\s*gold/i], ['HPR', /\bhpr\b/i], ['Ventura Heavy Duty', /ventura\s*heavy/i], ['Atomic', /\batomic\s*ammun/i], ['Super Vel', /super\s*vel/i],
+  ['Underwood', /underwood/i], ['Lehigh Defense', /lehigh/i], ['Barnes', /vor-?tx/i], ['Nosler', /trophy\s*grade/i], ['Hornady', /precision\s*hunter/i],
+  ['Federal', /\bfusion\b/i], ['Federal', /power-?shok/i], ['Winchester', /super-?x\b/i], ['Remington', /core-?lokt/i],
+  ['Fiocchi', /range\s*dynamics/i], ['Armscor', /rock\s*island\s*armory|\barmscor\b/i], ['Igman', /igman/i], ['Geco', /geco/i], ['RWS', /\brws\b/i],
+  ['Sako', /\bsako\b/i], ['Lapua', /lapua/i], ['SK', /\bsk\s*(?:standard|rifle|pistol|long|biathlon|jagd)/i], ['Eley', /\beley\b/i], ['Aguila', /super\s*extra/i],
+  ['Blazer', /blazer\s*brass/i], ['Magtech', /first\s*defense/i], ['Sig Sauer', /v-?crown/i], ['Hornady', /critical\s*duty/i],
+  ['Freedom Munitions', /freedom\s*munitions|howitzer/i], ['Black Mamba', /black\s*mamba/i], ['NovX', /novx/i], ['Maxim', /\bmaxim\s*ammun/i], ['Sumbro', /sumbro/i],
+  ['Hornady', /hornady\s*match/i], ['American Outdoors', /american\s*outdoors/i], ['Monarch', /monarch/i], ['Hunter’s Choice', /hunter'?s\s*choice/i],
+  ['Herter’s', /herter/i], ['Browning', /browning/i], ['Ruger', /\bruger\s*(?:arx|ammun)/i], ['Hoosier', /hoosier/i], ['TSS', /\btss\b/i], ['Federal', /syntech/i],
+  ['Prime Ammunition', /prime\s*ammun/i], ['DoubleTap', /doubletap/i], ['Federal', /gold\s*medal/i], ['Remington', /golden\s*saber/i],
   ['Bear', /\bbear\b/i],
 ];
 /** Brand from a product title, or null. Caliber words like ".308 Winchester" or ".357 SIG" are ignored first. */
@@ -550,6 +574,53 @@ export function detectBrand(text) {
 const _brand = new WeakMap(); const _casing = new WeakMap();
 export const brandOf = (l) => { if (!l || typeof l !== 'object') return detectBrand(l?.name); if (!_brand.has(l)) _brand.set(l, detectBrand(l.name)); return _brand.get(l); };
 export const casingOf = (l) => { if (!l || typeof l !== 'object') return detectCasing(l?.name); if (!_casing.has(l)) _casing.set(l, detectCasing(l.name)); return _casing.get(l); };
+
+
+// ---------- is this listing really loaded ammunition? ----------
+// Full product feeds include everything whose title mentions a caliber: magazines, guns, holsters, scopes, reloading parts.
+// Strong "not ammo" words always win; otherwise we need real evidence of ammo (an ammo word, a bullet weight, shot size, or a known brand).
+const NOT_AMMO = /\b(holsters?|magazines?|mag\s*(?:extension|loader|pouch|adapter)|barrels?|triggers?|slings?|scopes?|optics?|red\s*dots?|sights?|grips?|lasers?|flashlights?|weapon\s*lights?|cleaning|bore\s*(?:snake|brush|guide)|brush(?:es)?|mops?|jags?|patches|mounts?|rails?|pouch(?:es)?|carriers?|ammo\s*(?:cans?|box(?:es)?\s*(?:empty|plastic)|crate|pouch|belt|bag)|dry\s*box|gun\s*safe|snap\s*caps?|dummy|inert|blanks?|primers?|powder|unprimed|brass\s*(?:cases|casings|only)|once[\s-]*fired\s*brass|projectiles?|pulled|reloading|dies?\b|die\s*set|shell\s*holders?|conversion\s*kit|moulds?|molds?|paper\s*targets?|steel\s*targets?|target\s*stands?|gloves|t-?shirts?|hoodies?|hats?|stickers?|decals?|knives|knife|adapters?|extensions?|base\s*pads?|speed\s*loaders?|uplula|chokes?|buttstocks?|stock\s*kits?|handguards?|compensators?|muzzle\s*brakes?|suppressors?|silencers?|ear\s*(?:pro|muffs?|plugs)|eye\s*pro|safety\s*glasses|vests?|body\s*armor|books?|dvds?|gift\s*cards?|frames?|slides?|springs?|kits?)\b/i;
+const FIREARM = /\b(pistols?|rifles?|shotguns?|handguns?|revolvers?|carbines?|firearms?|semi[\s-]*auto|bolt[\s-]*action|pump[\s-]*action)\b/i;
+const AMMO_WORD = /\b(ammo|ammunition|rounds?|rds?|cartridges?|shotshells?|shells|loads?|centerfire|rimfire)\b/i;
+const GRAIN = /\b\d{1,3}(?:\.\d)?\s*-?\s*(?:gr|grain|grs)\b/i;
+const BULLET_TYPE = /\b(fmj|tmj|jhp|jsp|hst|ftx|ftx|v-?max|eld-?[mx]?|smk|otm|bthp|lrn|sjhp|jfp|frangible|tracer|hollow\s*point|full\s*metal\s*jacket|soft\s*point|ballistic\s*tip|gdhp|xtp|\+p\+?)\b/i;
+const SHOT = /(?:#\s?\d|\b\d{1,2}\s*(?:shot|buck)\b|\bbuckshot\b|\b00\s*buck\b|\bslugs?\b|\b\d\s*\/\s*\d+\s*oz\b|\b\d(?:\.\d+)?\s*oz\b|\b2-?3\/4\b|\b3-?1\/2\b)/i;
+const CAL_MAG = /\b(?:\.?\d{2,3}\s*(?:rem(?:ington)?|win(?:chester)?|s\s*&\s*w|ruger|wby|weatherby)?\s*mag(?:num)?|22\s*mag|wmr|wsm|magnum)\b/gi;
+export function isAmmoTitle(name) {
+  const t = String(name ?? '');
+  if (NOT_AMMO.test(t)) return false;
+  if (/\bmags?\b/i.test(t.replace(CAL_MAG, ' '))) return false;              // "Mag GLK G17 9MM 15R" (but not ".357 Mag" / "22 Mag")
+  if (/\bbullets?\b/i.test(t) && !AMMO_WORD.test(t)) return false;           // "Barnes Bullets 9mm 147 SJHP" = reloading component
+  const evidence = AMMO_WORD.test(t) || GRAIN.test(t) || SHOT.test(t) || BULLET_TYPE.test(t) || !!detectBrand(t);
+  if (FIREARM.test(t) && !(AMMO_WORD.test(t) || GRAIN.test(t))) return false; // "Henry H27 Homesteader 9mm Carbine"
+  return evidence;
+}
+
+/**
+ * Rounds per pack from a trailing " - 50" (Shopify size options and many store titles end that way),
+ * including "- 50-HV-6-BDL-202648" (a count followed by a product code). Only plain pack-size numbers count.
+ */
+/**
+ * The number at the end of a title after a dash ("- 50", "-50", "– 20", "- 50-HV-6-…", "- 20HV", "- 50/box"), or null.
+ * `sure` = it is a usual box size (any count up to 100, round numbers like 150/250/500/1000, or a rimfire brick).
+ * Anything else (e.g. "- 5200") might be a product code OR a real bulk count: the caller must check it against the price.
+ */
+export function suffixCount(name) {
+  const t = String(name ?? '').replace(/\s+/g, ' ').trim();
+  const re = /(?:^|[^\w.])[-–—]\s*(\d{1,5})(?=$|[\s,)(\/-]|[A-Za-z]{1,6}\b)/g;
+  let m, last = null; while ((m = re.exec(t))) last = m;
+  if (!last) return null;
+  const after = t.slice(last.index + last[0].length);
+  if (/^\s*(?:gr|grain|grs|fps|mm|ga|gauge|oz|yds?|in|inch|"|x\s?\d|\.\d|%)/i.test(after)) return null;
+  if (t.length - (last.index + last[0].length) > 45) return null;
+  const n = +last[1];
+  if (n < 5 || n > 20000) return null;
+  const sure = n <= 100 || ((n % 25 === 0 || [333, 1100].includes(n)) && n <= 2000) || n === 5000;
+  return { n, sure };
+}
+/** Round count from the end of the title when it is a usual box size; unusual numbers need a price check (see priceFitsCount). */
+export function roundsFromSuffix(name) { const c = suffixCount(name); return c?.sure ? c.n : null; }
+
 
 // ---------- free-text search over listing titles ----------
 const SYN = [[/\bgrains?\b/g, 'gr'], [/\b(rounds?|rds?|cartridges?|count|ct)\b/g, 'rd'], [/\bhollow\s*points?\b/g, 'hp'], [/\bfull\s*metal\s*jacket\b/g, 'fmj'],
@@ -564,7 +635,7 @@ export function searchNorm(text) {
 /** Every word of the query must appear (any order): "hst 124 federal" finds "Federal Premium HST 9mm Luger 124 Grain JHP". */
 export function matchesQuery(text, q) {
   const words = searchNorm(q).trim().split(' ').filter(Boolean); if (!words.length) return true;
-  const hay = searchNorm(text); return words.every((w) => hay.includes(w));
+  const hay = searchNorm(text); return words.every((w) => hay.includes(` ${w}`));
 }
 /** Casing filter: '', 'brass' (brass or nickel-plated), 'steel', 'aluminum', 'nosteel', 'nobrass', 'noalum'. */
 export function casingMatches(filter, c) {
@@ -628,8 +699,10 @@ export function roundsFromText(text) {
 const TYPICAL_CPR = { '9mm': 27, '.380 ACP': 38, '.40 S&W': 38, '10mm': 55, '.45 ACP': 45, '.38 Special': 45, '.357 Mag': 60, '.44 Mag': 90, '.32 ACP': 50,
   '.22 LR': 9, '.22 WMR': 25, '.17 HMR': 30, '5.56 NATO': 38, '.223 Rem': 38, '.300 BLK': 60, '.308 Win': 75, '7.62x51': 75, '7.62x39': 35, '5.45x39': 35, '6.5 Creedmoor': 110,
   '.30-06': 95, '.243 Win': 100, '.270 Win': 100, '7.62x54R': 45, '.22-250': 100, '.22 Creedmoor': 150, '6mm Creedmoor': 140, '6.5 PRC': 170, '.350 Legend': 75, '7mm-08': 110, '.45-70': 190, '.300 Win Mag': 170, '6.5 Grendel': 75, '.357 SIG': 55, '.45 Colt': 85, '5.7x28': 50, '7mm PRC': 190, '.300 PRC': 220, '7mm Rem Mag': 150, '.450 Bushmaster': 130, '8mm Mauser': 90, '6mm ARC': 105, '.30-30 Win': 95, '.50 BMG': 400, '.30 Carbine': 55, '12ga': 55, '20ga': 55, '.410 bore': 75, '16ga': 80, '28ga': 90 };
+/** Built-in typical cents per round for plain target ammo of a caliber (used only when a caliber has too few listings). */
+export const typicalCpr = (cal) => TYPICAL_CPR[cal] || null;
 export const PACKS = { rimfire: [50, 100, 325, 500, 525, 550, 1000, 1400, 5000], shotgun: [5, 10, 25, 100, 250], pistol: [20, 25, 50, 100, 200, 250, 500, 1000], rifle: [20, 50, 100, 200, 500, 1000] };
-export const DEFENSE = /\b(jhp|hst|gold\s*dot|hydra[\s-]*shok|critical\s*(?:defense|duty)|pdx\d?|ranger|v-?crown|defense|defence|self[\s-]*defense|personal\s*protection|bonded|xtp|hp\b|hollow\s*point|buckshot|00\s*buck|slug)\b/i;
+export const DEFENSE = /\b(jhp|hst|ftx|guard\s*dog|xtreme\s*defense|gold\s*dot|hydra[\s-]*shok|critical\s*(?:defense|duty)|pdx\d?|ranger|v-?crown|defense|defence|self[\s-]*defense|personal\s*protection|bonded|xtp|hp\b|hollow\s*point|buckshot|00\s*buck|slug)\b/i;
 export const PREMIUM = /\b(accubond|partition|barnes|ttsx|tsx|vor-?tx|trophy|elk|e-?tip|nosler|berger|sierra|match(?:king)?|smk|eld-?[mx]|amax|a-max|gamechanger|hunt(?:ing|er)?|precision|deer|bonded|copper|solid|safari|premium|elite|ballistic\s*tip|sst|v-?max|tipped|lehigh|lead[\s-]*free)\b/i;
 /**
  * Guess how many rounds are in a pack when the title, description and per-round price all failed to say.
@@ -640,6 +713,19 @@ export const PREMIUM = /\b(accubond|partition|barnes|ttsx|tsx|vor-?tx|trophy|elk
 /** 'defense' | 'premium' | 'target', from the title. Defense and premium hunting loads cost roughly double per round. */
 export const ammoClass = (name) => (DEFENSE.test(name) ? 'defense' : PREMIUM.test(name) ? 'premium' : 'target');
 export const packGroup = (caliber) => (['.22 LR', '.22 WMR', '.17 HMR', '.17 WSM', '.22 Long', '.22 Short', '.17 HM2'].includes(caliber) ? 'rimfire' : ['12ga', '20ga', '.410 bore', '16ga', '28ga'].includes(caliber) ? 'shotgun' : /^(9mm|\.380 ACP|\.40 S&W|10mm|\.45 ACP|\.38 Special|\.357 Mag|\.44 Mag|\.32 ACP|\.45 Colt|\.44 Special|5\.7x28|\.38 Super|9mm Makarov|\.25 ACP|\.357 SIG)$/.test(caliber) ? 'pistol' : 'rifle');
+/**
+ * Does "this many rounds for this price" make sense? True when the price per round is within roughly ±45% of what this
+ * caliber and type of ammo (target / defense / premium) is going for: this run's prices when known, else the built-in table.
+ */
+export function priceFitsCount(name, priceCents, caliber, n, learned = null) {
+  if (!n || !priceCents) return false;
+  const cls = ammoClass(name); const group = packGroup(caliber);
+  const base = learned?.[cls] ?? (learned?.target ? learned.target * (cls === 'defense' ? (group === 'shotgun' ? 1.7 : 2) : cls === 'premium' ? 2.2 : 1) : null)
+    ?? (TYPICAL_CPR[caliber] ? TYPICAL_CPR[caliber] * (cls === 'defense' ? (group === 'shotgun' ? 1.7 : 2) : cls === 'premium' ? 2.2 : 1) : null);
+  if (!base) return false;
+  const ratio = priceCents / n / base;
+  return ratio >= 0.55 && ratio <= 1.8;
+}
 /** `learned` (optional): cents per round seen THIS crawl for this caliber, by class, from listings whose count was stated. */
 export function estimateRounds(name, priceCents, caliber, learned = null) {
   const cls = ammoClass(name);

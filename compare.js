@@ -12,7 +12,7 @@ import * as SN from './snapshot.js';
 export function initCompare(ctx) {
   const { state, $, esc, int, rounds, money, fmtDate, uuid, toast, openSheet, closeSheet, showErrors, field } = ctx;
   state.sites ??= []; state.listings ??= []; state.proxy ??= null; state.recent ??= []; state.snaps ??= {};
-  state.cmp = { caliber: '', want: '1000', maxCpr: '', ship: '', showAll: false, q: '', docs: '', maxShip: '', freeAt: '', ffl: '', casing: '', brand: '', view: 'list', noCa: true };
+  state.cmp = { caliber: '', pack: '', want: '', maxCpr: '', ship: '', showAll: false, q: '', docs: '', maxShip: '', freeAt: '', ffl: '', casing: '', brand: '', view: 'list', noCa: true };
 
   let root = null; 
   // Sections the person opened or closed stay that way when results re-render (e.g. after a search finishes).
@@ -32,13 +32,22 @@ export function initCompare(ctx) {
   const copyBtn = (lk) => (lk ? `<button type="button" class="btn secondary" data-cmp="copy" data-url="${esc(lk.href)}">Copy link</button>` : '');
   const tryHtml = (fn, fallback = '') => { try { return fn(); } catch (e) { console.error(e); return fallback; } };
   const parseCap = (s) => { s = String(s).trim().replace(/^\$/, ''); if (!s) return { ok: true, mills: null }; return /^(\d+\.?\d*|\.\d+)$/.test(s) ? { ok: true, mills: Math.round(parseFloat(s) * 1000) } : { ok: false }; };
+  // Box size: '' = any size (listings ranked purely by price per round); a number = only boxes of exactly that many; '1001' = cases over 1,000.
+  const PACK_SIZES = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
+  const packLabel = (v) => (!v ? 'Any size' : v === '1001' ? 'Over 1,000' : `${int(+v)} rounds`);
+  const packOk = (v, r) => !v || (v === '1001' ? r > 1000 : r === +v);
   const wantRounds = () => { const n = parseInt(String(state.cmp.want).replace(/[^\d]/g, ''), 10); return n >= 1 ? n : 1000; };
 
   // Standard dealers: tax comes from the sheet ('no' → 0%, 'yes' → your rate in Settings) until you edit the site yourself.
   // Shipping: your own rule wins. If you haven't set one, the rule read from the dealer's own site is used ("est. from site").
   const autoShipOf = (s) => (s.shipSet === false && s.catalogId ? state.autoShip?.[s.catalogId] || null : null);
+  const CAT_BY_ID = new Map(DEALERS.map((d) => [d.id, d]));
   const eff = (s) => {
+    // Sheet data (FFL03 + COE paperwork, tax at checkout, warnings) always comes from the CURRENT dealer list, so updates reach every phone.
+    const cat = s.catalogId ? CAT_BY_ID.get(s.catalogId) : null;
+    if (cat) s = { ...s, paperwork: cat.paperwork ?? null, catalogTax: cat.tax ?? null, warn: cat.warn ?? null };
     let e = s.taxAuto ? { ...s, taxBps: s.catalogTax === 'yes' ? (state.settings?.taxBps ?? 0) : 0 } : s;
+    if (state.settings?.exciseCA) e = { ...e, taxBps: (e.taxBps || 0) + 1100, excise: true };
     const a = autoShipOf(s);
     if (a) e = { ...e, autoShip: a, shippingFlatCents: a.all ? 0 : (a.flat ?? 0), freeOverCents: a.all ? 0 : (a.free ?? null) };
     return e;
@@ -63,7 +72,7 @@ export function initCompare(ctx) {
   };
   const okey = (l) => `${l.siteId}|${l.url}`;
   /** Your corrections ("this pack is 50 rounds") are kept on the device and re-applied to every price update. */
-  const snapOf = (e) => (e.derived ??= (() => { const d = SN.toListings(e.snap, state.sites); for (const l of d.listings) l.override = state.overrides?.[okey(l)] || null; return d; })());
+  const snapOf = (e) => (e.derived ??= (() => { const d = SN.toListings(e.snap, state.sites); for (const l of d.listings) l.override = null; return d; })());
   const dropDerived = () => { for (const e of Object.values(state.snaps)) e.derived = null; };
   /** The saved hourly prices for the dealers switched on (nothing else is ever shown). */
   function allListings() {
@@ -105,23 +114,25 @@ export function initCompare(ctx) {
   // ---------- derived data ----------
   function compute() {
     const sites = new Map(state.sites.map((s) => [s.id, s]));
-    const f = state.cmp; const cap = parseCap(f.maxCpr); const want = wantRounds(); const maxShip = centsOf(f.maxShip); const freeAt = centsOf(f.freeAt);
+    const f = state.cmp; f.q = ''; const cap = parseCap(f.maxCpr); const want = wantRounds(); const maxShip = centsOf(f.maxShip); const freeAt = centsOf(f.freeAt);
     const rows = []; const review = [];
     for (const l of allListings()) {
       const site0 = sites.get(l.siteId);
       if (!site0 || !site0.enabled) continue;
       const site = eff(site0);
       if (f.docs && docsGroup(site0) !== f.docs) continue;
-      if (f.noCa && noCaShip(site0)) continue;
+      if (f.noCa && noCaShip(eff(site0))) continue;
       const r = l.override?.rounds ?? l.rounds;
       const cal = l.override?.caliber ? L.caliberCanon(l.override.caliber) : l.caliber;
       if (f.q && f.q.trim() && !L.matchesQuery(`${l.name} ${site.name} ${L.brandOf(l) || ''}`, f.q)) continue;
-      if (!r || !cal) { if (l.inStock === false || (f.caliber && l.caliber && l.caliber !== f.caliber)) continue; review.push({ l, site, missing: !r && !cal ? 'rounds and caliber' : !r ? 'rounds per pack' : 'caliber' }); continue; }
+      if (!r || !cal) continue;   // no readable pack size: left out (the robot keeps learning; nobody edits listings by hand)
       if (l.inStock === false) continue; // only in-stock items are ever shown
       if (f.caliber && cal !== f.caliber) continue;
       if (f.casing && !L.casingMatches(f.casing, L.casingOf(l))) continue;
       if (f.brand && L.brandOf(l) !== f.brand) continue;
-      const est = L.estimateOrder({ priceCents: l.priceCents, rounds: r }, site, want);
+      if (!packOk(f.pack, r)) continue;
+      const est = L.estimateOrder({ priceCents: l.priceCents, rounds: r }, site, r);   // one box, delivered
+      est.deliveredMills = est.mills; est.mills = Math.round(l.priceCents * 10 / r);   // ranking/display: price per round of the box itself
       if (cap.ok && cap.mills != null && est.mills > cap.mills) continue;
       const known = shipKnownFor(site, est);
       if (f.ship === 'unknown' ? known : false) continue;
@@ -129,7 +140,7 @@ export function initCompare(ctx) {
       if (f.ship === 'paid' && !(known && !est.freeShipping)) continue;
       if (maxShip != null && !(known && est.shippingCents <= maxShip)) continue;
       if (freeAt != null) { const th = known ? (site.shippingFlatCents === 0 ? 0 : site.freeOverCents) : null; if (th == null || th > freeAt) continue; }
-      if (f.ffl && fflState(site0) !== f.ffl) continue;
+      if (f.ffl && fflState(site) !== f.ffl) continue;
       rows.push({ l, site, cal, rounds: r, est, shipKnown: known });
     }
     return { rows, review, cap, want };
@@ -167,16 +178,17 @@ export function initCompare(ctx) {
     else if (ff === 'yes') out.push(BADGE('mid', '03+COE', `Ships to you with FFL03 + COE${site.paperwork && PAPERWORK[site.paperwork] ? ` · ${PAPERWORK[site.paperwork]}` : ''}`));
     else out.push(BADGE('unk', '03 ?', 'FFL03 + COE handling unknown'));
     // tax
-    const tb = eff(site).taxBps;
+    const tb = eff(site).taxBps - (state.settings?.exciseCA ? 1100 : 0);
     if (tb > 0) out.push(BADGE('mid', `Tax ${(tb / 100).toFixed(2).replace(/\.?0+$/, '')}%`, `Charges sales tax (${(tb / 100).toFixed(2)}% used in the estimate)`));
     else if (site.catalogTax === 'yes') out.push(BADGE('mid', 'Tax', 'Charges sales tax. Set your rate in Settings to include it'));
     else if (site.catalogTax === 'no' || site.taxAuto === false) out.push(BADGE('ok', 'No tax', 'No sales tax at checkout'));
     else out.push(BADGE('unk', 'Tax ?', 'Sales tax not known'));
+    if (state.settings?.exciseCA) out.push(BADGE('mid', 'CA 11%', 'California’s 11% ammo excise tax is included in the delivered estimate (Settings)'));
     // shipping for this order
     if (r) {
       const auto = site.autoShip && site.shipSet === false ? ' (from dealer site)' : '';
       if (!r.shipKnown) out.push(BADGE('unk', 'Ship ?', 'Shipping cost unknown, not included in the total'));
-      else if (r.est.freeShipping) out.push(BADGE('ok', 'Free ship', `Free shipping at this order size${auto}`));
+      else if (r.est.freeShipping) out.push(BADGE('ok', 'Free ship', `Free shipping on one box${auto}`));
       else out.push(BADGE('mid', `Ship ${money(r.est.shippingCents)}`, `Shipping ${money(r.est.shippingCents)} included in the total${auto}`));
     }
     return `<span class="bdgs">${out.join('')}</span>`;
@@ -218,8 +230,7 @@ export function initCompare(ctx) {
     root.innerHTML = `
       <div class="card filters quick" role="search" aria-label="Compare">
         <div class="field"><label for="c-cal">Caliber</label><select id="c-cal" data-cmpf="caliber">${calSelect}</select></div>
-        <div class="field"><label for="c-want">Order size (rounds)</label><input id="c-want" type="text" inputmode="numeric" data-cmpf="want" value="${esc(f.want)}"></div>
-        <div class="field full"><label for="c-q">Search listings</label><input id="c-q" type="search" data-cmpf="q" value="${esc(f.q)}" placeholder="brand, grain, site…" autocapitalize="none" autocomplete="off"></div>
+        <div class="field"><label for="c-pack">Box size</label><select id="c-pack" data-cmpf="pack">${['', ...PACK_SIZES.map(String), '1001'].map((v) => `<option value="${v}" ${String(f.pack || '') === v ? 'selected' : ''}>${esc(packLabel(v))}</option>`).join('')}</select></div>
         <div class="row full two-btn"><button type="button" class="btn secondary" data-cmp="filters" id="c-filters">Filters</button><button type="button" class="btn secondary" data-cmp="dealers">Dealers (${state.sites.filter((x) => x.enabled).length})</button></div>
       </div>
       <div id="cmp-recent"></div>
@@ -238,51 +249,59 @@ export function initCompare(ctx) {
         </div>
       </details>
       <p class="hint">Casing and brand are read from each product’s title. If a dealer doesn’t say, the listing counts as “not stated”: “Brass only” hides it, “No steel” keeps it. Check the dealer’s page before you buy.</p>
-      <p class="hint">Estimates = scraped price × packs needed for your order size + each site’s saved shipping rule + tax rate. Real checkout totals can differ (promos, state tax rules, hazmat fees) — confirm at checkout. Dealers often run discount codes (a 🏷 notice appears on a result when we spot one on the dealer’s home page, refreshed with each price update). Codes are never subtracted from the prices shown, so a working code only makes your real total lower.</p>
+      <p class="hint">Listings are ranked by price per round (box price ÷ rounds in the box). The “delivered” figure is one box plus that dealer’s shipping rule and your tax rate. Real checkout totals can differ (promos, state tax rules, hazmat fees) — confirm at checkout. Dealers often run discount codes (a 🏷 notice appears on a result when we spot one on the dealer’s home page, refreshed with each price update). Codes are never subtracted from the prices shown, so a working code only makes your real total lower.</p>
       `;
     tryHtml(renderRecent); tryHtml(renderSnapLine); safeResults(); ensureSnap();
   }
 
-  const FILTER_KEYS = ['casing', 'brand', 'maxCpr', 'ship', 'maxShip', 'freeAt', 'ffl', 'docs'];
+  const FILTER_KEYS = ['casing', 'brand', 'maxCpr', 'ship', 'maxShip', 'freeAt', 'ffl'];
   const activeFilters = () => FILTER_KEYS.filter((k) => String(state.cmp[k] ?? '').trim()).length + (state.cmp.noCa ? 0 : 0) + (state.cmp.showAll ? 1 : 0);
   function updateFilterBtn() { const b = $('#c-filters'); if (b) { const n = activeFilters(); b.textContent = n ? `Filters (${n})` : 'Filters'; } }
   function openFilters() {
     const f = state.cmp; const brands = allBrands();
-    const sel = (id, key, opts) => `<select id="${id}" data-cmpf="${key}">${opts.map(([v, t]) => `<option value="${v}" ${String(f[key] ?? '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
+    const sel = (id, key, opts) => `<select id="${id}" name="${key}">${opts.map(([v, t]) => `<option value="${v}" ${String(f[key] ?? '') === v ? 'selected' : ''}>${t}</option>`).join('')}</select>`;
     openSheet({ title: 'Filters', body: `<details class="bdg-key"><summary>What do the badges mean?</summary>${BADGE_LEGEND_HTML}</details><div class="filters sheetf">
-      <label class="check full"><input type="checkbox" data-cmpf="noCa" ${f.noCa ? 'checked' : ''}> Hide dealers reported not to ship ammo to California <span class="bdg no">CA ✕</span></label>
+      <label class="check full"><input type="checkbox" name="noCa" ${f.noCa ? 'checked' : ''}> Hide dealers reported not to ship ammo to California <span class="bdg no">CA ✕</span></label>
       <div class="field"><label for="c-casing">Casing</label>${sel('c-casing', 'casing', [['', 'Any'], ['brass', 'Brass only'], ['steel', 'Steel only'], ['aluminum', 'Aluminum only'], ['nosteel', 'No steel'], ['nobrass', 'No brass'], ['noalum', 'No aluminum']])}</div>
       <div class="field"><label for="c-brand">Brand</label>${sel('c-brand', 'brand', [['', 'Any brand'], ...brands.map((b) => [esc(b), esc(b)])])}</div>
-      <div class="field" data-field="cmpcap"><label for="c-cpr">Max $ / round</label><input id="c-cpr" type="text" inputmode="decimal" data-cmpf="maxCpr" value="${esc(f.maxCpr)}" placeholder="e.g. 0.30"><p class="err" id="c-cpr-err" hidden>Enter a number like 0.30</p></div>
+      <div class="field" data-field="cmpcap"><label for="c-cpr">Max $ / round</label><input id="c-cpr" type="text" inputmode="decimal" name="maxCpr" value="${esc(f.maxCpr)}" placeholder="e.g. 0.30"><p class="err" id="c-cpr-err" hidden>Enter a number like 0.30</p></div>
       <div class="field"><label for="c-ship">Shipping <span class="bdg ok">Free ship</span></label>${sel('c-ship', 'ship', [['', 'Any'], ['free', 'Free only'], ['paid', 'Paid only'], ['unknown', 'Unknown']])}</div>
-      <div class="field"><label for="c-maxship">Max shipping $</label><input id="c-maxship" type="text" inputmode="decimal" data-cmpf="maxShip" value="${esc(f.maxShip)}" placeholder="e.g. 10"></div>
-      <div class="field"><label for="c-freeat">Free shipping at or under $</label><input id="c-freeat" type="text" inputmode="decimal" data-cmpf="freeAt" value="${esc(f.freeAt)}" placeholder="e.g. 199"></div>
+      <div class="field"><label for="c-maxship">Max shipping $</label><input id="c-maxship" type="text" inputmode="decimal" name="maxShip" value="${esc(f.maxShip)}" placeholder="e.g. 10"></div>
+      <div class="field"><label for="c-freeat">Free shipping at or under $</label><input id="c-freeat" type="text" inputmode="decimal" name="freeAt" value="${esc(f.freeAt)}" placeholder="e.g. 199"></div>
       <div class="field full"><label for="c-ffl">FFL03 + COE <span class="bdg mid">03+COE</span> <span class="bdg ok">No FFL</span></label>${sel('c-ffl', 'ffl', [['', 'Any'], ['yes', 'Required'], ['no', 'Not required'], ['unknown', 'Unknown']])}</div>
-      <div class="field full"><label for="c-docs">FFL03 paperwork</label>${sel('c-docs', 'docs', [['', 'Any'], ['upload', 'Upload on the dealer’s site'], ['email', 'Email copy'], ['other', 'Account / phone / contact first']])}</div>
       <div class="field full"><label for="c-view">Show results as</label>${sel('c-view', 'view', [['list', 'Summary cards (tap for details)'], ['cards', 'Full cards']])}</div>
-      <label class="check full"><input type="checkbox" data-cmpf="showAll" ${f.showAll ? 'checked' : ''}> Show every listing, not just the best per dealer</label>
+      <label class="check full"><input type="checkbox" name="showAll" ${f.showAll ? 'checked' : ''}> Show every listing, not just the best per dealer</label>
       <button type="button" class="btn secondary full" data-cmp="clear-filters">Clear filters</button>
-      <p class="hint full">Results update as you change these.</p></div>` });
+      <p class="hint full">Nothing changes until you tap <b>Update filters</b>.</p></div>`, saveLabel: 'Update filters', onSubmit: applyFilters });
+  }
+  /** "Update filters": copy the panel's choices into the search and refresh the listings once. */
+  function applyFilters(raw) {
+    const cap = parseCap(raw.maxCpr ?? '');
+    if (cap.ok === false) { const e = $('#c-cpr-err'); if (e) { e.hidden = false; e.closest('.field')?.classList.add('invalid'); } return false; }
+    for (const k of ['casing', 'brand', 'maxCpr', 'ship', 'maxShip', 'freeAt', 'ffl']) state.cmp[k] = String(raw[k] ?? '');
+    state.cmp.view = raw.view || 'list'; state.cmp.noCa = raw.noCa === 'on'; state.cmp.showAll = raw.showAll === 'on';
+    moreShown.clear(); safeResults(); rememberSearch();
+    return true;
   }
   function safeResults() {
     try { renderResults(); } catch (e) {
       console.error(e);
-      const el = $('#cmp-results'); if (el) el.innerHTML = '<div class="card empty"><strong>Couldn’t show results</strong>Something in the saved prices looks off. Pick the caliber again, or check back after the next hourly update.</div>';
+      const el = $('#cmp-results'); if (el) el.innerHTML = '<div class="card empty"><strong>Couldn’t show results</strong>Something in the saved prices looks off. Pick the caliber again, or check back after the next price update (about every 2½ hours).</div>';
     }
   }
 
-  const roundsTag = (l, r) => `${(l.estRounds || l.matchedRounds) && !l.override?.rounds ? '~' : ''}${int(r.rounds)} rds${l.override?.rounds ? '' : l.estRounds ? ' (guess)' : l.matchedRounds ? ' (matched)' : l.oddCount ? ' (check)' : ''}`;
-  const warnLine = (l, r) => (looksTooCheap(l.priceCents * 10 / r.rounds) || r.cheap ? '⚠ Unusually low price' : l.oddCount && !l.override?.rounds ? '⚠ Round count looks off' : l.estRounds && !l.override?.rounds ? '≈ Round count guessed' : '');
+  const roundsTag = (l, r) => `${(l.estRounds || l.matchedRounds || l.oddCount) && !l.override?.rounds ? '~' : ''}${int(r.rounds)} rds`;
+  const warnLine = (l, r) => (looksTooCheap(l.priceCents * 10 / r.rounds) || r.cheap ? '⚠ Unusually low price' : '');
   /** Summary card (default view): everything needed to choose, ~4–6 per screen. Tap it to open the full card underneath. */
   function offerRow(r, rank) {
     const { l, site, est } = r; const lk = linkFor(l, site);
     const b = L.brandOf(l), g = L.grainOf(l), c = L.casingOf(l);
-    const tags = [b, g ? `${g} gr` : null, c ? L.CASING_LABEL[c] : null, roundsTag(l, r), `${money(l.priceCents)}/pack`].filter(Boolean).map(esc).join(' · ');
+    const tags = [b, g ? `${g} gr` : null, c ? L.CASING_LABEL[c] : null, roundsTag(l, r), `${money(l.priceCents)}/box`].filter(Boolean).map(esc).join(' · ');
     const best = rank === 0 && !bait(r); const w = warnLine(l, r);
     return `<details class="scard ${best ? 'best' : ''}"><summary>
       <span class="s-top">${logo(site)}<b class="s-site">${best ? 'Cheapest · ' : ''}${esc(site.name)}</b>${l.inStock === true ? '' : '<small class="muted"> · stock not stated</small>'}${l.old ? '<small class="muted"> · older price</small>' : ''}</span>
       <span class="s-mid">${thumbImg(l, 'row')}<span class="l-main"><b class="l-name">${esc(l.name)}</b><small class="l-tags">${tags}</small></span>
-        <span class="l-price"><b class="${best ? 'good' : ''}">${L.formatCpr(est.mills)}</b><small>/rd est.</small><small>${money(est.totalCents)} total</small></span></span>
+        <span class="l-price"><b class="${best ? 'good' : ''}">${L.formatCpr(est.mills)}</b><small>/rd</small><small>${r.shipKnown ? `≈ ${money(est.totalCents)} delivered` : `${money(l.priceCents)} + shipping`}</small></span></span>
       ${badges(site, r)}${w ? `<small class="s-warn">${esc(w)}</small>` : ''}${promoLine(site)}
     </summary>${offerCard(r, rank, r.bestRow, r.bench, true)}</details>`;
   }
@@ -290,8 +309,18 @@ export function initCompare(ctx) {
   const badImg = new Set();
   const logo = (site) => { const id = site?.catalogId; const ch = esc(String(site?.name || '?').trim().charAt(0).toUpperCase() || '?');
     return `<span class="logo" aria-hidden="true">${ch}${id && /^[a-z0-9-]+$/.test(id) && !badImg.has(`logos/${id}.webp`) ? `<img src="logos/${esc(id)}.webp" width="22" height="22" loading="lazy" decoding="async" alt="">` : ''}</span>`; };
-  const thumbImg = (l, cls) => (l.thumb && !badImg.has(DATA_BASE.replace(/\/?$/, '/') + l.thumb) ? `<img class="thumb ${cls}" src="${esc(DATA_BASE.replace(/\/?$/, '/') + l.thumb)}" width="56" height="56" loading="lazy" decoding="async" alt="">` : '');
-  document.addEventListener('error', (e) => { if (e.target?.classList?.contains('thumb') || (e.target?.tagName === 'IMG' && e.target.parentElement?.classList?.contains('logo'))) { badImg.add(e.target.getAttribute('src')); e.target.remove(); } }, true); // a missing picture just disappears, and isn't asked for again this session
+  // A product photo when the robot has one; otherwise a clean drawing of the right kind of round, so every card has a picture.
+  const SIL = {
+    pistol: '<path d="M20 22c0-9 8-14 8-14s8 5 8 14z" fill="#c87f4c"/><rect x="20" y="22" width="16" height="22" fill="#d8b24f"/><rect x="19" y="44" width="18" height="4" rx="1" fill="#b38d2e"/>',
+    rifle: '<path d="M24 16c0-8 4-12 4-12s4 4 4 12z" fill="#c87f4c"/><path d="M24 16h8l1 5 3 3v22H20V24l3-3z" fill="#d8b24f"/><rect x="19" y="46" width="18" height="4" rx="1" fill="#b38d2e"/>',
+    rimfire: '<path d="M23 20c0-8 5-12 5-12s5 4 5 12z" fill="#9a9a9a"/><rect x="23" y="20" width="10" height="24" fill="#d8b24f"/><rect x="21" y="44" width="14" height="4" rx="1" fill="#b38d2e"/>',
+    shotgun: '<rect x="19" y="8" width="18" height="30" rx="2" fill="#c0262c"/><rect x="18" y="38" width="20" height="10" fill="#d8b24f"/><rect x="17" y="48" width="22" height="3" rx="1" fill="#b38d2e"/>',
+  };
+  const silFor = (cal) => SIL[L.packGroup(cal || '')] || SIL.pistol;
+  const thumbImg = (l, cls) => (l.thumb && !badImg.has(DATA_BASE.replace(/\/?$/, '/') + l.thumb)
+    ? `<img class="thumb ${cls}" src="${esc(DATA_BASE.replace(/\/?$/, '/') + l.thumb)}" width="56" height="56" loading="lazy" decoding="async" alt="" data-cal="${esc(l.caliber || '')}">`
+    : `<svg class="thumb ph ${cls}" viewBox="0 0 56 56" aria-hidden="true">${silFor(l.caliber)}</svg>`);
+  document.addEventListener('error', (e) => { if (e.target?.classList?.contains('thumb') || (e.target?.tagName === 'IMG' && e.target.parentElement?.classList?.contains('logo'))) { badImg.add(e.target.getAttribute('src')); if (e.target.classList.contains('thumb')) { const ph = document.createElement('span'); ph.innerHTML = `<svg class="${e.target.className} ph" viewBox="0 0 56 56" aria-hidden="true">${silFor(e.target.dataset.cal)}</svg>`; e.target.replaceWith(ph.firstChild); } else e.target.remove(); } }, true); // a missing picture just disappears, and isn't asked for again this session
   const guess = (r) => (r.l.override?.rounds ? 0 : r.l.estRounds || r.l.oddCount ? 1 : 0);
   const bait = (r) => (looksTooCheap(r.l.priceCents * 10 / r.rounds) || r.cheap ? 2 : 0) + guess(r);
   function offerCard(r, rank, best, bench, inner = false) {
@@ -300,15 +329,12 @@ export function initCompare(ctx) {
     const vs = rank === 0
       ? (bench ? `<span class="${est.mills <= bench.mills ? 'good' : 'bad-text'}">${deltaMills(est.mills - bench.mills)}/rd vs your average ${L.formatCpr(bench.mills)}</span>` : '')
       : (best ? `<span class="muted">${deltaMills(est.mills - best.est.mills)}/rd vs cheapest</span>` : '');
-    const fix = `<button class="linkbtn" data-cmp="fix" data-id="${esc(l.id)}">Correct it</button>`;
-    const countNote = l.override?.rounds ? '' : l.estRounds ? `<p class="banner warn" style="margin:0">≈ The page doesn’t say how many rounds are in a pack. This count is a guess from the price and what this kind of ammo usually costs. ${fix}</p>`
-      : l.matchedRounds ? `<p class="banner" style="margin:0">≈ Round count taken from the same product listed elsewhere at a matching price. ${fix}</p>`
-      : l.oddCount ? `<p class="banner warn" style="margin:0">⚠ The round count in this title gives a price per round far from other dealers. It may be a box vs. case mix-up. ${fix}</p>` : '';
+    const countNote = '';
     const body = `
       ${inner ? '' : `<div class="card-top"><span class="chip ${rank === 0 ? 'best' : ''}">${logo(site)}${rank === 0 && !bait(r) ? 'Cheapest · ' : ''}${esc(site.name)}</span>${l.inStock === true ? '<span class="chip">In stock</span>' : '<span class="chip paid">Stock not stated</span>'}${l.old ? ' <span class="chip warn">Older price</span>' : ''}</div>
       <div class="nameline">${thumbImg(l, 'card')}<h3>${esc(l.name)}</h3></div>`}
-      ${inner ? (vs ? `<div>${vs}</div>` : '') : `<div><span class="cpr">${L.formatCpr(est.mills)}<small> /round est.</small></span><div>${vs}</div></div>`}
-      <div class="stats"><div class="stat"><span class="label">Est. total${r.shipKnown ? '' : ' (no shipping)'}</span><strong>${money(est.totalCents)}</strong></div><div class="stat"><span class="label">You get</span><strong>${int(est.totalRounds)} rds</strong></div></div>
+      ${inner ? (vs ? `<div>${vs}</div>` : '') : `<div><span class="cpr">${L.formatCpr(est.mills)}<small> /round</small></span><div>${vs}</div></div>`}
+      <div class="stats"><div class="stat"><span class="label">One box${r.shipKnown ? ', delivered (est.)' : ' (shipping not included)'}</span><strong>${money(est.totalCents)}</strong></div><div class="stat"><span class="label">You get</span><strong>${int(est.totalRounds)} rds</strong></div></div>
       ${inner ? '' : badges(site, r)}
       ${countNote}
       ${looksTooCheap(l.priceCents * 10 / r.rounds) || r.cheap ? '<p class="banner warn" style="margin:0">⚠ Unusually low price for ammo. Check the dealer’s reputation and what the page says before you pay.</p>' : ''}
@@ -318,14 +344,13 @@ export function initCompare(ctx) {
         <p class="muted">Price as of ${esc(fmtDate(isoOf(l.scrapedAt)))}. ${esc([L.brandOf(l), L.grainOf(l) ? `${L.grainOf(l)} gr` : '', L.casingOf(l) ? L.CASING_LABEL[L.casingOf(l)] : 'Casing not stated'].filter(Boolean).join(' · '))}</p>
         <div>${infoChips(site)} ${updateLink(site)}</div>
         ${promoNote(site)}
-        ${l.fromSnapshot ? '' : `<button class="btn secondary" data-cmp="fix" data-id="${esc(l.id)}">Fix details</button>`}
       </details>`;
     return inner ? `<div class="s-full">${body}</div>` : `<article class="card ${rank === 0 && !bait(r) ? 'winner' : ''}">${body}</article>`;
   }
 
   function renderResults() {
     const el = $('#cmp-results'); if (!el) return;
-    const { rows, review, cap, want } = compute(); promoShown.clear();
+    const { rows, review, cap, want } = compute(); promoShown.clear(); const f0 = state.cmp;
     const ce = $('#c-cpr-err'); if (ce) { ce.hidden = cap.ok; ce.closest('.field')?.classList.toggle('invalid', !cap.ok); }
     tryHtml(updateFilterBtn);
     if (!state.sites.some((s) => s.enabled)) { el.innerHTML = '<div class="card empty"><strong>Pick your dealers</strong>Turn on the dealers you want to compare, then pick a caliber. The latest saved prices appear automatically.<button class="btn primary" data-cmp="dealers" style="margin-top:10px">Choose dealers</button></div>'; return; }
@@ -333,7 +358,7 @@ export function initCompare(ctx) {
       const loading = state.cmp.caliber && state.snaps[state.cmp.caliber]?.loading;
       el.innerHTML = loading ? '<div class="card empty"><strong>Loading saved prices…</strong>One moment.</div>'
         : !state.cmp.caliber ? '<div class="card empty"><strong>Pick a caliber</strong>Choose one above and the latest in-stock prices from your dealers appear right away.</div>'
-        : '<div class="card empty"><strong>No prices yet</strong>There are no saved in-stock prices for this caliber from your dealers. Try another caliber, turn on more dealers, or check back after the next hourly update.</div>'; return;
+        : '<div class="card empty"><strong>No prices yet</strong>There are no saved in-stock prices for this caliber from your dealers. Try another caliber, turn on more dealers, or check back after the next price update (about every 2½ hours).</div>'; return;
     }
 
     const byCal = new Map();
@@ -341,7 +366,7 @@ export function initCompare(ctx) {
     let html = '';
     const sites = new Set(rows.map((r) => r.site.id));
     if (rows.length) html += badgeKey();
-    html += `<p class="muted">${int(rows.length)} offer${rows.length === 1 ? '' : 's'} from ${sites.size} site${sites.size === 1 ? '' : 's'} · for an order of about ${int(want)} rounds</p>`;
+    html += `<p class="muted">${int(rows.length)} offer${rows.length === 1 ? '' : 's'} from ${sites.size} site${sites.size === 1 ? '' : 's'} · ${f0.pack ? `${esc(packLabel(f0.pack))} only · ` : ''}cheapest per round first (box price, before shipping and tax)</p>`;
     for (const cal of [...byCal.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))) {
       // too-good-to-be-true prices never win the "Cheapest" spot: they sort after every normal-looking offer
       { // ...and "too good" is judged against this caliber's own going rate (22 LR at 6¢ is normal; 9mm at 6¢ is not)
@@ -349,7 +374,7 @@ export function initCompare(ctx) {
         const med = m.length >= 5 ? m[m.length >> 1] : 0;
         for (const r of byCal.get(cal)) r.cheap = !!med && r.l.priceCents * 10 / r.rounds < med * 0.4;
       }
-      let list = byCal.get(cal).sort((a, b) => bait(a) - bait(b) || a.est.totalCents * b.est.totalRounds - b.est.totalCents * a.est.totalRounds || a.site.name.localeCompare(b.site.name));
+      let list = byCal.get(cal).sort((a, b) => bait(a) - bait(b) || a.est.mills - b.est.mills || a.est.totalCents - b.est.totalCents || a.site.name.localeCompare(b.site.name));
       if (!state.cmp.showAll) { const seen = new Set(); list = list.filter((r) => (seen.has(r.site.id) ? false : (seen.add(r.site.id), true))); }
       const bench = ownAvg(cal);
       const total = list.length; const LIMIT = 40; if (total > LIMIT && !moreShown.has(cal)) list = list.slice(0, LIMIT);
@@ -358,10 +383,7 @@ export function initCompare(ctx) {
       html += state.cmp.view === 'list' ? `<div class="scards">${list.map((r, i) => tryHtml(() => offerRow(r, i))).join('')}</div>` : list.map((r, i) => tryHtml(() => offerCard(r, i, list[0], bench))).join('');
       if (list.length < total) html += `<button class="btn secondary" data-cmp="more" data-cal="${esc(cal)}">Show all ${int(total)} ${esc(cal)} offers</button>`;
     }
-    if (!rows.length) html += '<div class="card empty"><strong>Nothing matches</strong>Loosen a filter, or fix the listings under “Needs a quick look”.</div>';
-    if (review.length) {
-      html += `<details class="help" id="cmp-review" data-keep${isOpen('cmp-review', false)}><summary>Needs a quick look (${review.length})</summary><div class="screen" style="padding-bottom:12px"><p class="muted">I couldn’t tell the rounds per pack or caliber from these titles. Set them once and they’re remembered.</p>${review.slice(0, 60).map(({ l, site, missing }) => `<article class="card"><div class="card-top"><span class="chip paid">${esc(site.name)}</span><span class="muted">${money(l.priceCents)}</span></div><h3>${esc(l.name)}</h3><p class="muted">Missing: ${esc(missing)}</p><button class="btn secondary" data-cmp="fix" data-id="${esc(l.id)}">Set details</button></article>`).join('')}${review.length > 60 ? `<p class="muted">…and ${review.length - 60} more (narrow with the search box).</p>` : ''}</div></details>`;
-    }
+    if (!rows.length) html += '<div class="card empty"><strong>Nothing matches</strong>Try another caliber, or loosen a filter.</div>';
     el.innerHTML = html;
   }
 
@@ -377,21 +399,25 @@ export function initCompare(ctx) {
   }
 
   // ---------- recent searches (newest 5, tap to re-apply the same filters) ----------
-  const FKEYS = ['q', 'caliber', 'want', 'maxCpr', 'ship', 'showAll', 'docs', 'maxShip', 'freeAt', 'ffl', 'casing', 'brand', 'noCa'];
-  const isBlank = (f) => !f.q.trim() && !f.caliber && !String(f.maxCpr).trim() && !f.ship && !f.docs && !String(f.maxShip).trim() && !String(f.freeAt).trim() && !f.ffl && !f.casing && !f.brand;
+  const FKEYS = ['q', 'caliber', 'pack', 'maxCpr', 'ship', 'showAll', 'maxShip', 'freeAt', 'ffl', 'casing', 'brand', 'noCa'];
+  const isBlank = (f) => !String(f.q || '').trim() && !f.caliber && !String(f.maxCpr).trim() && !f.ship && !String(f.maxShip).trim() && !String(f.freeAt).trim() && !f.ffl && !f.casing && !f.brand;
   const CASING_WORD = { brass: 'brass', steel: 'steel', aluminum: 'aluminum', nosteel: 'no steel', nobrass: 'no brass', noalum: 'no aluminum' };
-  const recentLabel = (f) => [f.caliber, f.brand, CASING_WORD[f.casing], (f.q || '').trim() && `“${f.q.trim()}”`, String(f.maxCpr).trim() && `≤ $${String(f.maxCpr).trim().replace(/^\$/, '')}`, f.ship === 'free' ? 'free ship' : f.ship === 'paid' ? 'paid ship' : f.ship === 'unknown' ? 'ship unknown' : '', String(f.maxShip).trim() && `ship ≤ $${String(f.maxShip).trim().replace(/^\$/, '')}`, String(f.freeAt).trim() && `free ≤ $${String(f.freeAt).trim().replace(/^\$/, '')}`, f.ffl === 'yes' ? 'FFL req.' : f.ffl === 'no' ? 'no FFL' : f.ffl === 'unknown' ? 'FFL unknown' : '', f.docs === 'upload' ? 'upload docs' : f.docs === 'email' ? 'email docs' : f.docs === 'other' ? 'other docs' : '', `${int(wantRounds())} rds`].filter(Boolean).join(' · ');
-  let recentTimer = 0;
+  const recentLabel = (f) => [f.caliber, f.brand, CASING_WORD[f.casing], String(f.maxCpr).trim() && `≤ $${String(f.maxCpr).trim().replace(/^\$/, '')}`, f.ship === 'free' ? 'free ship' : f.ship === 'paid' ? 'paid ship' : f.ship === 'unknown' ? 'ship unknown' : '', String(f.maxShip).trim() && `ship ≤ $${String(f.maxShip).trim().replace(/^\$/, '')}`, String(f.freeAt).trim() && `free ≤ $${String(f.freeAt).trim().replace(/^\$/, '')}`, f.ffl === 'yes' ? 'FFL req.' : f.ffl === 'no' ? 'no FFL' : f.ffl === 'unknown' ? 'FFL unknown' : '', f.pack ? packLabel(f.pack) : 'any size'].filter(Boolean).join(' · ');
+  let recentTimer = 0; let editingTop = false;   // true while you keep refining the search you just ran
+  const DEFAULTS = { q: '', caliber: '', pack: '', maxCpr: '', ship: '', showAll: false, maxShip: '', freeAt: '', ffl: '', casing: '', brand: '', noCa: true };
   function rememberSearch() {
     clearTimeout(recentTimer);
     recentTimer = setTimeout(async () => {
-      const f = Object.fromEntries(FKEYS.map((k) => [k, state.cmp[k]]));
+      const f = Object.fromEntries(FKEYS.map((k) => [k, state.cmp[k] ?? DEFAULTS[k]]));
       if (isBlank(f) || parseCap(f.maxCpr).ok === false) return;
       const key = JSON.stringify(f);
-      state.recent = [f, ...state.recent.filter((r) => JSON.stringify(r) !== key)].slice(0, 5);
+      let list = state.recent.filter((r) => JSON.stringify(r) !== key);
+      // Refining the same caliber you just searched (adding a brand, a word, a filter) updates that entry instead of adding another.
+      if (editingTop && list[0] && list[0].caliber === f.caliber) list = list.slice(1);
+      state.recent = [f, ...list].slice(0, 5); editingTop = true;
       await DB.setMeta('recent', state.recent).catch(() => {});
       renderRecent();
-    }, 1500);
+    }, 1200);
   }
   function renderRecent() {
     const el = $('#cmp-recent'); if (!el) return;
@@ -424,7 +450,7 @@ export function initCompare(ctx) {
     openSheet({ title: 'Dealers', body: `
       <p class="muted">Standard list: California FFL03 + COE-friendly dealers (community sheet). Turn on the ones you want to compare — hidden ones are never scraped or shown, and turning one back on restores its saved rules and pages. <b id="dl-count"></b></p>
       <div class="field"><label for="dl-q">Find a dealer</label><input id="dl-q" type="search" autocomplete="off" autocapitalize="none" placeholder="name…"></div>
-      <div class="row"><button type="button" class="btn secondary" data-cmp="dealers-off">Hide all</button><button type="button" class="btn secondary" data-cmp="suggest">Suggest a dealer</button></div>
+      <div class="row"><button type="button" class="btn secondary" data-cmp="dealers-on">Turn all on</button><button type="button" class="btn secondary" data-cmp="dealers-off">Hide all</button><button type="button" class="btn secondary" data-cmp="suggest">Suggest a dealer</button></div>
       <div id="dl-list" class="dealers">${dealerRows('')}</div>
       <p class="hint">“No tax at checkout” is what the dealer reports; California use tax may still be owed. Paperwork rules change — confirm with the dealer. Missing a dealer? Use Suggest a dealer and it can be added for everyone. Add each dealer’s ammo page link so the app can read its prices.</p>` });
     dealerCount();
@@ -634,19 +660,19 @@ export function initCompare(ctx) {
           await DB.removeSite(id); state.sites = state.sites.filter((s) => s.id !== id); state.listings = state.listings.filter((l) => l.siteId !== id);
           toast('Site deleted'); refresh(); break;
         }
-        case 'recent': { const r = state.recent[+b.dataset.i]; if (r) { Object.assign(state.cmp, { casing: '', brand: '' }, r); render(root); rememberSearch(); } break; }
+        case 'recent': { const r = state.recent[+b.dataset.i]; if (r) { clearTimeout(recentTimer); Object.assign(state.cmp, DEFAULTS, r, { q: '' }); state.recent = [r, ...state.recent.filter((x) => x !== r)]; editingTop = true; DB.setMeta('recent', state.recent).catch(() => {}); render(root); } break; }
         case 'recent-del': { state.recent.splice(+b.dataset.i, 1); await DB.setMeta('recent', state.recent); renderRecent(); break; }
         case 'dealers': openDealers(); break;
         case 'suggest': openSuggest(); break;
         case 'update-dealer': if (site) openUpdateDealer(site); break;
+        case 'dealers-on': for (const d of DEALERS) await setDealer(`cat:${d.id}`, true); repaintDealers(); refresh(); break;
         case 'dealers-off': for (const s of state.sites) if (s.enabled) { s.enabled = false; await DB.put('sites', s); } repaintDealers(); refresh(); break;
         case 'copy': await copyText(b.dataset.url); break;
         case 'proxy': openProxy(); break;
         case 'test': testProxy(); break;
-        case 'fix': { const l = allListings().find((x) => x.id === id); if (l) openFix(l); break; }
         case 'more': moreShown.add(b.dataset.cal); safeResults(); break;
         case 'filters': openFilters(); break;
-        case 'clear-filters': for (const k of FILTER_KEYS) state.cmp[k] = ''; state.cmp.showAll = false; state.cmp.noCa = true; closeSheet(); safeResults(); rememberSearch(); break;
+        case 'clear-filters': { const form = $('#sheet-form'); if (form) { for (const el of form.querySelectorAll('select, input')) { if (el.type === 'checkbox') el.checked = el.name === 'noCa'; else if (el.tagName === 'SELECT') el.value = el.name === 'view' ? (state.cmp.view || 'list') : ''; else el.value = ''; } } toast('Cleared. Tap Update filters to apply'); break; }
       }
     } catch (err) { console.error(err); toast(`Something went wrong: ${err.message || err}`); }
   });
@@ -654,7 +680,8 @@ export function initCompare(ctx) {
   const onFilter = (e) => {
     const k = e.target.dataset?.cmpf; if (!k) return;
     state.cmp[k] = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    if (k === 'caliber') { // the brand list follows the caliber
+    if (k === 'caliber') { // a new caliber starts a new recent-search entry; the other filters stay as they are
+      editingTop = false; moreShown.clear();
       fillBrands();
     }
     if (k === 'caliber') { tryHtml(renderSnapLine); ensureSnap(); }
@@ -666,5 +693,11 @@ export function initCompare(ctx) {
   document.addEventListener('input', onFilter);
   document.addEventListener('change', onFilter);
 
-  return { render, pruneOld, autoRefresh, refresh, openUpdateDealer, openSuggest, async load() { state.proxy = await DB.getMeta('proxy').catch(() => null); state.recent = (await DB.getMeta('recent').catch(() => null)) || []; state.overrides = (await DB.getMeta('overrides').catch(() => null)) || {}; state.sites.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0)); } };
+  return { render, pruneOld, autoRefresh, refresh, openUpdateDealer, openSuggest, async load() { state.proxy = await DB.getMeta('proxy').catch(() => null); { const raw = (await DB.getMeta('recent').catch(() => null)) || []; const seen = new Set(); state.recent = raw.map((r) => { const { docs, want, ...rest } = r || {}; return { pack: '', ...rest, q: '' }; }).filter((r) => r.caliber && !seen.has(JSON.stringify(r)) && seen.add(JSON.stringify(r))).slice(0, 5); } state.overrides = (await DB.getMeta('overrides').catch(() => null)) || {}; state.sites.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    // Every dealer on the list starts switched ON (once per device). Dealers you already turned on or off keep your choice.
+    if (!(await DB.getMeta('dealersSeeded').catch(() => null))) {
+      for (const d of DEALERS) if (!siteForCat(d.id)) await setDealer(`cat:${d.id}`, true);
+      await DB.setMeta('dealersSeeded', 1).catch(() => {});
+    }
+  } };
 }

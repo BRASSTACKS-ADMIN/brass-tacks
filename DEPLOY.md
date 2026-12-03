@@ -1,6 +1,6 @@
 # Brass Tacks: go-live guide
 
-Everything runs free on GitHub: it hosts the app, checks prices every hour for all 50 calibers, finds dealer pages weekly, and
+Everything runs free on GitHub: it hosts the app, checks prices about every 2½ hours (10 times a day) for all 50 calibers, finds dealer pages weekly, and
 reports which dealers work. Allow about 30 minutes of clicking plus 1–3 hours of waiting on the first dealer check.
 
 ## Part 1: Put it on GitHub
@@ -46,7 +46,7 @@ reports which dealers work. Allow about 30 minutes of clicking plus 1–3 hours 
 ## After that, nothing to do
 | What | When | Where to look |
 |---|---|---|
-| Prices + pictures for all 50 calibers, app republished | every hour | Actions → Refresh prices and publish |
+| Prices + pictures for all 50 calibers, app republished | about every 2½ hours (00:17, 02:47, 05:17 … UTC) | Actions → Refresh prices and publish |
 | Dealer pages re-found, logos added, health report rewritten | every Monday | Actions → Find dealer pages, `crawler/HEALTH.md` |
 | Dealers failing 3 weeks in a row paused, re-tried every 4th week | weekly | HEALTH.md "Paused" |
 
@@ -86,3 +86,15 @@ The picker and the hourly crawl now cover 50 calibers (`CALIBER_GROUPS` in `lib.
 
 ### Parallel dealer check (v3.10)
 `discover.yml` runs 4 groups at once (`--shard N --of 4`, each dealer always in the same group), uploads each group's results, then a `merge` job runs `crawler/merge-shards.mjs` to update pages.json / coverage.json / catalogs.json / HEALTH.md, saves logos, commits, and starts a full price refresh. If one group fails, the others are still merged.
+
+
+### Every 2½ hours, deeper reads (v3.16)
+Prices refresh about every 2½ hours (two alternating cron lines in `prices.yml`, 10 runs/day) instead of hourly: half the visits to each dealer, so fewer blocks. The time saved goes into deeper reads per run: 50 pages of a dealer's all-ammo listing (was 30), 8 pages per caliber page (was 5), 1,000 new thumbnails (was 600). Run limit raised to 100 minutes.
+
+### The robot's memory (v3.17)
+`crawler/memory.mjs` keeps `data/memory.json` between runs (restored by `fetch-prev.mjs`, rewritten by every price run). It holds:
+- **products**: box sizes stated for each product (brand/line/bullet/weight key) with their usual price per round, so the same product listed elsewhere WITHOUT a count is recognised (marked `e:2`).
+- **rates**: each caliber's going price per round per type (target/defense/premium), one figure per day for the last week, then one per week for 8 weeks. The learning step blends this run's rate with the remembered one, so one odd run can't swing it.
+- **habits**: how each caliber's ammo is usually boxed, slowly fading so it follows the market.
+- **bad**: counts that didn't add up for a product, flagged straight away next time.
+Clean-up: products unseen for 90 days are forgotten; once a week the file is compacted (old days → weekly figures, one-off sizes older than 30 days dropped, counts capped, numbers rounded) and held under 3 MB. Only the robot writes it.

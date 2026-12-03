@@ -1,0 +1,195 @@
+==============================================================
+  BRASS TACKS - HOW TO
+  Keep this file on your computer. Updated 2026-12-03.
+==============================================================
+
+--------------------------------------------------------------
+ 1. THE LINKS
+--------------------------------------------------------------
+
+THE APP (send this link to people):
+  https://brasstacks-admin.github.io/brass-tacks/
+
+Your GitHub repository (the app's files):
+  https://github.com/BRASSTACKS-ADMIN/brass-tacks
+
+Robots / workflows (start them, see if they're green):
+  https://github.com/BRASSTACKS-ADMIN/brass-tacks/actions
+
+Dealer health report (which dealers work):
+  https://github.com/BRASSTACKS-ADMIN/brass-tacks/blob/main/crawler/HEALTH.md
+
+Proof prices are live (list of calibers + item counts):
+  https://brasstacks-admin.github.io/brass-tacks/data/index.json
+
+Settings pages (only needed once, already done):
+  Pages:        https://github.com/BRASSTACKS-ADMIN/brass-tacks/settings/pages
+  Permissions:  https://github.com/BRASSTACKS-ADMIN/brass-tacks/settings/actions
+  Variables:    https://github.com/BRASSTACKS-ADMIN/brass-tacks/settings/variables/actions
+                (SITE_URL = https://brasstacks-admin.github.io/brass-tacks)
+
+Admin email used by the app's feedback:  admin.brasstacks@gmail.com
+
+
+--------------------------------------------------------------
+ 2. WHAT TO SEND PEOPLE (copy and paste)
+--------------------------------------------------------------
+
+  Here's Brass Tacks, a private ammo cost tracker and price
+  comparer: https://brasstacks-admin.github.io/brass-tacks/
+
+  iPhone / iPad: open the link in SAFARI, tap Share (square with
+  an up-arrow), then "Add to Home Screen", then Add.
+  Android: open the link in CHROME, tap the 3-dot menu, then
+  "Add to Home screen" or "Install app".
+  Then open it from the Home Screen icon (not the browser).
+
+Notes for people you share with:
+  - Their records stay on their own phone. Nothing is shared.
+  - Back up with Menu > Data & Help > Export CSV.
+  - Records don't sync between devices (phone vs iPad).
+    Move them with Export CSV on one and Import on the other.
+
+
+--------------------------------------------------------------
+ 3. WHAT RUNS BY ITSELF (nothing to do)
+--------------------------------------------------------------
+
+  About every     "Refresh prices and publish": gets new prices,
+  2.5 hours       learns box sizes, republishes the app.
+                  10 runs a day, about 20-30 minutes each.
+  Every Monday    "Find dealer pages": re-checks all dealers,
+                  rewrites HEALTH.md. Takes about 20-90 minutes.
+                  Then starts a price refresh by itself.
+
+  Phones pick up app updates on their own. No reinstall needed
+  (except to see a NEW Home Screen icon: delete the shortcut and
+  add it again from Safari).
+
+
+--------------------------------------------------------------
+ 4. INSTALL A NEW VERSION FROM CLAUDE (a new .zip)
+--------------------------------------------------------------
+
+  1. Download the zip. Right-click it > Extract All > Extract.
+  2. Open GitHub Desktop. Top bar should say
+     Current repository: brass-tacks.
+  3. Click "Fetch origin". If it changes to "Pull origin",
+     click it. (ALWAYS do this first: the robot saves files
+     to your repo every week.)
+  4. Menu: Repository > Show in Explorer (opens brass-tacks).
+  5. Open the unzipped "ammo-cost-log" folder, press Ctrl+A,
+     then Ctrl+C.
+  6. Go to the brass-tacks folder, click an empty spot,
+     press Ctrl+V, choose "Replace the files in the destination".
+  7. Back in GitHub Desktop, bottom-left "Summary" box: type a
+     short note (e.g. "update"), click "Commit to main",
+     then click "Push origin" (top right).
+  8. It goes live at the next price run (about every 2.5 hours). To make it live
+     now: Actions > Refresh prices and publish > Run workflow >
+     green Run workflow.
+
+  If the brass-tacks folder isn't on this computer yet:
+  GitHub Desktop > File > Clone repository > pick
+  BRASSTACKS-ADMIN/brass-tacks > Clone.
+
+
+--------------------------------------------------------------
+ 5. RUN A ROBOT BY HAND
+--------------------------------------------------------------
+
+  1. Go to https://github.com/BRASSTACKS-ADMIN/brass-tacks/actions
+  2. Click the robot's name in the LEFT list:
+       Refresh prices and publish  - new prices now
+       Find dealer pages           - re-check all dealers now
+       Remove dead dealers         - see "7" below
+  3. Click "Run workflow" (right side), then the green
+     "Run workflow" button.
+  4. Green check = done. Red X = see "9" below.
+
+
+--------------------------------------------------------------
+ 6. WEEKLY CHECK-UP (about 5 minutes, after Monday's run)
+--------------------------------------------------------------
+
+  1. Open the HEALTH.md link (section 1).
+  2. Look at "Working but thin" and "Not working this week".
+  3. Copy the whole page and send it to Claude if anything
+     looks off, or if you want more dealers fixed.
+
+
+--------------------------------------------------------------
+ 7. REMOVE DEALERS THAT DON'T WORK
+--------------------------------------------------------------
+
+  Best way: send Claude the list. Claude removes them in the next
+  zip, so nothing comes back by accident.
+
+  To SEE who would be removed (safe, changes nothing):
+  1. Actions > "Remove dead dealers" > Run workflow.
+  2. Weeks: 3. Leave "Really remove them" UNTICKED. Run.
+  3. Open the run > click "prune" > copy the list > send to Claude.
+
+  Don't tick "Really remove them" unless Claude says so. A later
+  zip from Claude would put those dealers back.
+
+  Dealers marked "ok" with 0 calibers are NOT dead. Those are
+  ones the robot hasn't learned to read yet. Send them to Claude.
+
+
+--------------------------------------------------------------
+ 8. COMMON CHANGES (ask Claude, it sends a new zip)
+--------------------------------------------------------------
+
+  - Add or remove a dealer
+  - Add a caliber (the app searches 50 right now)
+  - Change the icon, themes, colors or wording
+  - How often prices update (now about every 2.5 hours)
+
+  Then install the zip as in section 4.
+
+
+--------------------------------------------------------------
+ 9. IF SOMETHING GOES WRONG
+--------------------------------------------------------------
+
+  Red X on a robot:
+    Click the run > click the red job > copy the last red lines
+    > send them to Claude. One red X on "Refresh prices and
+    publish" is usually a passing GitHub glitch; it retries by
+    itself and the next run normally goes green.
+
+  GitHub Desktop says it can't push / "rejected":
+    Click "Fetch origin" then "Pull origin", then "Push origin"
+    again.
+
+  The app shows old prices or "No prices yet":
+    Check the robots are green (section 5). Open the index.json
+    link (section 1); it shows the time of the last update.
+
+  GitHub emails that a workflow was disabled:
+    GitHub pauses schedules on repos with no activity for 60
+    days. Open the workflow on the Actions page and click
+    "Enable workflow".
+
+  Lost your phone / cleared Safari data:
+    Records live only on the phone. Restore from your last
+    Export CSV with Menu > Data & Help > Import.
+
+
+--------------------------------------------------------------
+ 10. GOOD TO KNOW
+--------------------------------------------------------------
+
+  - Everything is free: GitHub hosts the app and runs the robots
+    (the repo must stay PUBLIC for that).
+  - The app never stores anyone's purchases on a server. Each
+    phone keeps its own.
+  - Prices are estimates. The dealer's own page is the final word.
+  - The robot has a memory (data/memory.json): it remembers box sizes
+    of products and each caliber's normal prices, so it gets more
+    accurate over the first weeks. It cleans itself up weekly and
+    forgets products nobody has listed for 3 months. Nobody edits it.
+  - This file is not published with the app (.txt files are kept
+    off the website), so it's fine to keep it in the brass-tacks
+    folder.

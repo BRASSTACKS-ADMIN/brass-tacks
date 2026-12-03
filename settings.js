@@ -17,7 +17,7 @@ export const THEMES = [
 ];
 /** Old theme names → their replacements (so nobody's choice is lost after the update). */
 export const OLD_THEMES = { multicam: 'transitional', blackcam: 'night', snow: 'alpine' };
-const DEFAULTS = { theme: 'blackout', startTab: 'purchases', wantRounds: '1000', autoRefresh: true, taxPct: '', taxBps: 0 };
+const DEFAULTS = { theme: 'blackout', startTab: 'purchases', wantRounds: '1000', autoRefresh: true, taxPct: '', taxBps: 0, exciseCA: false };
 const TABS = { purchases: 'Purchases', history: 'Cost History', inventory: 'Inventory', search: 'Search' };
 const PIN_ITER = 150000;
 
@@ -148,12 +148,12 @@ export function initSettings(ctx) {
         <p class="sect">App</p>
         <div class="setrow"><label class="label" for="set-start">Open on screen</label>
           <select id="set-start" data-set="startTab">${Object.entries(TABS).map(([k, v]) => `<option value="${k}" ${s.startTab === k ? 'selected' : ''}>${v}</option>`).join('')}</select></div>
-        <div class="setrow"><label class="label" for="set-want">Default order size for site comparison (rounds)</label>
-          <input id="set-want" type="text" inputmode="numeric" data-set="wantRounds" value="${esc(s.wantRounds)}"></div>
 
         <p class="sect">Prices</p>
         <div class="setrow"><label class="label" for="set-tax">My sales-tax rate % (for standard dealers that charge tax)</label>
           <input id="set-tax" type="text" inputmode="decimal" data-set="taxPct" value="${esc(s.taxPct ?? '')}" placeholder="e.g. 7.25"></div>
+        <label class="check"><input type="checkbox" data-set="exciseCA" ${s.exciseCA ? 'checked' : ''}> Add California’s 11% ammo excise tax</label>
+        <p class="hint" style="margin-top:-4px">Note: this may throw off pricing and not show accurate costs. Whether and how it’s charged depends on the dealer and the California vendor your order ships to.</p>
         <p class="hint">Your purchases, sites, settings and recent searches are kept permanently. Scraped prices are only the latest snapshot — each refresh replaces the old one, so nothing piles up. The app updates its own files in the background.</p>
 
         <p class="sect">Backup &amp; help</p>
@@ -211,6 +211,7 @@ export function initSettings(ctx) {
     else if (k === 'wantRounds') { const n = parseInt(String(t.value).replace(/\D/g, ''), 10); if (!(n >= 1)) return; state.settings.wantRounds = String(n); state.cmp.want = String(n); }
     else if (k === 'taxPct') { const p = L.parsePercent(t.value); if (!p.ok) return; state.settings.taxPct = t.value; state.settings.taxBps = p.bps || 0; compare.refresh(); }
     else if (k === 'autoRefresh') state.settings.autoRefresh = t.checked;
+    else if (k === 'exciseCA') { state.settings.exciseCA = t.checked; compare.refresh(); }
     await save();
   };
   document.addEventListener('change', onChange);
