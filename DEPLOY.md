@@ -17,7 +17,7 @@ reports which dealers work. Allow about 30 minutes of clicking plus 1–3 hours 
 7. **Settings → Secrets and variables → Actions → Variables tab → New repository variable.** Name `SITE_URL`, value `https://YOURNAME.github.io/brass-tacks` (all lowercase, no trailing slash).
 
 ## Part 3: Load everything up
-8. **Actions tab → Find dealer pages → Run workflow.** It visits each of the 218 dealers, finds the right page for each of the 50 calibers, saves dealer logos, and writes `crawler/HEALTH.md`. It runs as 4 groups at the same time ("Dealers group 0–3") plus a short "merge" step: expect about 1–1½ hours. Each group stops starting new dealers at about 3 hours and keeps what it found; any dealer not reached goes first next week. A green tick at the end means done.
+8. **Actions tab → Find dealer pages → Run workflow.** It visits each of the 187 dealers, finds the right page for each of the 50 calibers, saves dealer logos, and writes `crawler/HEALTH.md`. It runs as 4 groups at the same time ("Dealers group 0–3") plus a short "merge" step: expect about 1–1½ hours. Each group stops starting new dealers at about 3 hours and keeps what it found; any dealer not reached goes first next week. A green tick at the end means done.
    - If the Actions tab asks you to "enable workflows", click the green button first.
 9. It then starts the first price publish by itself (about 10–25 minutes). When **Refresh prices and publish** also shows a green tick, your app is live at `https://YOURNAME.github.io/brass-tacks/`.
    - Want the link right away? Run **Refresh prices and publish** from the Actions tab at any time after step 7. It publishes the app without prices until step 8 finishes.

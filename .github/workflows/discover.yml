@@ -1,4 +1,4 @@
-# Once a week (and once by hand at setup): find each dealer's ammo pages. The 218 dealers are split into 4 groups that run AT THE SAME
+# Once a week (and once by hand at setup): find each dealer's ammo pages. The dealers are split into 4 groups that run AT THE SAME
 # TIME (about 4x faster; each dealer is still visited by only one group, at the same polite pace). A final step merges the groups,
 # writes crawler/HEALTH.md, saves dealer logos, commits, and starts a price refresh.
 name: Find dealer pages
