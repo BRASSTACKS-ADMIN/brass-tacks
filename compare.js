@@ -12,7 +12,7 @@ import * as SN from './snapshot.js';
 export function initCompare(ctx) {
   const { state, $, esc, int, rounds, money, fmtDate, uuid, toast, openSheet, closeSheet, showErrors, field } = ctx;
   state.sites ??= []; state.listings ??= []; state.proxy ??= null; state.recent ??= []; state.snaps ??= {};
-  state.cmp = { caliber: '', pack: '', want: '', maxCpr: '', ship: '', showAll: false, q: '', docs: '', maxShip: '', freeAt: '', ffl: '', casing: '', brand: '', view: 'list', noCa: true };
+  state.cmp = { caliber: '', pack: '', sort: 'cpr', want: '', maxCpr: '', ship: '', showAll: false, q: '', docs: '', maxShip: '', freeAt: '', ffl: '', casing: '', brand: '', view: 'list', noCa: true };
 
   let root = null; 
   // Sections the person opened or closed stay that way when results re-render (e.g. after a search finishes).
@@ -35,6 +35,15 @@ export function initCompare(ctx) {
   // Box size: '' = any size (listings ranked purely by price per round); a number = only boxes of exactly that many; '1001' = cases over 1,000.
   const PACK_SIZES = [5, 10, 20, 25, 50, 100, 200, 250, 500, 1000];
   const packLabel = (v) => (!v ? 'Any size' : v === '1001' ? 'Over 1,000' : `${int(+v)} rounds`);
+  const SORTS = [['cpr', 'Price per round: lowest'], ['cpr-desc', 'Price per round: highest'], ['price', 'Box price: lowest'], ['price-desc', 'Box price: highest'], ['rounds', 'Rounds per box: fewest'], ['rounds-desc', 'Rounds per box: most']];
+  const sortLabel = (v) => (SORTS.find(([k]) => k === v) || SORTS[0])[1];
+  /** Order within a caliber. Suspicious prices and guessed counts always go last, whatever the order. */
+  const sorter = (mode) => (a, b) => {
+    const t = bait(a) - bait(b); if (t) return t;
+    const cpr = a.est.mills - b.est.mills, price = a.l.priceCents - b.l.priceCents, rnd = a.rounds - b.rounds;
+    const d = mode === 'cpr-desc' ? -cpr : mode === 'price' ? price || cpr : mode === 'price-desc' ? -price || cpr : mode === 'rounds' ? rnd || cpr : mode === 'rounds-desc' ? -rnd || cpr : cpr;
+    return d || a.est.totalCents - b.est.totalCents || a.site.name.localeCompare(b.site.name);
+  };
   const packOk = (v, r) => !v || (v === '1001' ? r > 1000 : r === +v);
   const wantRounds = () => { const n = parseInt(String(state.cmp.want).replace(/[^\d]/g, ''), 10); return n >= 1 ? n : 1000; };
 
@@ -231,6 +240,7 @@ export function initCompare(ctx) {
       <div class="card filters quick" role="search" aria-label="Compare">
         <div class="field"><label for="c-cal">Caliber</label><select id="c-cal" data-cmpf="caliber">${calSelect}</select></div>
         <div class="field"><label for="c-pack">Box size</label><select id="c-pack" data-cmpf="pack">${['', ...PACK_SIZES.map(String), '1001'].map((v) => `<option value="${v}" ${String(f.pack || '') === v ? 'selected' : ''}>${esc(packLabel(v))}</option>`).join('')}</select></div>
+        <div class="field full"><label for="c-sort">Sort by</label><select id="c-sort" data-cmpf="sort">${SORTS.map(([v, t]) => `<option value="${v}" ${(f.sort || 'cpr') === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
         <div class="row full two-btn"><button type="button" class="btn secondary" data-cmp="filters" id="c-filters">Filters</button><button type="button" class="btn secondary" data-cmp="dealers">Dealers (${state.sites.filter((x) => x.enabled).length})</button></div>
       </div>
       <div id="cmp-recent"></div>
@@ -249,7 +259,7 @@ export function initCompare(ctx) {
         </div>
       </details>
       <p class="hint">Casing and brand are read from each product’s title. If a dealer doesn’t say, the listing counts as “not stated”: “Brass only” hides it, “No steel” keeps it. Check the dealer’s page before you buy.</p>
-      <p class="hint">Listings are ranked by price per round (box price ÷ rounds in the box). The “delivered” figure is one box plus that dealer’s shipping rule and your tax rate. Real checkout totals can differ (promos, state tax rules, hazmat fees) — confirm at checkout. Dealers often run discount codes (a 🏷 notice appears on a result when we spot one on the dealer’s home page, refreshed with each price update). Codes are never subtracted from the prices shown, so a working code only makes your real total lower.</p>
+      <p class="hint">Listings are ranked by price per round (box price ÷ rounds in the box) unless you choose another order in “Sort by”. The “delivered” figure is one box plus that dealer’s shipping rule and your tax rate. Real checkout totals can differ (promos, state tax rules, hazmat fees) — confirm at checkout. Dealers often run discount codes (a 🏷 notice appears on a result when we spot one on the dealer’s home page, refreshed with each price update). Codes are never subtracted from the prices shown, so a working code only makes your real total lower.</p>
       `;
     tryHtml(renderRecent); tryHtml(renderSnapLine); safeResults(); ensureSnap();
   }
@@ -297,7 +307,7 @@ export function initCompare(ctx) {
     const { l, site, est } = r; const lk = linkFor(l, site);
     const b = L.brandOf(l), g = L.grainOf(l), c = L.casingOf(l);
     const tags = [b, g ? `${g} gr` : null, c ? L.CASING_LABEL[c] : null, roundsTag(l, r), `${money(l.priceCents)}/box`].filter(Boolean).map(esc).join(' · ');
-    const best = rank === 0 && !bait(r); const w = warnLine(l, r);
+    const best = r === r.bestRow; const w = warnLine(l, r);
     return `<details class="scard ${best ? 'best' : ''}"><summary>
       <span class="s-top">${logo(site)}<b class="s-site">${best ? 'Cheapest · ' : ''}${esc(site.name)}</b>${l.inStock === true ? '' : '<small class="muted"> · stock not stated</small>'}${l.old ? '<small class="muted"> · older price</small>' : ''}</span>
       <span class="s-mid">${thumbImg(l, 'row')}<span class="l-main"><b class="l-name">${esc(l.name)}</b><small class="l-tags">${tags}</small></span>
@@ -326,12 +336,13 @@ export function initCompare(ctx) {
   function offerCard(r, rank, best, bench, inner = false) {
     const { l, site, est } = r;
     const lk = linkFor(l, site);
-    const vs = rank === 0
+    const isBest = r === best;
+    const vs = isBest
       ? (bench ? `<span class="${est.mills <= bench.mills ? 'good' : 'bad-text'}">${deltaMills(est.mills - bench.mills)}/rd vs your average ${L.formatCpr(bench.mills)}</span>` : '')
       : (best ? `<span class="muted">${deltaMills(est.mills - best.est.mills)}/rd vs cheapest</span>` : '');
     const countNote = '';
     const body = `
-      ${inner ? '' : `<div class="card-top"><span class="chip ${rank === 0 ? 'best' : ''}">${logo(site)}${rank === 0 && !bait(r) ? 'Cheapest · ' : ''}${esc(site.name)}</span>${l.inStock === true ? '<span class="chip">In stock</span>' : '<span class="chip paid">Stock not stated</span>'}${l.old ? ' <span class="chip warn">Older price</span>' : ''}</div>
+      ${inner ? '' : `<div class="card-top"><span class="chip ${isBest ? 'best' : ''}">${logo(site)}${isBest ? 'Cheapest · ' : ''}${esc(site.name)}</span>${l.inStock === true ? '<span class="chip">In stock</span>' : '<span class="chip paid">Stock not stated</span>'}${l.old ? ' <span class="chip warn">Older price</span>' : ''}</div>
       <div class="nameline">${thumbImg(l, 'card')}<h3>${esc(l.name)}</h3></div>`}
       ${inner ? (vs ? `<div>${vs}</div>` : '') : `<div><span class="cpr">${L.formatCpr(est.mills)}<small> /round</small></span><div>${vs}</div></div>`}
       <div class="stats"><div class="stat"><span class="label">One box${r.shipKnown ? ', delivered (est.)' : ' (shipping not included)'}</span><strong>${money(est.totalCents)}</strong></div><div class="stat"><span class="label">You get</span><strong>${int(est.totalRounds)} rds</strong></div></div>
@@ -345,7 +356,7 @@ export function initCompare(ctx) {
         <div>${infoChips(site)} ${updateLink(site)}</div>
         ${promoNote(site)}
       </details>`;
-    return inner ? `<div class="s-full">${body}</div>` : `<article class="card ${rank === 0 && !bait(r) ? 'winner' : ''}">${body}</article>`;
+    return inner ? `<div class="s-full">${body}</div>` : `<article class="card ${isBest ? 'winner' : ''}">${body}</article>`;
   }
 
   function renderResults() {
@@ -366,7 +377,7 @@ export function initCompare(ctx) {
     let html = '';
     const sites = new Set(rows.map((r) => r.site.id));
     if (rows.length) html += badgeKey();
-    html += `<p class="muted">${int(rows.length)} offer${rows.length === 1 ? '' : 's'} from ${sites.size} site${sites.size === 1 ? '' : 's'} · ${f0.pack ? `${esc(packLabel(f0.pack))} only · ` : ''}cheapest per round first (box price, before shipping and tax)</p>`;
+    html += `<p class="muted">${int(rows.length)} offer${rows.length === 1 ? '' : 's'} from ${sites.size} site${sites.size === 1 ? '' : 's'} · ${f0.pack ? `${esc(packLabel(f0.pack))} only · ` : ''}${esc(sortLabel(f0.sort))} first (box price, before shipping and tax)</p>`;
     for (const cal of [...byCal.keys()].sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))) {
       // too-good-to-be-true prices never win the "Cheapest" spot: they sort after every normal-looking offer
       { // ...and "too good" is judged against this caliber's own going rate (22 LR at 6¢ is normal; 9mm at 6¢ is not)
@@ -374,13 +385,15 @@ export function initCompare(ctx) {
         const med = m.length >= 5 ? m[m.length >> 1] : 0;
         for (const r of byCal.get(cal)) r.cheap = !!med && r.l.priceCents * 10 / r.rounds < med * 0.4;
       }
-      let list = byCal.get(cal).sort((a, b) => bait(a) - bait(b) || a.est.mills - b.est.mills || a.est.totalCents - b.est.totalCents || a.site.name.localeCompare(b.site.name));
+      let list = byCal.get(cal).sort(sorter('cpr'));     // cheapest per round first: picks each dealer's best offer and the "Cheapest" one
       if (!state.cmp.showAll) { const seen = new Set(); list = list.filter((r) => (seen.has(r.site.id) ? false : (seen.add(r.site.id), true))); }
+      const cheapest = list.find((r) => !bait(r)) || null;
+      list = [...list].sort(sorter(state.cmp.sort || 'cpr'));
       const bench = ownAvg(cal);
       const total = list.length; const LIMIT = 40; if (total > LIMIT && !moreShown.has(cal)) list = list.slice(0, LIMIT);
       html += `<div class="cmp-h"><h2>${esc(cal)}</h2><span class="muted">${bench ? `you’ve paid ${L.formatCpr(bench.mills)}/rd avg · ` : ''}${new Set(list.map((r) => r.site.id)).size} site${new Set(list.map((r) => r.site.id)).size === 1 ? '' : 's'}</span></div>`;
-      for (const r of list) { r.bestRow = list[0]; r.bench = bench; }
-      html += state.cmp.view === 'list' ? `<div class="scards">${list.map((r, i) => tryHtml(() => offerRow(r, i))).join('')}</div>` : list.map((r, i) => tryHtml(() => offerCard(r, i, list[0], bench))).join('');
+      for (const r of list) { r.bestRow = cheapest; r.bench = bench; }
+      html += state.cmp.view === 'list' ? `<div class="scards">${list.map((r, i) => tryHtml(() => offerRow(r, i))).join('')}</div>` : list.map((r, i) => tryHtml(() => offerCard(r, i, cheapest, bench))).join('');
       if (list.length < total) html += `<button class="btn secondary" data-cmp="more" data-cal="${esc(cal)}">Show all ${int(total)} ${esc(cal)} offers</button>`;
     }
     if (!rows.length) html += '<div class="card empty"><strong>Nothing matches</strong>Try another caliber, or loosen a filter.</div>';
@@ -399,12 +412,12 @@ export function initCompare(ctx) {
   }
 
   // ---------- recent searches (newest 5, tap to re-apply the same filters) ----------
-  const FKEYS = ['q', 'caliber', 'pack', 'maxCpr', 'ship', 'showAll', 'maxShip', 'freeAt', 'ffl', 'casing', 'brand', 'noCa'];
+  const FKEYS = ['q', 'caliber', 'pack', 'sort', 'maxCpr', 'ship', 'showAll', 'maxShip', 'freeAt', 'ffl', 'casing', 'brand', 'noCa'];
   const isBlank = (f) => !String(f.q || '').trim() && !f.caliber && !String(f.maxCpr).trim() && !f.ship && !String(f.maxShip).trim() && !String(f.freeAt).trim() && !f.ffl && !f.casing && !f.brand;
   const CASING_WORD = { brass: 'brass', steel: 'steel', aluminum: 'aluminum', nosteel: 'no steel', nobrass: 'no brass', noalum: 'no aluminum' };
-  const recentLabel = (f) => [f.caliber, f.brand, CASING_WORD[f.casing], String(f.maxCpr).trim() && `≤ $${String(f.maxCpr).trim().replace(/^\$/, '')}`, f.ship === 'free' ? 'free ship' : f.ship === 'paid' ? 'paid ship' : f.ship === 'unknown' ? 'ship unknown' : '', String(f.maxShip).trim() && `ship ≤ $${String(f.maxShip).trim().replace(/^\$/, '')}`, String(f.freeAt).trim() && `free ≤ $${String(f.freeAt).trim().replace(/^\$/, '')}`, f.ffl === 'yes' ? 'FFL req.' : f.ffl === 'no' ? 'no FFL' : f.ffl === 'unknown' ? 'FFL unknown' : '', f.pack ? packLabel(f.pack) : 'any size'].filter(Boolean).join(' · ');
+  const recentLabel = (f) => [f.caliber, f.brand, CASING_WORD[f.casing], String(f.maxCpr).trim() && `≤ $${String(f.maxCpr).trim().replace(/^\$/, '')}`, f.ship === 'free' ? 'free ship' : f.ship === 'paid' ? 'paid ship' : f.ship === 'unknown' ? 'ship unknown' : '', String(f.maxShip).trim() && `ship ≤ $${String(f.maxShip).trim().replace(/^\$/, '')}`, String(f.freeAt).trim() && `free ≤ $${String(f.freeAt).trim().replace(/^\$/, '')}`, f.ffl === 'yes' ? 'FFL req.' : f.ffl === 'no' ? 'no FFL' : f.ffl === 'unknown' ? 'FFL unknown' : '', f.pack ? packLabel(f.pack) : 'any size', f.sort && f.sort !== 'cpr' ? sortLabel(f.sort).toLowerCase() : ''].filter(Boolean).join(' · ');
   let recentTimer = 0; let editingTop = false;   // true while you keep refining the search you just ran
-  const DEFAULTS = { q: '', caliber: '', pack: '', maxCpr: '', ship: '', showAll: false, maxShip: '', freeAt: '', ffl: '', casing: '', brand: '', noCa: true };
+  const DEFAULTS = { q: '', caliber: '', pack: '', sort: 'cpr', maxCpr: '', ship: '', showAll: false, maxShip: '', freeAt: '', ffl: '', casing: '', brand: '', noCa: true };
   function rememberSearch() {
     clearTimeout(recentTimer);
     recentTimer = setTimeout(async () => {

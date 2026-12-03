@@ -7,7 +7,7 @@ export const EMAILS = {
   dealerSuggestions: ADMIN_EMAIL,  // "Suggest a dealer" messages (new websites + experiences)
 };
 
-export const APP_VERSION = '1.0';
+export const APP_VERSION = 'V. 1.0.100'; // change this with every update you push, so you can tell on the phone which version is running
 export const TERMS_VERSION = '2026-12-02'; // change this date whenever Terms/Privacy change materially and people will be asked to agree again
 export const SPLASH_MS = 2200; // how long the logo + "Welcome" shows on open when no PIN is set
 

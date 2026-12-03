@@ -220,6 +220,7 @@ export function validateAdjustment(raw, purchases, adjustments, editingId = null
 export function filterPurchases(list, f = {}) {
   return list.filter((p) => {
     if (f.caliber && calKey(p.caliber) !== f.caliber) return false;
+    if (f.brand && String(p.brand).trim().toLowerCase() !== String(f.brand).trim().toLowerCase()) return false;
     if (f.from && p.date < f.from) return false;
     if (f.to && p.date > f.to) return false;
     if (f.shipping === 'free' && !isFreeShipping(p)) return false;
@@ -236,12 +237,33 @@ export function filterPurchases(list, f = {}) {
 export function sortPurchases(list, mode) {
   const arr = [...list];
   const byNewest = (a, b) => (b.date.localeCompare(a.date)) || ((b.createdAt || 0) - (a.createdAt || 0));
-  if (mode === 'total') arr.sort((a, b) => totalPaidCents(a) - totalPaidCents(b) || byNewest(a, b));
-  else if (mode === 'cpr') {
-    // exact comparison via cross-multiplication (no rounding involved)
-    arr.sort((a, b) => totalPaidCents(a) * b.quantity - totalPaidCents(b) * a.quantity || byNewest(a, b));
-  } else arr.sort(byNewest);
-  return arr;
+  // exact $/rd comparison via cross-multiplication (no rounding involved)
+  const cpr = (a, b) => totalPaidCents(a) * b.quantity - totalPaidCents(b) * a.quantity;
+  const cmp = {
+    newest: byNewest,
+    oldest: (a, b) => -byNewest(a, b),
+    cpr: (a, b) => cpr(a, b) || byNewest(a, b),
+    'cpr-desc': (a, b) => -cpr(a, b) || byNewest(a, b),
+    total: (a, b) => totalPaidCents(a) - totalPaidCents(b) || byNewest(a, b),
+    'total-desc': (a, b) => totalPaidCents(b) - totalPaidCents(a) || byNewest(a, b),
+    rounds: (a, b) => a.quantity - b.quantity || byNewest(a, b),
+    'rounds-desc': (a, b) => b.quantity - a.quantity || byNewest(a, b),
+    brand: (a, b) => String(a.brand).localeCompare(String(b.brand), undefined, { sensitivity: 'base' }) || byNewest(a, b),
+    caliber: (a, b) => String(a.caliber).localeCompare(String(b.caliber), undefined, { numeric: true, sensitivity: 'base' }) || byNewest(a, b),
+  }[mode] || byNewest;
+  return arr.sort(cmp);
+}
+/** Purchase sort choices, shared by Purchases and Cost History. */
+export const PURCHASE_SORTS = [['newest', 'Newest first'], ['oldest', 'Oldest first'], ['cpr', 'Lowest $/rd'], ['cpr-desc', 'Highest $/rd'],
+  ['total', 'Lowest total'], ['total-desc', 'Highest total'], ['rounds-desc', 'Most rounds'], ['rounds', 'Fewest rounds'], ['brand', 'Brand A–Z'], ['caliber', 'Caliber A–Z']];
+/** Date range for a period choice ('30d', '90d', 'year', 'lastyear', '' = any), as { from, to } in YYYY-MM-DD. */
+export function periodRange(period, today = new Date()) {
+  const iso = (d) => d.toISOString().slice(0, 10); const y = today.getFullYear();
+  if (period === '30d') return { from: iso(new Date(today.getTime() - 30 * 86400000)), to: '' };
+  if (period === '90d') return { from: iso(new Date(today.getTime() - 90 * 86400000)), to: '' };
+  if (period === 'year') return { from: `${y}-01-01`, to: '' };
+  if (period === 'lastyear') return { from: `${y - 1}-01-01`, to: `${y - 1}-12-31` };
+  return { from: '', to: '' };
 }
 
 /** Group purchases by caliber+brand+product for the Search screen. */

@@ -378,3 +378,23 @@ test('memory clean-up: weekly compaction folds old days into weekly figures, dro
   const m2 = loadMemory(null); rememberRun(m2, '9mm', [], new Date('2026-12-01T00:00:00Z'));
   assert.ok(m2.compacted);
 });
+
+test('purchase log: every sort order, brand filter and date ranges', async () => {
+  const L = await import('../lib.js');
+  const P = [
+    { id: 1, caliber: '9mm', brand: 'Federal', product: 'AE', quantity: 1000, subtotalCents: 27999, shippingCents: 0, taxCents: 0, discountCents: 0, otherFeesCents: 0, date: '2026-11-20' },
+    { id: 2, caliber: '9mm', brand: 'Blazer', product: 'Brass', quantity: 50, subtotalCents: 1499, shippingCents: 999, taxCents: 0, discountCents: 0, otherFeesCents: 0, date: '2026-12-01' },
+    { id: 3, caliber: '.223 Rem', brand: 'PMC', product: 'X-Tac', quantity: 500, subtotalCents: 19999, shippingCents: 0, taxCents: 1500, discountCents: 0, otherFeesCents: 0, date: '2025-06-01' },
+  ];
+  const ids = (m) => L.sortPurchases(P, m).map((p) => p.id).join('');
+  assert.equal(ids('newest'), '213'); assert.equal(ids('oldest'), '312');
+  assert.equal(ids('cpr'), '132'); assert.equal(ids('cpr-desc'), '231');
+  assert.equal(ids('total'), '231'); assert.equal(ids('total-desc'), '132');
+  assert.equal(ids('rounds'), '231'); assert.equal(ids('rounds-desc'), '132');
+  assert.equal(ids('brand'), '213'); assert.equal(ids('caliber'), '321');
+  assert.deepEqual(L.filterPurchases(P, { brand: 'blazer' }).map((p) => p.id), [2]);
+  const today = new Date('2026-12-03T12:00:00Z');
+  assert.deepEqual(L.periodRange('lastyear', today), { from: '2025-01-01', to: '2025-12-31' });
+  assert.deepEqual(L.filterPurchases(P, L.periodRange('30d', today)).map((p) => p.id).sort(), [1, 2]);
+  assert.deepEqual(L.filterPurchases(P, L.periodRange('year', today)).map((p) => p.id).sort(), [1, 2]);
+});

@@ -1,6 +1,7 @@
 // Settings (cog), themes, PIN lock, and price-data / cache controls.
 import * as DB from './db.js';
 import * as L from './lib.js';
+import { APP_VERSION } from './config.js';
 
 export const THEMES = [
   { id: 'blackout', name: 'Blackout', bar: '#000000', flat: 'linear-gradient(135deg,#0a0a0a 60%,#e10600 60%)' },
@@ -158,7 +159,8 @@ export function initSettings(ctx) {
 
         <p class="sect">Backup &amp; help</p>
         <button type="button" class="btn secondary" data-set="open-data">Backup, import &amp; Home Screen help</button>
-        <p class="hint">A PIN keeps people out of the app screen; it doesn’t encrypt the data stored on the phone. Keep a CSV backup.</p>`,
+        <p class="hint">A PIN keeps people out of the app screen; it doesn’t encrypt the data stored on the phone. Keep a CSV backup.</p>
+        <p class="app-version">Brass Tacks ${esc(APP_VERSION)}</p>`,
     });
   }
 

@@ -2,6 +2,7 @@ import * as install from './install.js';
 import * as L from './lib.js';
 import * as DB from './db.js';
 import { initCompare } from './compare.js';
+import { APP_VERSION } from './config.js';
 import { initSettings } from './settings.js';
 import { initMenu } from './help.js';
 import { initProfile } from './profile.js';
@@ -20,6 +21,7 @@ const TITLES = { purchases: 'Purchases', history: 'Cost History', inventory: 'In
 const state = {
   purchases: [], adjustments: [], sites: [], listings: [], proxy: null, tab: 'purchases', searchMode: 'compare',
   hist: { caliber: '', from: '', to: '', shipping: '', sort: 'newest' },
+  plog: { caliber: '', brand: '', period: '', shipping: '', q: '', sort: 'newest' },
   search: { q: '', caliber: '', maxCpr: '', shipping: '', sort: 'cpr' },
 };
 
@@ -92,8 +94,12 @@ function caliberPicker(value, label = 'Caliber') {
     <input id="f-caliber" name="caliber" type="text" value="${esc(v)}" placeholder="Type the caliber, e.g. .25 ACP" autocapitalize="none" spellcheck="false" autocomplete="off" aria-describedby="e-caliber" ${listed ? 'hidden' : ''} style="margin-top:8px">
     <p class="err" id="e-caliber" role="alert" hidden></p></div>`;
 }
+// Block pinch-zoom (iPhone Safari ignores the page's "no zoom" setting, so the gesture itself is cancelled) and double-tap zoom.
+for (const ev of ['gesturestart', 'gesturechange', 'gestureend']) document.addEventListener(ev, (e) => e.preventDefault(), { passive: false });
+document.addEventListener('touchmove', (e) => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+{ const v = document.getElementById('app-version'); if (v) v.textContent = `Brass Tacks ${APP_VERSION}`; }
 let invLogOpen = false; // the adjustment log stays folded until you open it, and stays open while you edit
-document.addEventListener('toggle', (e) => { if (e.target.id === 'inv-log') invLogOpen = e.target.open; }, true);
+document.addEventListener('toggle', (e) => { if (e.target.id === 'inv-log') invLogOpen = e.target.open; if (e.target.id === 'p-more') state.plogOpen = e.target.open; }, true);
 document.addEventListener('change', (e) => {
   if (e.target.id !== 'f-calsel') return;
   const inp = $('#f-caliber'); if (!inp) return;
@@ -104,6 +110,7 @@ const caliberList = () => `<datalist id="cal-list">${[...L.caliberNames(state.pu
 
 // ---------- data ----------
 const invRows = () => L.inventoryByCaliber(state.purchases, state.adjustments);
+let appReady = false; // true once the app is unlocked and showing your data
 const upsert = (arr, rec) => { const i = arr.findIndex((r) => r.id === rec.id); i >= 0 ? (arr[i] = rec) : arr.push(rec); };
 
 const compare = initCompare({ state, $, esc, int, rounds, money, fmtDate, uuid, toast, openSheet, closeSheet, showErrors, field });
@@ -138,13 +145,47 @@ function purchaseCard(p) {
   </article>`;
 }
 
+const PLOG_DEFAULT = { caliber: '', brand: '', period: '', shipping: '', q: '', sort: 'newest' };
 function renderPurchases() {
-  const list = L.sortPurchases(state.purchases, 'newest');
-  const w = L.weightedAverage(state.purchases);
+  const p = state.plog;
+  if (!state.purchases.length) {
+    $('#screen-purchases').innerHTML = `<button class="btn primary block" data-action="new-purchase">＋ Log purchase</button>
+      <div class="card empty"><strong>No purchases yet</strong>Tap “Log purchase” to add your first one, or restore a backup from <em>Data &amp; Help</em> → Import CSV.</div>`;
+    return;
+  }
+  const cals = [...L.caliberNames(state.purchases, []).entries()].sort((a, b) => a[1].localeCompare(b[1], undefined, { numeric: true }));
+  const brands = [...new Map(state.purchases.map((x) => [String(x.brand).trim().toLowerCase(), String(x.brand).trim()])).values()].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  if (p.caliber && !cals.some(([k]) => k === p.caliber)) p.caliber = '';
+  if (p.brand && !brands.some((b) => b.toLowerCase() === p.brand.toLowerCase())) p.brand = '';
+  const opt = (v, t, cur) => `<option value="${esc(v)}" ${cur === v ? 'selected' : ''}>${esc(t)}</option>`;
+  const more = [p.brand, p.period, p.shipping, p.q.trim()].filter(Boolean).length;
   $('#screen-purchases').innerHTML = `
     <button class="btn primary block" data-action="new-purchase">＋ Log purchase</button>
-    ${list.length ? `<p class="muted">${int(list.length)} purchase${list.length === 1 ? '' : 's'} · ${rounds(w.rounds)} · ${money(w.totalCents)} total paid</p>` : ''}
-    ${list.length ? list.map(purchaseCard).join('') : `<div class="card empty"><strong>No purchases yet</strong>Tap “Log purchase” to add your first one, or restore a backup from <em>Data &amp; Help</em> → Import CSV.</div>`}`;
+    <div class="card filters" role="search" aria-label="Find purchases">
+      <div class="field"><label for="p-cal">Caliber</label><select id="p-cal" data-plog="caliber">${opt('', 'All calibers', p.caliber)}${cals.map(([k, n]) => opt(k, n, p.caliber)).join('')}</select></div>
+      <div class="field"><label for="p-sort">Sort by</label><select id="p-sort" data-plog="sort">${L.PURCHASE_SORTS.map(([v, t]) => opt(v, t, p.sort)).join('')}</select></div>
+      <details class="help full" id="p-more" ${more || state.plogOpen ? 'open' : ''}><summary>More ways to find${more ? ` (${more})` : ''}</summary>
+        <div class="filters" style="padding:0;border:0;background:none;box-shadow:none">
+          <div class="field"><label for="p-brand">Brand</label><select id="p-brand" data-plog="brand">${opt('', 'Any brand', p.brand)}${brands.map((b) => opt(b, b, p.brand)).join('')}</select></div>
+          <div class="field"><label for="p-period">When</label><select id="p-period" data-plog="period">${[['', 'Any time'], ['30d', 'Last 30 days'], ['90d', 'Last 90 days'], ['year', 'This year'], ['lastyear', 'Last year']].map(([v, t]) => opt(v, t, p.period)).join('')}</select></div>
+          <div class="field"><label for="p-ship">Shipping</label><select id="p-ship" data-plog="shipping">${opt('', 'Any', p.shipping)}${opt('free', 'Free shipping', p.shipping)}${opt('paid', 'Paid shipping', p.shipping)}</select></div>
+          <div class="field"><label for="p-q">Words</label><input id="p-q" type="search" data-plog="q" value="${esc(p.q)}" placeholder="product, notes, order #…" autocapitalize="none" autocomplete="off"></div>
+          <button type="button" class="btn secondary full" data-action="clear-plog">Clear</button>
+        </div>
+      </details>
+    </div>
+    <div id="plog-results" aria-live="polite"></div>`;
+  renderPurchaseResults();
+}
+function renderPurchaseResults() {
+  const p = state.plog; const box = $('#plog-results'); if (!box) return;
+  const range = L.periodRange(p.period);
+  const list = L.sortPurchases(L.filterPurchases(state.purchases, { caliber: p.caliber, brand: p.brand, shipping: p.shipping, q: p.q.trim(), from: range.from, to: range.to }), p.sort);
+  const w = L.weightedAverage(list);
+  const filtered = list.length !== state.purchases.length;
+  box.innerHTML = `
+    <p class="muted">${int(list.length)}${filtered ? ` of ${int(state.purchases.length)}` : ''} purchase${list.length === 1 ? '' : 's'} · ${rounds(w.rounds)} · ${money(w.totalCents)} paid${list.length ? ` · ${L.formatCpr(w.mills)}/rd average` : ''}</p>
+    ${list.length ? list.map(purchaseCard).join('') : '<div class="card empty"><strong>No purchases match</strong>Try another caliber, or tap “Clear” under “More ways to find”.</div>'}`;
 }
 
 // --- Cost History
@@ -159,8 +200,7 @@ function historyControls() {
       <div class="field"><label for="h-to">To</label><input id="h-to" type="date" data-hist="to" value="${esc(h.to)}"></div>
       <div class="field full"><label for="h-ship">Shipping</label><select id="h-ship" data-hist="shipping">
         <option value="" ${h.shipping === '' ? 'selected' : ''}>Any</option><option value="free" ${h.shipping === 'free' ? 'selected' : ''}>Free shipping only</option><option value="paid" ${h.shipping === 'paid' ? 'selected' : ''}>Paid shipping only</option></select></div>
-      <div class="field full"><label for="h-sort">Sort by</label><select id="h-sort" data-hist="sort">
-        <option value="newest" ${h.sort === 'newest' ? 'selected' : ''}>Newest</option><option value="total" ${h.sort === 'total' ? 'selected' : ''}>Lowest total paid</option><option value="cpr" ${h.sort === 'cpr' ? 'selected' : ''}>Lowest cost per round</option></select></div>
+      <div class="field full"><label for="h-sort">Sort by</label><select id="h-sort" data-hist="sort">${L.PURCHASE_SORTS.map(([v, t]) => `<option value="${v}" ${h.sort === v ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></div>
       <button class="btn secondary full" data-action="clear-hist">Clear filters</button>
     </div>
     <div id="history-results" class="screen" aria-live="polite"></div>`;
@@ -503,6 +543,7 @@ document.addEventListener('click', async (e) => {
         const a = find(state.adjustments); if (!a || !confirm(`Delete this adjustment entry (${a.delta > 0 ? '+' : ''}${int(a.delta)} ${a.caliber})? Inventory will change by ${a.delta > 0 ? '−' : '+'}${int(Math.abs(a.delta))}.`)) break;
         await DB.remove('adjustments', id); state.adjustments = state.adjustments.filter((r) => r.id !== id); render(); toast('Entry deleted'); break;
       }
+      case 'clear-plog': state.plog = { ...PLOG_DEFAULT }; state.plogOpen = true; renderPurchases(); break;
       case 'clear-hist': state.hist = { caliber: '', from: '', to: '', shipping: '', sort: 'newest' }; renderHistory(); break;
       case 'clear-search': state.search = { q: '', caliber: '', maxCpr: '', shipping: '', sort: 'cpr' }; renderSearch(); break;
       case 'export': doExport(false); break;
@@ -519,7 +560,7 @@ document.addEventListener('click', async (e) => {
 
 document.addEventListener('input', (e) => {
   const h = e.target.dataset?.hist; if (h) { state.hist[h] = e.target.value; renderHistoryResults(); }
-  const s = e.target.dataset?.search; if (s) { state.search[s] = e.target.value; renderSearchResults(); }
+  const pl = e.target.dataset?.plog; if (pl) { state.plog[pl] = e.target.value; renderPurchaseResults(); }
 });
 document.addEventListener('change', (e) => {
   if (e.target.dataset?.smode) { state.searchMode = e.target.dataset.smode; renderSearch(); return; }
@@ -542,6 +583,26 @@ async function boot() {
     const f = $('#fatal'); f.hidden = false;
     f.textContent = `Local storage isn’t available (${err.message}). Records can’t be saved in this browsing mode. Open the app in normal (non-private) Safari or from the Home Screen icon.`;
   }
+  // Updates: checked the moment the app opens (and whenever you come back to it). A new version that is ready before
+  // you've unlocked just loads; after that a small "Update" bar appears instead, so you're never thrown out mid-use.
+  if ('serviceWorker' in navigator) {
+    const hadController = !!navigator.serviceWorker.controller; let reloading = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (!hadController || reloading) return;
+      if (!appReady) { reloading = true; location.reload(); return; }
+      if ($('#update-bar')) return;
+      const bar = document.createElement('div'); bar.id = 'update-bar'; bar.setAttribute('role', 'status');
+      bar.innerHTML = '<span>New version ready</span><button type="button" class="btn primary">Update</button>';
+      bar.querySelector('button').addEventListener('click', () => { reloading = true; location.reload(); });
+      document.body.appendChild(bar);
+    });
+    navigator.serviceWorker.register('./sw.js').then((reg) => {
+      const check = () => reg.update().catch(() => {});
+      check();
+      document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+      setInterval(check, 30 * 60000);
+    }).catch((err) => console.warn('Offline cache unavailable:', err));
+  }
   setTab(location.hash.slice(1) || state.settings.startTab || 'purchases', { updateHash: false });
   const hadPin = !!(await DB.getMeta('pin').catch(() => null));
   if (!hadPin) profile.showSplash(); // no PIN: logo + "Welcome, Name" while the app loads (also hinted before first paint)
@@ -552,6 +613,6 @@ async function boot() {
   render();
   if (onboarded) $('#splash').hidden = true; else if (!hadPin) await profile.endSplash();
   document.body.classList.remove('booting');
-  if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch((err) => console.warn('Offline cache unavailable:', err));
+  appReady = true;
 }
 boot();
