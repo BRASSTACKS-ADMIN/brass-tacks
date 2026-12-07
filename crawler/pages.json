@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-03T04:55:02.259Z",
+ "updated": "2026-12-07T10:22:09.098Z",
  "dealers": {
   "ammo-hero": {
    "9mm": [
@@ -106,69 +106,90 @@
   "ammofast": {},
   "able-ammo": {
    "7.62x39": [
+    "https://www.ableammo.com/ammo/rifle/762x39",
     "https://www.ableammo.com/ammo/rifle/762x39"
    ],
    ".300 BLK": [
+    "https://www.ableammo.com/ammo/rifle/300-aac-blackout",
     "https://www.ableammo.com/ammo/rifle/300-aac-blackout"
    ],
    ".357 Mag": [
     "https://www.ableammo.com/ammo/pistol/357-magnum"
    ],
    ".30-06": [
+    "https://www.ableammo.com/deals/ammo/30-06-ammo",
     "https://www.ableammo.com/deals/ammo/30-06-ammo"
    ],
    ".44 Mag": [
+    "https://www.ableammo.com/ammo/pistol/44-remington-magnum",
     "https://www.ableammo.com/ammo/pistol/44-remington-magnum"
    ],
    ".17 HMR": [
+    "https://www.ableammo.com/ammo/rimfire/17-hmr",
     "https://www.ableammo.com/ammo/rimfire/17-hmr"
    ],
    ".243 Win": [
+    "https://www.ableammo.com/ammo/rifle/243-wssm",
     "https://www.ableammo.com/ammo/rifle/243-wssm"
    ],
    ".45 Colt": [
+    "https://www.ableammo.com/ammo/pistol/45-colt",
     "https://www.ableammo.com/ammo/pistol/45-colt"
    ],
    ".32 ACP": [
+    "https://www.ableammo.com/firearms/handguns/32-acp",
     "https://www.ableammo.com/firearms/handguns/32-acp"
    ],
    ".357 SIG": [
+    "https://www.ableammo.com/ammo/pistol/357-sig",
     "https://www.ableammo.com/ammo/pistol/357-sig"
    ],
    ".45-70": [
+    "https://www.ableammo.com/ammo/rifle/45-70-government",
     "https://www.ableammo.com/ammo/rifle/45-70-government"
    ],
    ".300 Win Mag": [
+    "https://www.ableammo.com/firearms/rifles/300-win-mag",
     "https://www.ableammo.com/firearms/rifles/300-win-mag"
    ],
    "6.5 Grendel": [
+    "https://www.ableammo.com/ammo/rifle/65-grendel",
     "https://www.ableammo.com/ammo/rifle/65-grendel"
    ],
    ".50 BMG": [
+    "https://www.ableammo.com/ammo/rifle/50-bmg",
     "https://www.ableammo.com/ammo/rifle/50-bmg"
    ],
    ".270 Win": [
+    "https://www.ableammo.com/firearms/rifles/270-win",
     "https://www.ableammo.com/firearms/rifles/270-win"
    ],
    "7mm Rem Mag": [
+    "https://www.ableammo.com/firearms/rifles/7mm-rem-mag",
     "https://www.ableammo.com/firearms/rifles/7mm-rem-mag"
    ],
    ".450 Bushmaster": [
+    "https://www.ableammo.com/ammo/rifle/450-bushmaster",
     "https://www.ableammo.com/ammo/rifle/450-bushmaster"
    ],
    ".350 Legend": [
+    "https://www.ableammo.com/ammo/rifle/350-legend",
     "https://www.ableammo.com/ammo/rifle/350-legend"
    ],
    ".300 PRC": [
+    "https://www.ableammo.com/ammo/rifle/300-prc",
     "https://www.ableammo.com/ammo/rifle/300-prc"
    ],
    ".22-250": [
+    "https://www.ableammo.com/ammo/rifle/22-250-remington",
     "https://www.ableammo.com/ammo/rifle/22-250-remington"
    ],
    "6mm Creedmoor": [
+    "https://www.ableammo.com/ammo/rifle/6mm-creedmoor",
     "https://www.ableammo.com/ammo/rifle/6mm-creedmoor"
    ],
    ".30 Carbine": [
+    "https://www.ableammo.com/ammo/rifle/30-carbine",
     "https://www.ableammo.com/ammo/rifle/30-carbine"
    ]
   },
@@ -178,69 +199,88 @@
     "https://www.theamericanmarksman.com/search.asp?keyword=5.56+NATO"
    ],
    "12ga": [
-    "https://www.theamericanmarksman.com/winchester-12ga-2.75-8-super-x-upland-game-25-ct.html"
+    "https://www.theamericanmarksman.com/winchester-12ga-2.75-8-super-x-upland-game-25-ct.html",
+    "https://www.theamericanmarksman.com/12-gauge.html"
    ]
   },
   "300-blackout-club": {
    "9mm": [
+    "https://www.300blackoutclub.com/9mm-Luger_c_14.html",
     "https://www.300blackoutclub.com/9mm-Luger_c_14.html"
    ],
    "5.56 NATO": [
+    "https://www.300blackoutclub.com/search.asp?keyword=556",
     "https://www.300blackoutclub.com/search.asp?keyword=556"
    ],
    ".223 Rem": [
+    "https://www.300blackoutclub.com/223-Rem_c_13.html",
     "https://www.300blackoutclub.com/223-Rem_c_13.html"
    ],
    "12ga": [
+    "https://www.300blackoutclub.com/12-ga_c_94.html",
     "https://www.300blackoutclub.com/12-ga_c_94.html"
    ],
    ".45 ACP": [
+    "https://www.300blackoutclub.com/45-ACP_c_49.html",
     "https://www.300blackoutclub.com/45-ACP_c_49.html"
    ],
    ".40 S&W": [
+    "https://www.300blackoutclub.com/search.asp?keyword=40+s+w",
     "https://www.300blackoutclub.com/search.asp?keyword=40+s+w"
    ]
   },
   "ae-ammo": {
    ".22 LR": [
+    "https://aeammo.com/ammo/rimfire-ammo/22-long-rifle-ammo",
     "https://aeammo.com/ammo/rimfire-ammo/22-long-rifle-ammo"
    ],
    "12ga": [
+    "https://aeammo.com/ammo/shotgun-ammo/12-gauge-ammo",
     "https://aeammo.com/ammo/shotgun-ammo/12-gauge-ammo"
    ],
    "20ga": [
+    "https://aeammo.com/ammo/shotgun-ammo/20-gauge-ammo",
     "https://aeammo.com/ammo/shotgun-ammo/20-gauge-ammo"
    ],
    ".22 WMR": [
+    "https://aeammo.com/ammo/rimfire-ammo/22-Magnum-Ammo",
     "https://aeammo.com/ammo/rimfire-ammo/22-Magnum-Ammo"
    ]
   },
   "ammo-supply-warehouse": {
    "5.56 NATO": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_72",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_72"
    ],
    ".22 LR": [
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1_66"
    ],
    "12ga": [
-    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=12ga"
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=12ga",
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=12+gauge"
    ],
    "7.62x39": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_73",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_73"
    ],
    ".300 BLK": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_86",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_86"
    ],
    ".30-06": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_81",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_81"
    ],
    "5.7x28": [
-    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=5.7x28"
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=5.7x28",
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1_68"
    ],
    "20ga": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=20ga",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=20ga"
    ],
    "7.62x54R": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_75",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_75"
    ],
    ".22 WMR": [
@@ -250,58 +290,112 @@
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_76"
    ],
    ".243 Win": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_314",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_314"
    ],
    ".45 Colt": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1_64",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1_64"
    ],
    ".45-70": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_405",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_405"
    ],
    ".300 Win Mag": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_92",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_92"
    ],
    "8mm Mauser": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_84",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_84"
    ],
    ".22 Creedmoor": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=22+creedmoor",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=22+creedmoor"
    ],
    "6.5 PRC": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_421",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_421"
    ],
    ".50 BMG": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=.50+BMG",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=.50+BMG"
    ],
    "7.62x51": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=7.62x51",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=7.62x51"
    ],
    ".270 Win": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=270+win",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=270+win"
    ],
    ".450 Bushmaster": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=450+bushmaster",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=450+bushmaster"
    ],
    ".350 Legend": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_468",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_468"
    ],
    ".22-250": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_347",
     "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_347"
    ],
    "6mm Creedmoor": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=6mm+Creedmoor",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=6mm+Creedmoor"
    ],
    ".30 Carbine": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=30+carbine",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=30+carbine"
    ],
    ".410 bore": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=.410+bore",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=.410+bore"
    ],
    "28ga": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=28ga",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=28ga"
    ],
    "16ga": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=16ga",
     "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=16ga"
+   ],
+   ".223 Rem": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_70"
+   ],
+   ".308 Win": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_71"
+   ],
+   ".380 ACP": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1_61"
+   ],
+   "6.5 Creedmoor": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_419"
+   ],
+   ".357 Mag": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1_59"
+   ],
+   "5.45x39": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_74"
+   ],
+   "6.5 Grendel": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=6.5+Grendel"
+   ],
+   "6mm ARC": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=6mm+ARC"
+   ],
+   "7mm PRC": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_519"
+   ],
+   "7mm Rem Mag": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=search_result&search_in_description=0&keyword=7mm+Rem+Mag"
+   ],
+   ".300 PRC": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_517"
+   ],
+   "7mm-08": [
+    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2_425"
    ]
   },
   "bangitammo": {},
@@ -309,18 +403,23 @@
   "alexander-arms": {},
   "black-butterfly": {
    "9mm": [
+    "https://shopblackbutterflyammunition.com/9mm-Luger-c152125264",
     "https://shopblackbutterflyammunition.com/9mm-Luger-c152125264"
    ],
    ".223 Rem": [
+    "https://shopblackbutterflyammunition.com/223-Remington-Ammo-c152146755",
     "https://shopblackbutterflyammunition.com/223-Remington-Ammo-c152146755"
    ],
    ".308 Win": [
+    "https://shopblackbutterflyammunition.com/308-WIN-7-62x51mm-AMMO-c145921767",
     "https://shopblackbutterflyammunition.com/308-WIN-7-62x51mm-AMMO-c145921767"
    ],
    ".300 BLK": [
+    "https://shopblackbutterflyammunition.com/300-AAC-Blackout-Ammo-c145926268",
     "https://shopblackbutterflyammunition.com/300-AAC-Blackout-Ammo-c145926268"
    ],
    "10mm": [
+    "https://shopblackbutterflyammunition.com/10mm-Auto-c145925010",
     "https://shopblackbutterflyammunition.com/10mm-Auto-c145925010"
    ]
   },
@@ -381,42 +480,55 @@
   "castle-arms": {},
   "ammunitionstore-com": {
    "9mm": [
+    "https://ammunitionstore.com/categories/pistol-ammo/9mm.html",
     "https://ammunitionstore.com/categories/pistol-ammo/9mm.html"
    ],
    "5.56 NATO": [
+    "https://ammunitionstore.com/categories/linked-belted-ammunition/223-5-56x45.html",
     "https://ammunitionstore.com/categories/linked-belted-ammunition/223-5-56x45.html"
    ],
    "7.62x39": [
+    "https://ammunitionstore.com/categories/rifle-ammunition/7-62x39.html",
     "https://ammunitionstore.com/categories/rifle-ammunition/7-62x39.html"
    ],
    ".45 ACP": [
+    "https://ammunitionstore.com/categories/pistol-ammo/45-auto.html",
     "https://ammunitionstore.com/categories/pistol-ammo/45-auto.html"
    ],
    ".300 BLK": [
+    "https://ammunitionstore.com/categories/rifle-ammunition/300-aac-blackout.html",
     "https://ammunitionstore.com/categories/rifle-ammunition/300-aac-blackout.html"
    ],
    "6.5 Creedmoor": [
+    "https://ammunitionstore.com/categories/rifle-ammo-for-sale/6-5-creedmoor.html",
     "https://ammunitionstore.com/categories/rifle-ammo-for-sale/6-5-creedmoor.html"
    ],
    ".30-06": [
+    "https://ammunitionstore.com/categories/rifle-ammo-for-sale/30-06.html",
     "https://ammunitionstore.com/categories/rifle-ammo-for-sale/30-06.html"
    ],
    "5.7x28": [
+    "https://ammunitionstore.com/categories/pistol-ammunition/5-7x28.html",
     "https://ammunitionstore.com/categories/pistol-ammunition/5-7x28.html"
    ],
    ".44 Mag": [
+    "https://ammunitionstore.com/categories/pistol-ammunition/44-magnum.html",
     "https://ammunitionstore.com/categories/pistol-ammunition/44-magnum.html"
    ],
    ".243 Win": [
+    "https://ammunitionstore.com/categories/rifle-ammunition/243-winchester.html",
     "https://ammunitionstore.com/categories/rifle-ammunition/243-winchester.html"
    ],
    ".45 Colt": [
+    "https://ammunitionstore.com/categories/pistol-ammo/45-colt.html",
     "https://ammunitionstore.com/categories/pistol-ammo/45-colt.html"
    ],
    ".300 Win Mag": [
+    "https://ammunitionstore.com/categories/rifle-ammunition/300-winchester-magnum.html",
     "https://ammunitionstore.com/categories/rifle-ammunition/300-winchester-magnum.html"
    ],
    ".50 BMG": [
+    "https://ammunitionstore.com/categories/50-bmg-ammunition.html",
     "https://ammunitionstore.com/categories/50-bmg-ammunition.html"
    ]
   },
@@ -440,109 +552,146 @@
   "atlanta-arms": {},
   "buds-gun-shop": {
    "5.56 NATO": [
+    "https://www.budsgunshop.com/categories/ammo/223-556-nato",
     "https://www.budsgunshop.com/categories/ammo/223-556-nato"
    ],
    "7.62x39": [
+    "https://www.budsgunshop.com/categories/ammo/762x39mm",
     "https://www.budsgunshop.com/categories/ammo/762x39mm"
    ],
    ".300 BLK": [
+    "https://www.budsgunshop.com/categories/ammo/300-blackout",
     "https://www.budsgunshop.com/categories/ammo/300-blackout"
    ],
    "10mm": [
+    "https://www.budsgunshop.com/categories/ammo/10mm",
     "https://www.budsgunshop.com/categories/ammo/10mm"
    ],
    ".357 Mag": [
+    "https://www.budsgunshop.com/categories/ammo/357-magnum",
     "https://www.budsgunshop.com/categories/ammo/357-magnum"
    ],
    ".30-06": [
+    "https://www.budsgunshop.com/products?q=.30-06",
     "https://www.budsgunshop.com/products?q=.30-06"
    ],
    "5.7x28": [
+    "https://www.budsgunshop.com/categories/ammo/57x28mm",
     "https://www.budsgunshop.com/categories/ammo/57x28mm"
    ],
    "7.62x54R": [
+    "https://www.budsgunshop.com/products?q=7.62x54R",
     "https://www.budsgunshop.com/products?q=7.62x54R"
    ],
    ".243 Win": [
+    "https://www.budsgunshop.com/products?q=.243+Win",
     "https://www.budsgunshop.com/products?q=.243+Win"
    ],
    ".45 Colt": [
+    "https://www.budsgunshop.com/products?q=.45+Colt",
     "https://www.budsgunshop.com/products?q=.45+Colt"
    ],
    ".32 ACP": [
+    "https://www.budsgunshop.com/products?q=.32+ACP",
     "https://www.budsgunshop.com/products?q=.32+ACP"
    ],
    ".357 SIG": [
+    "https://www.budsgunshop.com/products?q=.357+SIG",
     "https://www.budsgunshop.com/products?q=.357+SIG"
    ],
    ".45-70": [
+    "https://www.budsgunshop.com/products?q=.45-70",
     "https://www.budsgunshop.com/products?q=.45-70"
    ],
    "5.45x39": [
+    "https://www.budsgunshop.com/products?q=5.45x39",
     "https://www.budsgunshop.com/products?q=5.45x39"
    ],
    ".300 Win Mag": [
+    "https://www.budsgunshop.com/products?q=.300+Win+Mag",
     "https://www.budsgunshop.com/products?q=.300+Win+Mag"
    ],
    "6.5 Grendel": [
+    "https://www.budsgunshop.com/products?q=6.5+Grendel",
     "https://www.budsgunshop.com/products?q=6.5+Grendel"
    ],
    "8mm Mauser": [
+    "https://www.budsgunshop.com/products?q=8mm+Mauser",
     "https://www.budsgunshop.com/products?q=8mm+Mauser"
    ],
    ".22 Creedmoor": [
+    "https://www.budsgunshop.com/products?q=.22+Creedmoor",
     "https://www.budsgunshop.com/products?q=.22+Creedmoor"
    ],
    "6.5 PRC": [
+    "https://www.budsgunshop.com/products?q=6.5+PRC",
     "https://www.budsgunshop.com/products?q=6.5+PRC"
    ],
    ".30-30 Win": [
+    "https://www.budsgunshop.com/products?q=.30-30+Win",
     "https://www.budsgunshop.com/products?q=.30-30+Win"
    ],
    "6mm ARC": [
+    "https://www.budsgunshop.com/products?q=6mm+ARC",
     "https://www.budsgunshop.com/products?q=6mm+ARC"
    ],
    "7mm PRC": [
+    "https://www.budsgunshop.com/products?q=7mm+PRC",
     "https://www.budsgunshop.com/products?q=7mm+PRC"
    ],
    ".50 BMG": [
+    "https://www.budsgunshop.com/products?q=.50+BMG",
     "https://www.budsgunshop.com/products?q=.50+BMG"
    ],
    "7.62x51": [
+    "https://www.budsgunshop.com/products?q=7.62x51",
     "https://www.budsgunshop.com/products?q=7.62x51"
    ],
    ".270 Win": [
+    "https://www.budsgunshop.com/products?q=.270+Win",
     "https://www.budsgunshop.com/products?q=.270+Win"
    ],
    "7mm Rem Mag": [
+    "https://www.budsgunshop.com/products?q=7mm+Rem+Mag",
     "https://www.budsgunshop.com/products?q=7mm+Rem+Mag"
    ],
    ".450 Bushmaster": [
+    "https://www.budsgunshop.com/products?q=.450+Bushmaster",
     "https://www.budsgunshop.com/products?q=.450+Bushmaster"
    ],
    ".350 Legend": [
+    "https://www.budsgunshop.com/products?q=.350+Legend",
     "https://www.budsgunshop.com/products?q=.350+Legend"
    ],
    ".300 PRC": [
+    "https://www.budsgunshop.com/products?q=.300+PRC",
     "https://www.budsgunshop.com/products?q=.300+PRC"
    ],
    "7mm-08": [
+    "https://www.budsgunshop.com/products?q=7mm-08",
     "https://www.budsgunshop.com/products?q=7mm-08"
    ],
    ".22-250": [
+    "https://www.budsgunshop.com/products?q=.22-250",
     "https://www.budsgunshop.com/products?q=.22-250"
    ],
    "6mm Creedmoor": [
+    "https://www.budsgunshop.com/products?q=6mm+Creedmoor",
     "https://www.budsgunshop.com/products?q=6mm+Creedmoor"
    ],
    ".30 Carbine": [
+    "https://www.budsgunshop.com/products?q=.30+Carbine",
     "https://www.budsgunshop.com/products?q=.30+Carbine"
    ],
    "28ga": [
     "https://www.budsgunshop.com/products?q=28ga"
    ],
    "16ga": [
+    "https://www.budsgunshop.com/products?q=16ga",
     "https://www.budsgunshop.com/products?q=16ga"
+   ],
+   "6.5 Creedmoor": [
+    "https://www.budsgunshop.com/products?q=6.5+Creedmoor"
    ]
   },
   "armed-in-michigan": {},
@@ -733,27 +882,35 @@
   "gunbuyer-com": {},
   "drifter-s-gear": {
    ".22 LR": [
+    "https://driftersgear.com/remington-yellow-jacket-22-lr-ammo-33-grain-truncated-cone-hollow-point-box-of-250/",
     "https://driftersgear.com/remington-yellow-jacket-22-lr-ammo-33-grain-truncated-cone-hollow-point-box-of-250/"
    ],
    "12ga": [
+    "https://driftersgear.com/fiocchi-12fleslu-aero-extrema-12gauge-2-75-7-8oz-rifledslug-shot-10-per-box-8-case-sold-by-ammo-can/",
     "https://driftersgear.com/fiocchi-12fleslu-aero-extrema-12gauge-2-75-7-8oz-rifledslug-shot-10-per-box-8-case-sold-by-ammo-can/"
    ],
    ".38 Special": [
+    "https://driftersgear.com/bond-arms-ca-3-matte-barrel-357-mag-38-spl/",
     "https://driftersgear.com/bond-arms-ca-3-matte-barrel-357-mag-38-spl/"
    ],
    "20ga": [
+    "https://driftersgear.com/jron-20-gauge-wads/",
     "https://driftersgear.com/jron-20-gauge-wads/"
    ],
    ".22 WMR": [
+    "https://driftersgear.com/remington-magnum-rimfire-22-wmr-ammo-40-grain-pointed-soft-point-box-of-2000/",
     "https://driftersgear.com/remington-magnum-rimfire-22-wmr-ammo-40-grain-pointed-soft-point-box-of-2000/"
    ],
    ".17 HMR": [
+    "https://driftersgear.com/cci-17-hmr-ammo-17-grain-v-max-polymer-tip-box-of-2000-bulk/",
     "https://driftersgear.com/cci-17-hmr-ammo-17-grain-v-max-polymer-tip-box-of-2000-bulk/"
    ],
    ".357 SIG": [
+    "https://driftersgear.com/glock-magazine-loader-9mm-40-s-w-357-sig/",
     "https://driftersgear.com/glock-magazine-loader-9mm-40-s-w-357-sig/"
    ],
    ".50 BMG": [
+    "https://driftersgear.com/mtm-50-bmg-boxes/",
     "https://driftersgear.com/mtm-50-bmg-boxes/"
    ]
   },
@@ -768,132 +925,177 @@
   "j-g-sales": {},
   "georgia-arms": {
    "9mm": [
+    "https://www.georgia-arms.com/9mm-luger-1/",
     "https://www.georgia-arms.com/9mm-luger-1/"
    ],
    "5.56 NATO": [
+    "https://www.georgia-arms.com/5.56-ammo/",
     "https://www.georgia-arms.com/5.56-ammo/"
    ],
    ".223 Rem": [
+    "https://www.georgia-arms.com/reloaded-223-ammo-for-sale/",
     "https://www.georgia-arms.com/reloaded-223-ammo-for-sale/"
    ],
    "7.62x39": [
+    "https://www.georgia-arms.com/hornady-frontier-rifle-ammunition-7-62x39-123gr-fmj-2340-fps-20-ct/",
     "https://www.georgia-arms.com/hornady-frontier-rifle-ammunition-7-62x39-123gr-fmj-2340-fps-20-ct/"
    ],
    ".380 ACP": [
+    "https://www.georgia-arms.com/380-acp-1/",
     "https://www.georgia-arms.com/380-acp-1/"
    ],
    ".300 BLK": [
+    "https://www.georgia-arms.com/barnes-suppressor-series-sierra-matchking-rifle-ammunition-300-blackout/",
     "https://www.georgia-arms.com/barnes-suppressor-series-sierra-matchking-rifle-ammunition-300-blackout/"
    ],
    ".357 Mag": [
+    "https://www.georgia-arms.com/357-mag-1/",
     "https://www.georgia-arms.com/357-mag-1/"
    ],
    ".40 S&W": [
+    "https://www.georgia-arms.com/40-s-w-1/",
     "https://www.georgia-arms.com/40-s-w-1/"
    ],
    ".38 Special": [
+    "https://www.georgia-arms.com/38-special-1/",
     "https://www.georgia-arms.com/38-special-1/"
+   ],
+   "12ga": [
+    "https://www.georgia-arms.com/federal-top-gun-shotshell-12-ga/"
    ]
   },
   "mass-ammo": {},
   "gun-prime": {
    ".308 Win": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.308+Win",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.308+Win"
    ],
    "7.62x39": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7.62x39",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7.62x39"
    ],
    ".380 ACP": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.380+ACP",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.380+ACP"
    ],
    "6.5 Creedmoor": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6.5+Creedmoor",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6.5+Creedmoor"
    ],
    "10mm": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=10mm",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=10mm"
    ],
    ".38 Special": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.38+Special",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.38+Special"
    ],
    ".30-06": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.30-06",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.30-06"
    ],
    "7.62x54R": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7.62x54R",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7.62x54R"
    ],
    ".22 WMR": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.22+WMR",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.22+WMR"
    ],
    ".17 HMR": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.17+HMR",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.17+HMR"
    ],
    ".243 Win": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.243+Win",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.243+Win"
    ],
    ".32 ACP": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.32+ACP",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.32+ACP"
    ],
    ".357 SIG": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.357+SIG",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.357+SIG"
    ],
    ".45-70": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.45-70",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.45-70"
    ],
    "5.45x39": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=5.45x39",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=5.45x39"
    ],
    ".300 Win Mag": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.300+Win+Mag",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.300+Win+Mag"
    ],
    "6.5 Grendel": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6.5+Grendel",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6.5+Grendel"
    ],
    "6.5 PRC": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6.5+PRC",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6.5+PRC"
    ],
    "6mm ARC": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6mm+ARC",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6mm+ARC"
    ],
    "7mm PRC": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7mm+PRC",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7mm+PRC"
    ],
    ".50 BMG": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.50+BMG",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.50+BMG"
    ],
    "7.62x51": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7.62x51",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7.62x51"
    ],
    "7mm Rem Mag": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7mm+Rem+Mag",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7mm+Rem+Mag"
    ],
    ".450 Bushmaster": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.450+Bushmaster",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.450+Bushmaster"
    ],
    ".350 Legend": [
-    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.350+Legend"
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.350+Legend",
+    "https://gunprime.com/tags/tikka-350-legend"
    ],
    ".300 PRC": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.300+PRC",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.300+PRC"
    ],
    "7mm-08": [
-    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7mm-08"
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=7mm-08",
+    "https://gunprime.com/tags/7mm-08-rifle"
    ],
    ".22-250": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.22-250",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.22-250"
    ],
    "6mm Creedmoor": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6mm+Creedmoor",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=6mm+Creedmoor"
    ],
    ".30 Carbine": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.30+Carbine",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.30+Carbine"
    ],
    ".410 bore": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.410+bore",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=.410+bore"
    ],
    "28ga": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=28ga",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=28ga"
    ],
    "16ga": [
+    "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=16ga",
     "https://gunprime.com/products?utf8=%26%23x2713%3B&keywords=16ga"
    ]
   },
@@ -922,6 +1124,7 @@
    ],
    ".44 Mag": [
     "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/44-magnum",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/44-magnum",
     "https://www.midsouthshooterssupply.com/dept/ammunition/pistol/44-magnum"
    ],
    ".45 Colt": [
@@ -929,49 +1132,61 @@
    ],
    "5.56 NATO": [
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/5-point-56-nato",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/5-point-56-nato",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/5-point-56-nato"
    ],
    ".223 Rem": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/223-remington",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/223-remington",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/223-remington"
    ],
    ".308 Win": [
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/308-winchester",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/308-winchester",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/308-winchester"
    ],
    "6.5 Creedmoor": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-creedmoor",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-creedmoor",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-creedmoor"
    ],
    ".30-06": [
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/30-06-springfield",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/30-06-springfield",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/30-06-springfield"
    ],
    ".45-70": [
     "https://www.midsouthshooterssupply.com/dept/reloading/dies/45-70-government",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/45-70-govt",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/45-70-govt"
    ],
    "6.5 Grendel": [
     "https://www.midsouthshooterssupply.com/dept/reloading/rifle-brass/6-point-5-grendel",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-grendel",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-grendel"
    ],
    "6mm ARC": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6mm-arc",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6mm-arc",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6mm-arc"
    ],
    ".243 Win": [
     "https://www.midsouthshooterssupply.com/dept/reloading/dies/243-winchester",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/243-winchester",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/243-winchester"
    ],
    ".300 PRC": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/300-prc",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/300-prc",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/300-prc"
    ],
    ".22 LR": [
     "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/22-long-rifle",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/22-long-rifle",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/22-long-rifle"
    ],
    ".22 WMR": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/-point-22-magnum",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/-point-22-magnum",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rimfire/-point-22-magnum"
    ],
@@ -980,48 +1195,63 @@
    ],
    "12ga": [
     "https://www.midsouthshooterssupply.com/dept/ammunition/shotgun/12-gauge",
+    "https://www.midsouthshooterssupply.com/dept/ammunition/shotgun/12-gauge",
     "https://www.midsouthshooterssupply.com/dept/ammunition/shotgun/12-gauge"
    ],
    ".300 BLK": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/300-aac-blackout",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/300-aac-blackout"
    ],
    "20ga": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/shotgun/20-gauge",
     "https://www.midsouthshooterssupply.com/dept/ammunition/shotgun/20-gauge"
    ],
    ".17 HMR": [
+    "https://www.midsouthshooterssupply.com/item/0000383170/hornady-varmint-express-17-hmr-17-grain-v-max-50-rounds",
     "https://www.midsouthshooterssupply.com/item/0000383170/hornady-varmint-express-17-hmr-17-grain-v-max-50-rounds"
    ],
    ".22 Creedmoor": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/22-creedmoor",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/22-creedmoor"
    ],
    "6.5 PRC": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-prc",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6-point-5-prc"
    ],
    "7mm PRC": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/7mm-prc",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/7mm-prc"
    ],
    ".50 BMG": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/50-bmg",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/50-bmg"
    ],
    ".270 Win": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/270-win-short-mag",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/270-win-short-mag"
    ],
    ".450 Bushmaster": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/450-bushmaster",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/450-bushmaster"
    ],
    ".350 Legend": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/350-legend",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/350-legend"
    ],
    "7mm-08": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/7mm-08-remington",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/7mm-08-remington"
    ],
    ".22-250": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/22-250-remington",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/22-250-remington"
    ],
    "6mm Creedmoor": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6mm-creedmoor",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/6mm-creedmoor"
    ],
    ".30 Carbine": [
+    "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/30-carbine",
     "https://www.midsouthshooterssupply.com/dept/ammunition/rifle/30-carbine"
    ]
   },
@@ -1035,44 +1265,72 @@
   "prime-ammunition": {},
   "mile-high-shooting": {
    "12ga": [
+    "https://www.milehighshooting.com/law-enforcement/ammunition/12-ga-hornady-tap-shotshell",
     "https://www.milehighshooting.com/law-enforcement/ammunition/12-ga-hornady-tap-shotshell"
    ],
    ".300 BLK": [
+    "https://www.milehighshooting.com/law-enforcement/ammunition/300-blackout-hornady-tap-ammo",
     "https://www.milehighshooting.com/law-enforcement/ammunition/300-blackout-hornady-tap-ammo"
    ],
    "6.5 Creedmoor": [
+    "https://www.milehighshooting.com/law-enforcement/ammunition/6.5-creedmoor-hornady-tap-ammo",
     "https://www.milehighshooting.com/law-enforcement/ammunition/6.5-creedmoor-hornady-tap-ammo"
    ],
    ".17 HMR": [
+    "https://www.milehighshooting.com/firearms/rimfire/17-hmr/",
     "https://www.milehighshooting.com/firearms/rimfire/17-hmr/"
    ],
    ".300 Win Mag": [
+    "https://www.milehighshooting.com/ammo-reloading/reloading/brass/300-win-mag-brass/",
     "https://www.milehighshooting.com/ammo-reloading/reloading/brass/300-win-mag-brass/"
    ]
   },
   "collector-rifle-ammo": {
    ".22 LR": [
+    "https://www.308ammo.com/22lr-s/123.htm",
     "https://www.308ammo.com/22lr-s/123.htm"
    ],
    ".44 Mag": [
+    "https://www.308ammo.com/category-s/202.htm",
     "https://www.308ammo.com/category-s/202.htm"
    ]
   },
-  "outdoor-limited": {},
+  "outdoor-limited": {
+   "9mm": [
+    "https://outdoorlimited.com/9mm-ammo/kaiser-9mm-ammunition-steel-case-ksr9mm115-115-grain-full-metal-jacket-50-rounds/"
+   ],
+   ".223 Rem": [
+    "https://outdoorlimited.com/223-remington-ammo/2a-patriot-sports-223-rem-ammunition-p223055fmj-55-grain-full-metal-jacket-20-rounds/"
+   ],
+   ".45 ACP": [
+    "https://outdoorlimited.com/handgun-ammo/45-acp/winchester-45-auto-ammunition-p-ranger-t-series-ra45tp-230-grain-jacketed-hollow-point-50-rounds/"
+   ],
+   ".300 BLK": [
+    "https://outdoorlimited.com/rifle-ammo/300-aac-blackout/sellier-bellot-300-aac-blackout-ammunition-subsonic-300blksuba-200-grain-full-metal-jacket-20-rounds/"
+   ],
+   "6.5 Creedmoor": [
+    "https://outdoorlimited.com/rifle-ammo/6-5mm-creedmoor-ammo/atomic-ammunition-6-5-creedmoor-ammunition-atom65cm129-129-grain-subsonic-soft-point-20-rounds/"
+   ]
+  },
   "precision-delta": {
    "9mm": [
+    "https://www.precisiondelta.com/ammunition/9mm-147gr-fmj-remanufactured-match-pack/",
     "https://www.precisiondelta.com/ammunition/9mm-147gr-fmj-remanufactured-match-pack/"
    ],
    ".223 Rem": [
+    "https://www.precisiondelta.com/products/ammunition/223-rem/",
     "https://www.precisiondelta.com/products/ammunition/223-rem/"
    ],
    ".45 ACP": [
+    "https://www.precisiondelta.com/products/ammunition/45-acp/",
     "https://www.precisiondelta.com/products/ammunition/45-acp/"
    ],
    ".40 S&W": [
+    "https://www.precisiondelta.com/products/ammunition/40-sw/",
     "https://www.precisiondelta.com/products/ammunition/40-sw/"
    ],
    ".38 Special": [
+    "https://www.precisiondelta.com/products/ammunition/38-spl/",
     "https://www.precisiondelta.com/products/ammunition/38-spl/"
    ]
   },
@@ -1080,72 +1338,95 @@
   "rainier-arms": {},
   "recoil-gunworks": {
    ".22 LR": [
+    "https://www.recoilgunworks.com/ammo/rimfire-ammo/22lr-ammo/",
     "https://www.recoilgunworks.com/ammo/rimfire-ammo/22lr-ammo/"
    ],
    "12ga": [
+    "https://www.recoilgunworks.com/ammo/shotgun-ammo/12-gauge-ammo/",
     "https://www.recoilgunworks.com/ammo/shotgun-ammo/12-gauge-ammo/"
    ],
    ".300 BLK": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/300-blk-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/300-blk-ammo/"
    ],
    ".30-06": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/30-06-sprg-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/30-06-sprg-ammo/"
    ],
    ".44 Mag": [
+    "https://www.recoilgunworks.com/ammo/self-defense/44-mag-defense-ammo/",
     "https://www.recoilgunworks.com/ammo/self-defense/44-mag-defense-ammo/"
    ],
    "7.62x54R": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/7-62x54r-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/7-62x54r-ammo/"
    ],
    ".22 WMR": [
+    "https://www.recoilgunworks.com/ammo/rimfire-ammo/22-wmr-ammo/",
     "https://www.recoilgunworks.com/ammo/rimfire-ammo/22-wmr-ammo/"
    ],
    ".17 HMR": [
+    "https://www.recoilgunworks.com/ammo/rimfire-ammo/17-hmr-ammo/",
     "https://www.recoilgunworks.com/ammo/rimfire-ammo/17-hmr-ammo/"
    ],
    ".243 Win": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/243-win-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/243-win-ammo/"
    ],
    ".45 Colt": [
+    "https://www.recoilgunworks.com/ammo/handgun-ammo/45-long-colt-ammo/",
     "https://www.recoilgunworks.com/ammo/handgun-ammo/45-long-colt-ammo/"
    ],
    ".45-70": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/45-70-gov-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/45-70-gov-ammo/"
    ],
    "6.5 Grendel": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/6-5-grendel-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/6-5-grendel-ammo/"
    ],
    ".22 Creedmoor": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/22-creedmoor/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/22-creedmoor/"
    ],
    ".30-30 Win": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/30-30-win-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/30-30-win-ammo/"
    ],
    "6mm ARC": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/6mm-arc/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/6mm-arc/"
    ],
    "7mm PRC": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/7mm-prc-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/7mm-prc-ammo/"
    ],
    ".50 BMG": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/50-bmg-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/50-bmg-ammo/"
    ],
    ".270 Win": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/270-win-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/270-win-ammo/"
    ],
    ".450 Bushmaster": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/450-bushmaster-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/450-bushmaster-ammo/"
    ],
    ".350 Legend": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/350-legend-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/350-legend-ammo/"
    ],
    "7mm-08": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/7mm-08-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/7mm-08-ammo/"
    ],
    ".22-250": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/22-250-rem-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/22-250-rem-ammo/"
    ],
    "6mm Creedmoor": [
+    "https://www.recoilgunworks.com/ammo/rifle-ammo/6mm-creedmoor-ammo/",
     "https://www.recoilgunworks.com/ammo/rifle-ammo/6mm-creedmoor-ammo/"
    ]
   },
@@ -1160,195 +1441,268 @@
     "https://www.shawarms.com/search?q=5.56+NATO"
    ],
    ".223 Rem": [
+    "https://www.shawarms.com/search?q=.223+Rem",
     "https://www.shawarms.com/search?q=.223+Rem"
    ],
    ".22 LR": [
+    "https://www.shawarms.com/search?q=.22+LR",
     "https://www.shawarms.com/search?q=.22+LR"
    ],
    ".380 ACP": [
+    "https://www.shawarms.com/search?q=.380+ACP",
     "https://www.shawarms.com/search?q=.380+ACP"
    ],
    "6.5 Creedmoor": [
+    "https://www.shawarms.com/search?q=6.5+Creedmoor",
     "https://www.shawarms.com/search?q=6.5+Creedmoor"
    ],
    "10mm": [
+    "https://www.shawarms.com/search?q=10mm",
     "https://www.shawarms.com/search?q=10mm"
    ],
    ".30-06": [
+    "https://www.shawarms.com/brands/30-06-outdoors",
     "https://www.shawarms.com/brands/30-06-outdoors"
    ],
    "5.7x28": [
+    "https://www.shawarms.com/search?q=5.7x28",
     "https://www.shawarms.com/search?q=5.7x28"
    ],
    ".44 Mag": [
+    "https://www.shawarms.com/search?q=.44+Mag",
     "https://www.shawarms.com/search?q=.44+Mag"
    ],
    ".22 WMR": [
+    "https://www.shawarms.com/search?q=.22+WMR",
     "https://www.shawarms.com/search?q=.22+WMR"
    ],
    ".17 HMR": [
+    "https://www.shawarms.com/search?q=.17+HMR",
     "https://www.shawarms.com/search?q=.17+HMR"
    ],
    ".243 Win": [
+    "https://www.shawarms.com/search?q=.243+Win",
     "https://www.shawarms.com/search?q=.243+Win"
    ],
    ".45 Colt": [
+    "https://www.shawarms.com/search?q=.45+Colt",
     "https://www.shawarms.com/search?q=.45+Colt"
    ],
    ".32 ACP": [
+    "https://www.shawarms.com/search?q=.32+ACP",
     "https://www.shawarms.com/search?q=.32+ACP"
    ],
    ".357 SIG": [
+    "https://www.shawarms.com/search?q=.357+SIG",
     "https://www.shawarms.com/search?q=.357+SIG"
    ],
    "5.45x39": [
+    "https://www.shawarms.com/search?q=5.45x39",
     "https://www.shawarms.com/search?q=5.45x39"
    ],
    "6.5 Grendel": [
+    "https://www.shawarms.com/search?q=6.5+Grendel",
     "https://www.shawarms.com/search?q=6.5+Grendel"
    ],
    "8mm Mauser": [
+    "https://www.shawarms.com/search?q=8mm+Mauser",
     "https://www.shawarms.com/search?q=8mm+Mauser"
    ],
    "6.5 PRC": [
+    "https://www.shawarms.com/search?q=6.5+PRC",
     "https://www.shawarms.com/search?q=6.5+PRC"
    ],
    "7mm PRC": [
+    "https://www.shawarms.com/search?q=7mm+PRC",
     "https://www.shawarms.com/search?q=7mm+PRC"
    ],
    ".50 BMG": [
+    "https://www.shawarms.com/search?q=.50+BMG",
     "https://www.shawarms.com/search?q=.50+BMG"
    ],
    "7.62x51": [
+    "https://www.shawarms.com/search?q=7.62x51",
     "https://www.shawarms.com/search?q=7.62x51"
    ],
    ".270 Win": [
+    "https://www.shawarms.com/search?q=.270+Win",
     "https://www.shawarms.com/search?q=.270+Win"
    ],
    "7mm Rem Mag": [
+    "https://www.shawarms.com/search?q=7mm+Rem+Mag",
     "https://www.shawarms.com/search?q=7mm+Rem+Mag"
    ],
    ".300 PRC": [
+    "https://www.shawarms.com/search?q=.300+PRC",
     "https://www.shawarms.com/search?q=.300+PRC"
    ],
    "7mm-08": [
+    "https://www.shawarms.com/search?q=7mm-08",
     "https://www.shawarms.com/search?q=7mm-08"
    ],
    ".22-250": [
+    "https://www.shawarms.com/search?q=.22-250",
     "https://www.shawarms.com/search?q=.22-250"
    ],
    "6mm Creedmoor": [
+    "https://www.shawarms.com/search?q=6mm+Creedmoor",
     "https://www.shawarms.com/search?q=6mm+Creedmoor"
    ],
    ".30 Carbine": [
+    "https://www.shawarms.com/search?q=.30+Carbine",
     "https://www.shawarms.com/search?q=.30+Carbine"
    ],
    ".410 bore": [
+    "https://www.shawarms.com/search?q=.410+bore",
     "https://www.shawarms.com/search?q=.410+bore"
    ],
    "28ga": [
+    "https://www.shawarms.com/search?q=28ga",
     "https://www.shawarms.com/search?q=28ga"
    ],
    "16ga": [
+    "https://www.shawarms.com/search?q=16ga",
     "https://www.shawarms.com/search?q=16ga"
    ]
   },
   "stillwood-ammo": {},
   "shoot-ammo": {
    "9mm": [
+    "https://www.shootammo.com/search?q=9mm",
     "https://www.shootammo.com/search?q=9mm"
    ],
    "12ga": [
+    "https://www.shootammo.com/search?q=12ga",
     "https://www.shootammo.com/search?q=12ga"
    ],
    ".45 ACP": [
+    "https://www.shootammo.com/search?q=.45+ACP",
     "https://www.shootammo.com/search?q=.45+ACP"
    ],
    ".380 ACP": [
+    "https://www.shootammo.com/search?q=.380+ACP",
     "https://www.shootammo.com/search?q=.380+ACP"
    ],
    "10mm": [
+    "https://www.shootammo.com/search?q=10mm",
     "https://www.shootammo.com/search?q=10mm"
    ],
    ".357 Mag": [
+    "https://www.shootammo.com/search?q=.357+Mag",
     "https://www.shootammo.com/search?q=.357+Mag"
    ],
    ".40 S&W": [
+    "https://www.shootammo.com/search?q=.40+S%26W",
     "https://www.shootammo.com/search?q=.40+S%26W"
    ],
    ".38 Special": [
+    "https://www.shootammo.com/search?q=.38+Special",
     "https://www.shootammo.com/search?q=.38+Special"
    ],
    "5.7x28": [
+    "https://www.shootammo.com/search?q=5.7x28",
     "https://www.shootammo.com/search?q=5.7x28"
    ],
    "20ga": [
+    "https://www.shootammo.com/search?q=20ga",
     "https://www.shootammo.com/search?q=20ga"
    ],
    ".44 Mag": [
+    "https://www.shootammo.com/search?q=.44+Mag",
     "https://www.shootammo.com/search?q=.44+Mag"
    ],
    "7.62x54R": [
+    "https://www.shootammo.com/search?q=7.62x54R",
     "https://www.shootammo.com/search?q=7.62x54R"
    ],
    ".22 WMR": [
+    "https://www.shootammo.com/search?q=.22+WMR",
     "https://www.shootammo.com/search?q=.22+WMR"
    ],
    ".17 HMR": [
+    "https://www.shootammo.com/search?q=.17+HMR",
     "https://www.shootammo.com/search?q=.17+HMR"
    ],
    ".45 Colt": [
+    "https://www.shootammo.com/search?q=.45+Colt",
     "https://www.shootammo.com/search?q=.45+Colt"
    ],
    ".32 ACP": [
+    "https://www.shootammo.com/search?q=.32+ACP",
     "https://www.shootammo.com/search?q=.32+ACP"
    ],
    ".357 SIG": [
+    "https://www.shootammo.com/search?q=.357+SIG",
     "https://www.shootammo.com/search?q=.357+SIG"
    ],
    "5.45x39": [
+    "https://www.shootammo.com/search?q=5.45x39",
     "https://www.shootammo.com/search?q=5.45x39"
    ],
    "6.5 Grendel": [
+    "https://www.shootammo.com/search?q=6.5+Grendel",
     "https://www.shootammo.com/search?q=6.5+Grendel"
    ],
    "8mm Mauser": [
+    "https://www.shootammo.com/search?q=8mm+Mauser",
     "https://www.shootammo.com/search?q=8mm+Mauser"
    ],
    "6mm ARC": [
+    "https://www.shootammo.com/search?q=6mm+ARC",
     "https://www.shootammo.com/search?q=6mm+ARC"
    ],
    ".50 BMG": [
+    "https://www.shootammo.com/search?q=.50+BMG",
     "https://www.shootammo.com/search?q=.50+BMG"
    ],
    "7.62x51": [
+    "https://www.shootammo.com/search?q=7.62x51",
     "https://www.shootammo.com/search?q=7.62x51"
    ],
    ".450 Bushmaster": [
+    "https://www.shootammo.com/search?q=.450+Bushmaster",
     "https://www.shootammo.com/search?q=.450+Bushmaster"
    ],
    ".300 PRC": [
+    "https://www.shootammo.com/search?q=.300+PRC",
     "https://www.shootammo.com/search?q=.300+PRC"
    ],
    "7mm-08": [
     "https://www.shootammo.com/search?q=7mm-08"
    ],
    ".22-250": [
+    "https://www.shootammo.com/search?q=.22-250",
     "https://www.shootammo.com/search?q=.22-250"
    ],
    ".410 bore": [
+    "https://www.shootammo.com/search?q=.410+bore",
     "https://www.shootammo.com/search?q=.410+bore"
    ],
    "28ga": [
+    "https://www.shootammo.com/search?q=28ga",
     "https://www.shootammo.com/search?q=28ga"
    ],
    "16ga": [
+    "https://www.shootammo.com/search?q=16ga",
     "https://www.shootammo.com/search?q=16ga"
    ]
   },
   "swfa-outdoors": {},
   "simpson-limited": {},
-  "steinel-ammunition-co": {},
+  "steinel-ammunition-co": {
+   ".223 Rem": [
+    "https://steinelammo.com/product-category/rifle-ammo/223-remington/"
+   ],
+   "12ga": [
+    "https://steinelammo.com/product-category/shotgun-ammo/12-gauge/"
+   ],
+   ".308 Win": [
+    "https://steinelammo.com/product-category/rifle-ammo/308-winchester/"
+   ],
+   "6.5 Grendel": [
+    "https://steinelammo.com/?post_type=product&s=6.5+Grendel"
+   ]
+  },
   "shop-tactical-com": {},
   "targetsportsusa": {
    "9mm": [
@@ -1548,90 +1902,119 @@
   },
   "surplusammo-com": {
    ".22 LR": [
+    "https://www.montanaar15.com/categories/rimfire-ammo/22lr-ammo.html",
     "https://www.montanaar15.com/categories/rimfire-ammo/22lr-ammo.html"
    ],
    "12ga": [
+    "https://www.montanaar15.com/categories/shotgun-ammo/12-gauge-ammo.html",
     "https://www.montanaar15.com/categories/shotgun-ammo/12-gauge-ammo.html"
    ],
    ".308 Win": [
+    "https://www.montanaar15.com/categories/magazines/ar-10-308-mags/10-rounds-less.html",
     "https://www.montanaar15.com/categories/magazines/ar-10-308-mags/10-rounds-less.html"
    ],
    ".380 ACP": [
+    "https://www.montanaar15.com/categories/pistol-ammo/380-auto-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/380-auto-ammo.html"
    ],
    "6.5 Creedmoor": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6-5-creedmoor-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6-5-creedmoor-ammo.html"
    ],
    "10mm": [
+    "https://www.montanaar15.com/categories/pistol-ammo/10mm-auto-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/10mm-auto-ammo.html"
    ],
    ".357 Mag": [
+    "https://www.montanaar15.com/categories/pistol-ammo/357-magnum-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/357-magnum-ammo.html"
    ],
    ".38 Special": [
+    "https://www.montanaar15.com/categories/pistol-ammo/38-special-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/38-special-ammo.html"
    ],
    ".30-06": [
+    "https://www.montanaar15.com/categories/rifle-ammo/30-06-springfield-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/30-06-springfield-ammo.html"
    ],
    "5.7x28": [
+    "https://www.montanaar15.com/categories/pistol-ammo/5-7x28-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/5-7x28-ammo.html"
    ],
    "20ga": [
+    "https://www.montanaar15.com/categories/shotgun-ammo/20-gauge-ammo.html",
     "https://www.montanaar15.com/categories/shotgun-ammo/20-gauge-ammo.html"
    ],
    "7.62x54R": [
+    "https://www.montanaar15.com/categories/rifle-ammo/7-62x54r-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/7-62x54r-ammo.html"
    ],
    ".22 WMR": [
+    "https://www.montanaar15.com/categories/rimfire-ammo/22-magnum-wmr-ammo.html",
     "https://www.montanaar15.com/categories/rimfire-ammo/22-magnum-wmr-ammo.html"
    ],
    ".17 HMR": [
+    "https://www.montanaar15.com/categories/rimfire-ammo/17-hmr-ammo.html",
     "https://www.montanaar15.com/categories/rimfire-ammo/17-hmr-ammo.html"
    ],
    ".243 Win": [
+    "https://www.montanaar15.com/categories/rifle-ammo/243-win-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/243-win-ammo.html"
    ],
    ".45 Colt": [
+    "https://www.montanaar15.com/categories/pistol-ammo/45-long-colt-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/45-long-colt-ammo.html"
    ],
    ".45-70": [
+    "https://www.montanaar15.com/categories/rifle-ammo/45-70-govt-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/45-70-govt-ammo.html"
    ],
    ".300 Win Mag": [
+    "https://www.montanaar15.com/categories/rifle-ammo/300-win-mag-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/300-win-mag-ammo.html"
    ],
    "6.5 Grendel": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6-5-grendel-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6-5-grendel-ammo.html"
    ],
    "6.5 PRC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6-5-prc-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6-5-prc-ammo.html"
    ],
    "6mm ARC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6mm-arc.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6mm-arc.html"
    ],
    "7mm PRC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/7mm-prc.html",
     "https://www.montanaar15.com/categories/rifle-ammo/7mm-prc.html"
    ],
    "7.62x51": [
+    "https://www.montanaar15.com/308_762x51_ammo/",
     "https://www.montanaar15.com/308_762x51_ammo/"
    ],
    ".270 Win": [
+    "https://www.montanaar15.com/categories/rifle-ammo/270-win-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/270-win-ammo.html"
    ],
    "7mm Rem Mag": [
+    "https://www.montanaar15.com/categories/rifle-ammo/7mm-rem-mag-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/7mm-rem-mag-ammo.html"
    ],
    ".300 PRC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/300-prc-precision-rifle-cartridge.html",
     "https://www.montanaar15.com/categories/rifle-ammo/300-prc-precision-rifle-cartridge.html"
    ],
    ".22-250": [
+    "https://www.montanaar15.com/categories/rifle-ammo/22-250-rem-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/22-250-rem-ammo.html"
    ],
    "6mm Creedmoor": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6mm-creedmoor-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6mm-creedmoor-ammo.html"
    ],
    ".30 Carbine": [
+    "https://www.montanaar15.com/categories/rifle-ammo/30-carbine-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/30-carbine-ammo.html"
    ]
   },
@@ -1641,138 +2024,182 @@
   "weaponspro": {},
   "top-gun-supply": {
    "9mm": [
+    "https://www.topgunsupply.com/ammo/9mm-ammo-for-sale.html",
     "https://www.topgunsupply.com/ammo/9mm-ammo-for-sale.html"
    ],
    ".223 Rem": [
+    "https://www.topgunsupply.com/ammo-223-5.56mm-nato.html",
     "https://www.topgunsupply.com/ammo-223-5.56mm-nato.html"
    ],
    ".22 LR": [
+    "https://www.topgunsupply.com/ammo-22lr-bricks-for-sale.html",
     "https://www.topgunsupply.com/ammo-22lr-bricks-for-sale.html"
    ],
    "12ga": [
+    "https://www.topgunsupply.com/ammo/shotgun-12ga-20ga-410.html",
     "https://www.topgunsupply.com/ammo/shotgun-12ga-20ga-410.html"
    ],
    ".308 Win": [
+    "https://www.topgunsupply.com/ammo-308-7.62x51mm.html",
     "https://www.topgunsupply.com/ammo-308-7.62x51mm.html"
    ],
    ".45 ACP": [
+    "https://www.topgunsupply.com/ammo-45-acp-for-sale.html",
     "https://www.topgunsupply.com/ammo-45-acp-for-sale.html"
    ],
    "6.5 Creedmoor": [
+    "https://www.topgunsupply.com/ammo-6.5-creedmoor.html",
     "https://www.topgunsupply.com/ammo-6.5-creedmoor.html"
    ],
    "10mm": [
+    "https://www.topgunsupply.com/ammo/10mm-auto-for-sale.html",
     "https://www.topgunsupply.com/ammo/10mm-auto-for-sale.html"
    ],
    ".357 Mag": [
+    "https://www.topgunsupply.com/ammo/.357-magnum-ammunition-for-sale.html",
     "https://www.topgunsupply.com/ammo/.357-magnum-ammunition-for-sale.html"
    ],
    ".40 S&W": [
+    "https://www.topgunsupply.com/ammo-40-caliber-for-sale.html",
     "https://www.topgunsupply.com/ammo-40-caliber-for-sale.html"
    ],
    ".38 Special": [
+    "https://www.topgunsupply.com/ammo/.38-special-for-sale.html",
     "https://www.topgunsupply.com/ammo/.38-special-for-sale.html"
    ],
    ".22 WMR": [
+    "https://www.topgunsupply.com/ammo/.22-wmr.html",
     "https://www.topgunsupply.com/ammo/.22-wmr.html"
    ]
   },
   "tnt-munitions": {},
   "we-kick-brass": {
    "9mm": [
+    "https://www.wekickbrass.com/search?q=9mm",
     "https://www.wekickbrass.com/search?q=9mm"
    ],
    ".22 LR": [
+    "https://www.wekickbrass.com/search?q=.22+LR",
     "https://www.wekickbrass.com/search?q=.22+LR"
    ],
    "12ga": [
+    "https://www.wekickbrass.com/search?q=12ga",
     "https://www.wekickbrass.com/search?q=12ga"
    ],
    ".45 ACP": [
+    "https://www.wekickbrass.com/search?q=.45+ACP",
     "https://www.wekickbrass.com/search?q=.45+ACP"
    ],
    ".380 ACP": [
+    "https://www.wekickbrass.com/search?q=.380+ACP",
     "https://www.wekickbrass.com/search?q=.380+ACP"
    ],
    "10mm": [
+    "https://www.wekickbrass.com/search?q=10mm",
     "https://www.wekickbrass.com/search?q=10mm"
    ],
    ".357 Mag": [
+    "https://www.wekickbrass.com/search?q=.357+Mag",
     "https://www.wekickbrass.com/search?q=.357+Mag"
    ],
    ".40 S&W": [
+    "https://www.wekickbrass.com/search?q=.40+S%26W",
     "https://www.wekickbrass.com/search?q=.40+S%26W"
    ],
    ".38 Special": [
+    "https://www.wekickbrass.com/search?q=.38+Special",
     "https://www.wekickbrass.com/search?q=.38+Special"
    ],
    "5.7x28": [
+    "https://www.wekickbrass.com/search?q=5.7x28",
     "https://www.wekickbrass.com/search?q=5.7x28"
    ],
    "20ga": [
+    "https://www.wekickbrass.com/search?q=20ga",
     "https://www.wekickbrass.com/search?q=20ga"
    ],
    ".44 Mag": [
+    "https://www.wekickbrass.com/search?q=.44+Mag",
     "https://www.wekickbrass.com/search?q=.44+Mag"
    ],
    "7.62x54R": [
+    "https://www.wekickbrass.com/search?q=7.62x54R",
     "https://www.wekickbrass.com/search?q=7.62x54R"
    ],
    ".22 WMR": [
+    "https://www.wekickbrass.com/search?q=.22+WMR",
     "https://www.wekickbrass.com/search?q=.22+WMR"
    ],
    ".17 HMR": [
+    "https://www.wekickbrass.com/search?q=.17+HMR",
     "https://www.wekickbrass.com/search?q=.17+HMR"
    ],
    ".45 Colt": [
+    "https://www.wekickbrass.com/search?q=.45+Colt",
     "https://www.wekickbrass.com/search?q=.45+Colt"
    ],
    ".32 ACP": [
+    "https://www.wekickbrass.com/search?q=.32+ACP",
     "https://www.wekickbrass.com/search?q=.32+ACP"
    ],
    ".357 SIG": [
+    "https://www.wekickbrass.com/search?q=.357+SIG",
     "https://www.wekickbrass.com/search?q=.357+SIG"
    ],
    "5.45x39": [
+    "https://www.wekickbrass.com/search?q=5.45x39",
     "https://www.wekickbrass.com/search?q=5.45x39"
    ],
    "6.5 Grendel": [
+    "https://www.wekickbrass.com/search?q=6.5+Grendel",
     "https://www.wekickbrass.com/search?q=6.5+Grendel"
    ],
    "8mm Mauser": [
+    "https://www.wekickbrass.com/search?q=8mm+Mauser",
     "https://www.wekickbrass.com/search?q=8mm+Mauser"
    ],
    ".30-30 Win": [
+    "https://www.wekickbrass.com/search?q=.30-30+Win",
     "https://www.wekickbrass.com/search?q=.30-30+Win"
    ],
    ".50 BMG": [
+    "https://www.wekickbrass.com/search?q=.50+BMG",
     "https://www.wekickbrass.com/search?q=.50+BMG"
    ],
    "7.62x51": [
+    "https://www.wekickbrass.com/search?q=7.62x51",
     "https://www.wekickbrass.com/search?q=7.62x51"
    ],
    ".270 Win": [
+    "https://www.wekickbrass.com/search?q=.270+Win",
     "https://www.wekickbrass.com/search?q=.270+Win"
    ],
    ".300 PRC": [
+    "https://www.wekickbrass.com/search?q=.300+PRC",
     "https://www.wekickbrass.com/search?q=.300+PRC"
    ],
    "7mm-08": [
+    "https://www.wekickbrass.com/search?q=7mm-08",
     "https://www.wekickbrass.com/search?q=7mm-08"
    ],
    ".22-250": [
+    "https://www.wekickbrass.com/search?q=.22-250",
     "https://www.wekickbrass.com/search?q=.22-250"
    ],
    ".30 Carbine": [
+    "https://www.wekickbrass.com/search?q=.30+Carbine",
     "https://www.wekickbrass.com/search?q=.30+Carbine"
    ],
    ".410 bore": [
+    "https://www.wekickbrass.com/search?q=.410+bore",
     "https://www.wekickbrass.com/search?q=.410+bore"
    ],
    "28ga": [
+    "https://www.wekickbrass.com/search?q=28ga",
     "https://www.wekickbrass.com/search?q=28ga"
    ],
    "16ga": [
+    "https://www.wekickbrass.com/search?q=16ga",
     "https://www.wekickbrass.com/search?q=16ga"
    ]
   },
@@ -1782,131 +2209,173 @@
     "https://www.reedsgunsandammo.com/ammunition"
    ],
    "9mm": [
+    "https://www.reedssports.com/catalogsearch/result/?q=9mm",
     "https://www.reedssports.com/catalogsearch/result/?q=9mm"
    ],
    "5.56 NATO": [
+    "https://www.reedssports.com/catalogsearch/result/?q=5.56%20NATO",
     "https://www.reedssports.com/catalogsearch/result/?q=5.56%20NATO"
    ],
    ".223 Rem": [
+    "https://www.reedssports.com/catalogsearch/result/?q=.223%20Rem",
     "https://www.reedssports.com/catalogsearch/result/?q=.223%20Rem"
    ],
    ".22 LR": [
+    "https://www.reedssports.com/catalogsearch/result/?q=.22%20LR",
     "https://www.reedssports.com/catalogsearch/result/?q=.22%20LR"
    ],
    ".308 Win": [
+    "https://www.reedssports.com/catalogsearch/result/?q=.308%20Win",
     "https://www.reedssports.com/catalogsearch/result/?q=.308%20Win"
    ]
   },
   "ventura-munitions": {
    "9mm": [
+    "https://www.venturamunitions.com/categories/handgun/9mm-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/9mm-ammo-for-sale.html"
    ],
    "5.56 NATO": [
+    "https://www.venturamunitions.com/bulk-223-5-56-ammo/",
     "https://www.venturamunitions.com/bulk-223-5-56-ammo/"
    ],
    ".223 Rem": [
+    "https://www.venturamunitions.com/categories/rifle/223-rem-1-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/223-rem-1-ammo-for-sale.html"
    ],
    ".22 LR": [
+    "https://www.venturamunitions.com/22lr-long-rifle/",
     "https://www.venturamunitions.com/22lr-long-rifle/"
    ],
    "12ga": [
+    "https://www.venturamunitions.com/categories/shotgun/12ga-shells.html",
     "https://www.venturamunitions.com/categories/shotgun/12ga-shells.html"
    ],
    ".308 Win": [
+    "https://www.venturamunitions.com/categories/rifle/308-win-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/308-win-ammo-for-sale.html"
    ],
    "7.62x39": [
+    "https://www.venturamunitions.com/7-62x39/",
     "https://www.venturamunitions.com/7-62x39/"
    ],
    ".45 ACP": [
+    "https://www.venturamunitions.com/categories/handgun/45-acp-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/45-acp-ammo-for-sale.html"
    ],
    ".380 ACP": [
+    "https://www.venturamunitions.com/categories/handgun/380-acp-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/380-acp-ammo-for-sale.html"
    ],
    ".300 BLK": [
+    "https://www.venturamunitions.com/ammo-inc-300-blackout-150gr-fmj-ammo-20-rounds/",
     "https://www.venturamunitions.com/ammo-inc-300-blackout-150gr-fmj-ammo-20-rounds/"
    ],
    "6.5 Creedmoor": [
+    "https://www.venturamunitions.com/categories/rifle/6-5-creedmoor-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/6-5-creedmoor-ammo-for-sale.html"
    ],
    "10mm": [
+    "https://www.venturamunitions.com/categories/handgun/10mm-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/10mm-ammo-for-sale.html"
    ],
    ".357 Mag": [
+    "https://www.venturamunitions.com/categories/handgun/357-magnum-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/357-magnum-ammo-for-sale.html"
    ],
    ".40 S&W": [
+    "https://www.venturamunitions.com/categories/handgun/40-s-w-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/40-s-w-ammo-for-sale.html"
    ],
    ".38 Special": [
+    "https://www.venturamunitions.com/categories/handgun/38-special-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/38-special-ammo-for-sale.html"
    ],
    ".30-06": [
+    "https://www.venturamunitions.com/categories/rifle/30-06-springfield-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/30-06-springfield-ammo-for-sale.html"
    ],
    "5.7x28": [
+    "https://www.venturamunitions.com/search.php?search_query=5.7x28",
     "https://www.venturamunitions.com/search.php?search_query=5.7x28"
    ],
    "20ga": [
+    "https://www.venturamunitions.com/20-gauge/",
     "https://www.venturamunitions.com/20-gauge/"
    ],
    ".44 Mag": [
+    "https://www.venturamunitions.com/categories/handgun/44-magnum-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/44-magnum-ammo-for-sale.html"
    ],
    "7.62x54R": [
+    "https://www.venturamunitions.com/7-62x54r/",
     "https://www.venturamunitions.com/7-62x54r/"
    ],
    ".22 WMR": [
+    "https://www.venturamunitions.com/22-wmr/",
     "https://www.venturamunitions.com/22-wmr/"
    ],
    ".17 HMR": [
+    "https://www.venturamunitions.com/17-hmr/",
     "https://www.venturamunitions.com/17-hmr/"
    ],
    ".243 Win": [
+    "https://www.venturamunitions.com/categories/rifle/243-win-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/243-win-ammo-for-sale.html"
    ],
    ".45 Colt": [
+    "https://www.venturamunitions.com/categories/handgun/45-colt-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/45-colt-ammo-for-sale.html"
    ],
    ".357 SIG": [
+    "https://www.venturamunitions.com/categories/handgun/357-sig-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/handgun/357-sig-ammo-for-sale.html"
    ],
    ".45-70": [
+    "https://www.venturamunitions.com/categories/rifle/45-70-government-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/45-70-government-ammo-for-sale.html"
    ],
    "5.45x39": [
+    "https://www.venturamunitions.com/search.php?search_query=5.45x39",
     "https://www.venturamunitions.com/search.php?search_query=5.45x39"
    ],
    ".300 Win Mag": [
+    "https://www.venturamunitions.com/categories/rifle/300-win-mag-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/300-win-mag-ammo-for-sale.html"
    ],
    "8mm Mauser": [
+    "https://www.venturamunitions.com/categories/rifle/8mm-mauser-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/8mm-mauser-ammo-for-sale.html"
    ],
    "6.5 PRC": [
+    "https://www.venturamunitions.com/6-5-prc/",
     "https://www.venturamunitions.com/6-5-prc/"
    ],
    ".30-30 Win": [
+    "https://www.venturamunitions.com/categories/rifle/30-30-win-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/30-30-win-ammo-for-sale.html"
    ],
    "6mm ARC": [
+    "https://www.venturamunitions.com/6mm-arc/",
     "https://www.venturamunitions.com/6mm-arc/"
    ],
    "7.62x51": [
+    "https://www.venturamunitions.com/search.php?search_query=7.62x51",
     "https://www.venturamunitions.com/search.php?search_query=7.62x51"
    ],
    ".270 Win": [
+    "https://www.venturamunitions.com/categories/rifle/270-win-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/270-win-ammo-for-sale.html"
    ],
    "7mm Rem Mag": [
+    "https://www.venturamunitions.com/categories/rifle/7mm-rem-mag-ammo-for-sale.html",
     "https://www.venturamunitions.com/categories/rifle/7mm-rem-mag-ammo-for-sale.html"
    ],
    ".450 Bushmaster": [
+    "https://www.venturamunitions.com/450-bushmaster/",
     "https://www.venturamunitions.com/450-bushmaster/"
    ],
    ".350 Legend": [
+    "https://www.venturamunitions.com/350-legend/",
     "https://www.venturamunitions.com/350-legend/"
    ],
    ".22-250": [
@@ -1916,27 +2385,196 @@
   "west-coast-armory": {},
   "wholesale-hunter": {
    "12ga": [
-    "https://www.wholesalehunter.com/Product/Details/620"
+    "https://www.wholesalehunter.com/Product/Details/620",
+    "https://www.wholesalehunter.com/Product/Details/11103561"
    ],
    ".357 Mag": [
+    "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=357%20Magnum",
     "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=357%20Magnum"
    ],
    ".40 S&W": [
+    "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=40%20S%26W",
     "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=40%20S%26W"
    ],
    ".38 Special": [
+    "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=38%20Special",
     "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=38%20Special"
    ],
    "20ga": [
+    "https://www.wholesalehunter.com/Search/15-ammunition-shotgun?gauge=20%20Gauge",
     "https://www.wholesalehunter.com/Search/15-ammunition-shotgun?gauge=20%20Gauge"
    ],
    ".44 Mag": [
+    "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=44%20Remington%20Magnum",
     "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=44%20Remington%20Magnum"
+   ],
+   ".22 LR": [
+    "https://www.wholesalehunter.com/Product/Details/11221778"
+   ],
+   ".45 Colt": [
+    "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=45%20Colt"
+   ],
+   ".32 ACP": [
+    "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=32%20ACP"
+   ],
+   ".357 SIG": [
+    "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun?caliber=357%20Sig"
+   ],
+   ".22 Creedmoor": [
+    "https://www.wholesalehunter.com/Search/111-firearms-rifles?caliber=22%20Creedmoor"
+   ],
+   "7mm PRC": [
+    "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle?caliber=7mm%20PRC"
+   ],
+   "7mm-08": [
+    "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle?caliber=7mm-08%20Remington"
+   ],
+   ".30 Carbine": [
+    "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle?caliber=30%20Carbine"
    ]
   },
   "tombstone-tactical": {},
   "wildhorse-ammunition": {},
-  "white-birch-armory": {},
+  "white-birch-armory": {
+   "9mm": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=9mm"
+   ],
+   "5.56 NATO": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=5.56+NATO"
+   ],
+   ".223 Rem": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.223+Rem"
+   ],
+   ".22 LR": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.22+LR"
+   ],
+   "12ga": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=12ga"
+   ],
+   ".308 Win": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.308+Win"
+   ],
+   "7.62x39": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=7.62x39"
+   ],
+   ".45 ACP": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.45+ACP"
+   ],
+   ".380 ACP": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.380+ACP"
+   ],
+   ".300 BLK": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.300+BLK"
+   ],
+   "6.5 Creedmoor": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=6.5+Creedmoor"
+   ],
+   "10mm": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=10mm"
+   ],
+   ".357 Mag": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.357+Mag"
+   ],
+   ".38 Special": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.38+Special"
+   ],
+   ".30-06": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.30-06"
+   ],
+   "5.7x28": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=5.7x28"
+   ],
+   "20ga": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=20ga"
+   ],
+   ".44 Mag": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.44+Mag"
+   ],
+   ".22 WMR": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.22+WMR"
+   ],
+   ".17 HMR": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.17+HMR"
+   ],
+   ".243 Win": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.243+Win"
+   ],
+   ".45 Colt": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.45+Colt"
+   ],
+   ".32 ACP": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.32+ACP"
+   ],
+   ".357 SIG": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.357+SIG"
+   ],
+   ".45-70": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.45-70"
+   ],
+   "5.45x39": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=5.45x39"
+   ],
+   ".300 Win Mag": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.300+Win+Mag"
+   ],
+   "6.5 Grendel": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=6.5+Grendel"
+   ],
+   "8mm Mauser": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=8mm+Mauser"
+   ],
+   "6.5 PRC": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=6.5+PRC"
+   ],
+   ".30-30 Win": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.30-30+Win"
+   ],
+   "6mm ARC": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=6mm+ARC"
+   ],
+   "7mm PRC": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=7mm+PRC"
+   ],
+   ".50 BMG": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.50+BMG"
+   ],
+   "7.62x51": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=7.62x51"
+   ],
+   ".270 Win": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.270+Win"
+   ],
+   "7mm Rem Mag": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=7mm+Rem+Mag"
+   ],
+   ".450 Bushmaster": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.450+Bushmaster"
+   ],
+   ".350 Legend": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.350+Legend"
+   ],
+   ".300 PRC": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.300+PRC"
+   ],
+   "7mm-08": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=7mm-08"
+   ],
+   ".22-250": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.22-250"
+   ],
+   "6mm Creedmoor": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=6mm+creedmoor"
+   ],
+   ".30 Carbine": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=.30+Carbine"
+   ],
+   "28ga": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=28ga"
+   ],
+   "16ga": [
+    "https://www.wbarmory.com/shop/?post_type=product&s=16ga"
+   ]
+  },
   "lucky-gunner": {},
   "american-reloading": {},
   "graf-and-sons": {},
@@ -1947,213 +2585,286 @@
   "hop-munitions": {},
   "shooting-surplus": {
    "9mm": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/9mm-luger",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/9mm-luger"
    ],
    ".22 LR": [
+    "https://shootingsurplus.com/ammunition/rimfire-ammunition/22-long-rifle",
     "https://shootingsurplus.com/ammunition/rimfire-ammunition/22-long-rifle"
    ],
    "12ga": [
+    "https://shootingsurplus.com/ammunition/shotgun-ammunition/12-gauge",
     "https://shootingsurplus.com/ammunition/shotgun-ammunition/12-gauge"
    ],
    ".45 ACP": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/45-acp",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/45-acp"
    ],
    ".380 ACP": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/380-acp",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/380-acp"
    ],
    "10mm": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/10mm-auto",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/10mm-auto"
    ],
    ".357 Mag": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/357-magnum",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/357-magnum"
    ],
    ".40 S&W": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/40-s-w",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/40-s-w"
    ],
    ".38 Special": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/38-special",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/38-special"
    ],
    "20ga": [
+    "https://shootingsurplus.com/ammunition/shotgun-ammunition/20-gauge",
     "https://shootingsurplus.com/ammunition/shotgun-ammunition/20-gauge"
    ],
    ".44 Mag": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/44-remington-magnum",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/44-remington-magnum"
    ],
    ".22 WMR": [
+    "https://shootingsurplus.com/speer-gold-dot-short-barrel-handgun-ammo-22-wmr-40-gr-hp-50-rd",
     "https://shootingsurplus.com/speer-gold-dot-short-barrel-handgun-ammo-22-wmr-40-gr-hp-50-rd"
    ],
    ".17 HMR": [
+    "https://shootingsurplus.com/hornady-varmint-express-rimfire-ammo-17-hmr-17-gr-v-max-50-rd",
     "https://shootingsurplus.com/hornady-varmint-express-rimfire-ammo-17-hmr-17-gr-v-max-50-rd"
    ],
    ".45 Colt": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/45-colt-long-colt",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/45-colt-long-colt"
    ],
    ".32 ACP": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/32-acp",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/32-acp"
    ],
    ".357 SIG": [
+    "https://shootingsurplus.com/ammunition/handgun-ammunition/357-sig",
     "https://shootingsurplus.com/ammunition/handgun-ammunition/357-sig"
    ],
    "6.5 Grendel": [
+    "https://shootingsurplus.com/ammunition/rifle-ammunition/6-5-grendel",
     "https://shootingsurplus.com/ammunition/rifle-ammunition/6-5-grendel"
    ],
    ".22 Creedmoor": [
+    "https://shootingsurplus.com/22-creedmoor",
     "https://shootingsurplus.com/22-creedmoor"
    ],
    ".50 BMG": [
+    "https://shootingsurplus.com/50-bmg",
     "https://shootingsurplus.com/50-bmg"
    ],
    "7.62x51": [
+    "https://shootingsurplus.com/7-62x51-nato",
     "https://shootingsurplus.com/7-62x51-nato"
    ],
    ".450 Bushmaster": [
+    "https://shootingsurplus.com/ammunition/rifle-ammunition/450-bushmaster",
     "https://shootingsurplus.com/ammunition/rifle-ammunition/450-bushmaster"
    ],
    ".300 PRC": [
+    "https://shootingsurplus.com/300-prc",
     "https://shootingsurplus.com/300-prc"
    ],
    "7mm-08": [
+    "https://shootingsurplus.com/ammunition/rifle-ammunition/7mm-08-remington",
     "https://shootingsurplus.com/ammunition/rifle-ammunition/7mm-08-remington"
    ],
    ".30 Carbine": [
+    "https://shootingsurplus.com/30-carbine",
     "https://shootingsurplus.com/30-carbine"
    ],
    "28ga": [
+    "https://shootingsurplus.com/gforce-gf5-filthy-pheasant-28ga-28",
     "https://shootingsurplus.com/gforce-gf5-filthy-pheasant-28ga-28"
    ],
    "16ga": [
+    "https://shootingsurplus.com/ifg-fair-16ga-30-iside",
     "https://shootingsurplus.com/ifg-fair-16ga-30-iside"
+   ],
+   "8mm Mauser": [
+    "https://shootingsurplus.com/8x57mm-js-mauser-8mm-mauser"
    ]
   },
   "old-south-ammo": {},
   "dahlonega-armory": {
    "9mm": [
+    "https://www.dahlonegaarmory.com/taurus-gx4-micro-compact-9mm-3-0-barrel-11-rounds-black-striker-fired-single-action-stainless-steel-frame",
     "https://www.dahlonegaarmory.com/taurus-gx4-micro-compact-9mm-3-0-barrel-11-rounds-black-striker-fired-single-action-stainless-steel-frame"
    ],
    "5.56 NATO": [
-    "https://www.dahlonegaarmory.com/faxon-fxpro55616ga15-pro-556-16-ar15"
+    "https://www.dahlonegaarmory.com/faxon-fxpro55616ga15-pro-556-16-ar15",
+    "https://www.dahlonegaarmory.com/ati-alpha-maxx-rifle-5-56x45-16-w-13-rail-60rd-black"
    ],
    ".223 Rem": [
+    "https://www.dahlonegaarmory.com/search.php?q=.223%20Rem",
     "https://www.dahlonegaarmory.com/search.php?q=.223%20Rem"
    ],
    ".22 LR": [
-    "https://www.dahlonegaarmory.com/cz-457-varmint-mtr-sr-22lr-20-5-walnut-5rd"
+    "https://www.dahlonegaarmory.com/cz-457-varmint-mtr-sr-22lr-20-5-walnut-5rd",
+    "https://www.dahlonegaarmory.com/henry-h002vwp-u-s-survival-ar-7-22-lr-semi-auto-8-rounds-16-125-in-barrel"
    ],
    "12ga": [
+    "https://www.dahlonegaarmory.com/f-a-i-r-fristgar1228-iside-t-garda-12-gauge-break-open-2rd-28-blued-side-by-side-barrel-color-case-hardened-receiver-fixed-w-pistol-grip-walnut-stock-technichoke-system",
     "https://www.dahlonegaarmory.com/f-a-i-r-fristgar1228-iside-t-garda-12-gauge-break-open-2rd-28-blued-side-by-side-barrel-color-case-hardened-receiver-fixed-w-pistol-grip-walnut-stock-technichoke-system"
    ],
    ".308 Win": [
+    "https://www.dahlonegaarmory.com/search.php?q=.308%20Win",
     "https://www.dahlonegaarmory.com/search.php?q=.308%20Win"
    ],
    "7.62x39": [
+    "https://www.dahlonegaarmory.com/search.php?q=7.62x39",
     "https://www.dahlonegaarmory.com/search.php?q=7.62x39"
    ],
    ".45 ACP": [
-    "https://www.dahlonegaarmory.com/tisas-1911-desert-strike-handgun-45-acp-8rd-magazines-2-5-barrel"
+    "https://www.dahlonegaarmory.com/tisas-1911-desert-strike-handgun-45-acp-8rd-magazines-2-5-barrel",
+    "https://www.dahlonegaarmory.com/colt-o1911ctgw1-government-classic-45-acp-5-0-blue-semi-auto-pistol"
    ],
    ".380 ACP": [
+    "https://www.dahlonegaarmory.com/search.php?q=.380%20ACP",
     "https://www.dahlonegaarmory.com/search.php?q=.380%20ACP"
    ],
    ".300 BLK": [
+    "https://www.dahlonegaarmory.com/search.php?q=.300%20BLK",
     "https://www.dahlonegaarmory.com/search.php?q=.300%20BLK"
    ],
    "6.5 Creedmoor": [
+    "https://www.dahlonegaarmory.com/search.php?q=6.5%20Creedmoor",
     "https://www.dahlonegaarmory.com/search.php?q=6.5%20Creedmoor"
    ],
    "10mm": [
+    "https://www.dahlonegaarmory.com/search.php?q=10mm",
     "https://www.dahlonegaarmory.com/search.php?q=10mm"
    ],
    ".357 Mag": [
+    "https://www.dahlonegaarmory.com/search.php?q=.357%20Mag",
     "https://www.dahlonegaarmory.com/search.php?q=.357%20Mag"
    ],
    ".40 S&W": [
+    "https://www.dahlonegaarmory.com/search.php?q=.40%20S%26W",
     "https://www.dahlonegaarmory.com/search.php?q=.40%20S%26W"
    ],
    ".38 Special": [
+    "https://www.dahlonegaarmory.com/search.php?q=.38%20Special",
     "https://www.dahlonegaarmory.com/search.php?q=.38%20Special"
    ],
    ".30-06": [
+    "https://www.dahlonegaarmory.com/search.php?q=.30-06",
     "https://www.dahlonegaarmory.com/search.php?q=.30-06"
    ],
    "5.7x28": [
+    "https://www.dahlonegaarmory.com/search.php?q=5.7x28",
     "https://www.dahlonegaarmory.com/search.php?q=5.7x28"
    ],
    "20ga": [
+    "https://www.dahlonegaarmory.com/search.php?q=20ga",
     "https://www.dahlonegaarmory.com/search.php?q=20ga"
    ],
    ".44 Mag": [
+    "https://www.dahlonegaarmory.com/search.php?q=.44%20Mag",
     "https://www.dahlonegaarmory.com/search.php?q=.44%20Mag"
    ],
    "7.62x54R": [
+    "https://www.dahlonegaarmory.com/search.php?q=7.62x54R",
     "https://www.dahlonegaarmory.com/search.php?q=7.62x54R"
    ],
    ".22 WMR": [
-    "https://www.dahlonegaarmory.com/search.php?q=.22%20WMR"
+    "https://www.dahlonegaarmory.com/search.php?q=.22%20WMR",
+    "https://www.dahlonegaarmory.com/savage-93-fv-sr-xp-22-wmr-16-5in-theaded-barrel-5rd-black-93251"
    ],
    ".17 HMR": [
-    "https://www.dahlonegaarmory.com/search.php?q=.17%20HMR"
+    "https://www.dahlonegaarmory.com/search.php?q=.17%20HMR",
+    "https://www.dahlonegaarmory.com/savage-93r17-fv-sr-xp-17-hmr-16-5in-theaded-barrel-5rd-black-96651"
    ],
    ".243 Win": [
+    "https://www.dahlonegaarmory.com/search.php?q=.243%20Win",
     "https://www.dahlonegaarmory.com/search.php?q=.243%20Win"
    ],
    ".45 Colt": [
+    "https://www.dahlonegaarmory.com/search.php?q=.45%20Colt",
     "https://www.dahlonegaarmory.com/search.php?q=.45%20Colt"
    ],
    ".32 ACP": [
-    "https://www.dahlonegaarmory.com/bernardelli-m60-32acp-pistol-fair-good-condition-1-mag"
+    "https://www.dahlonegaarmory.com/bernardelli-m60-32acp-pistol-fair-good-condition-1-mag",
+    "https://www.dahlonegaarmory.com/search.php?q=.32%20ACP"
    ],
    ".45-70": [
+    "https://www.dahlonegaarmory.com/search.php?q=.45-70",
     "https://www.dahlonegaarmory.com/search.php?q=.45-70"
    ],
    "5.45x39": [
+    "https://www.dahlonegaarmory.com/search.php?q=5.45x39",
     "https://www.dahlonegaarmory.com/search.php?q=5.45x39"
    ],
    ".300 Win Mag": [
+    "https://www.dahlonegaarmory.com/search.php?q=.300%20Win%20Mag",
     "https://www.dahlonegaarmory.com/search.php?q=.300%20Win%20Mag"
+   ],
+   "6.5 Grendel": [
+    "https://www.dahlonegaarmory.com/search.php?q=6.5%20Grendel"
    ]
   },
   "bulkammo": {},
   "ammoman": {},
   "free-shipping-ammo": {
    ".22 LR": [
+    "https://freeshippingammo.com/aguila-super-extra-22lr-40gr-copper-plated-2000rd-case/",
     "https://freeshippingammo.com/aguila-super-extra-22lr-40gr-copper-plated-2000rd-case/"
    ],
    "12ga": [
+    "https://freeshippingammo.com/norma-claystrike-12-gauge-2-75-7-8-oz-7-5-shot-250rd-case/",
     "https://freeshippingammo.com/norma-claystrike-12-gauge-2-75-7-8-oz-7-5-shot-250rd-case/"
    ],
    "10mm": [
+    "https://freeshippingammo.com/pistol-ammo/10mm-auto/",
     "https://freeshippingammo.com/pistol-ammo/10mm-auto/"
    ],
    ".30-06": [
+    "https://freeshippingammo.com/rifle-ammo/30-06-springfield-ammo/",
     "https://freeshippingammo.com/rifle-ammo/30-06-springfield-ammo/"
    ],
    ".243 Win": [
+    "https://freeshippingammo.com/rifle-ammo/243-win/",
     "https://freeshippingammo.com/rifle-ammo/243-win/"
    ],
    ".45-70": [
+    "https://freeshippingammo.com/rifle-ammo/45-70-gov-ammo/",
     "https://freeshippingammo.com/rifle-ammo/45-70-gov-ammo/"
    ],
    "6.5 Grendel": [
+    "https://freeshippingammo.com/rifle-ammo/6-5-grendel-ammo/",
     "https://freeshippingammo.com/rifle-ammo/6-5-grendel-ammo/"
    ],
    ".30-30 Win": [
+    "https://freeshippingammo.com/rifle-ammo/30-30-win/",
     "https://freeshippingammo.com/rifle-ammo/30-30-win/"
    ],
    "6mm ARC": [
+    "https://freeshippingammo.com/rifle-ammo/6mm-arc-ammo/",
     "https://freeshippingammo.com/rifle-ammo/6mm-arc-ammo/"
    ],
    "7mm PRC": [
+    "https://freeshippingammo.com/rifle-ammo/7mm-prc/",
     "https://freeshippingammo.com/rifle-ammo/7mm-prc/"
    ],
    ".270 Win": [
+    "https://freeshippingammo.com/rifle-ammo/270-win-ammo/",
     "https://freeshippingammo.com/rifle-ammo/270-win-ammo/"
    ],
    ".450 Bushmaster": [
+    "https://freeshippingammo.com/rifle-ammo/450-bushmaster/",
     "https://freeshippingammo.com/rifle-ammo/450-bushmaster/"
    ]
   },
   "tela-impex": {
    "7.62x39": [
+    "https://www.telaimpex.com/ecomm/762x39-bulk-ammo",
     "https://www.telaimpex.com/ecomm/762x39-bulk-ammo"
    ]
   },
@@ -2161,12 +2872,15 @@
   "d4-guns": {},
   "sportsmans-outdoor-superstore": {
    ".22 LR": [
-    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/22-lr-ammunition-for-sale"
+    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/22-lr-ammunition-for-sale",
+    "https://www.sportsmansoutdoorsuperstore.com/?s=22lr"
    ],
    "12ga": [
-    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/12-gauge-shotgun-ammunition-for-sale"
+    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/12-gauge-shotgun-ammunition-for-sale",
+    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/12-gauge-shotgun-ammunition-for-sale/bulk"
    ],
    "20ga": [
+    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/20-gauge-shotgun-ammunition-for-sale",
     "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/20-gauge-shotgun-ammunition-for-sale"
    ],
    "7.62x54R": [
@@ -2207,269 +2921,360 @@
    ],
    ".30 Carbine": [
     "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/30-carbine-ammunition-for-sale"
+   ],
+   ".223 Rem": [
+    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/223-wssm-rifle-ammo-for-sale"
+   ],
+   ".308 Win": [
+    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/308-marlin-express-ammunition-for-sale"
+   ],
+   ".300 BLK": [
+    "https://www.sportsmansoutdoorsuperstore.com/?s=300%20blackout"
    ]
   },
   "shadowsmith-ammo": {},
   "classic-firearms": {
    "9mm": [
+    "https://www.classicfirearms.com/ammo/9mm/",
     "https://www.classicfirearms.com/ammo/9mm/"
    ],
    ".22 LR": [
+    "https://www.classicfirearms.com/ammo/22lr/",
     "https://www.classicfirearms.com/ammo/22lr/"
    ],
    "12ga": [
+    "https://www.classicfirearms.com/ammo/12ga/",
     "https://www.classicfirearms.com/ammo/12ga/"
    ],
    ".45 ACP": [
+    "https://www.classicfirearms.com/ammo/45acp/",
     "https://www.classicfirearms.com/ammo/45acp/"
    ],
    ".380 ACP": [
+    "https://www.classicfirearms.com/ammo/380acp/",
     "https://www.classicfirearms.com/ammo/380acp/"
    ],
    "10mm": [
+    "https://www.classicfirearms.com/ammo/10mm/",
     "https://www.classicfirearms.com/ammo/10mm/"
    ],
    ".357 Mag": [
+    "https://www.classicfirearms.com/ammo/357/",
     "https://www.classicfirearms.com/ammo/357/"
    ],
    ".40 S&W": [
+    "https://www.classicfirearms.com/ammo/40sw/",
     "https://www.classicfirearms.com/ammo/40sw/"
    ],
    ".38 Special": [
+    "https://www.classicfirearms.com/ammo/38_special/",
     "https://www.classicfirearms.com/ammo/38_special/"
    ],
    "20ga": [
+    "https://www.classicfirearms.com/ammo/20ga/",
     "https://www.classicfirearms.com/ammo/20ga/"
    ],
    ".44 Mag": [
+    "https://www.classicfirearms.com/ammo/44rem_mag/",
     "https://www.classicfirearms.com/ammo/44rem_mag/"
    ],
    ".22 WMR": [
+    "https://www.classicfirearms.com/ammo/22mag/",
     "https://www.classicfirearms.com/ammo/22mag/"
    ],
    ".17 HMR": [
+    "https://www.classicfirearms.com/ammo/17hmr/",
     "https://www.classicfirearms.com/ammo/17hmr/"
    ],
    ".32 ACP": [
+    "https://www.classicfirearms.com/ammo/32acp/",
     "https://www.classicfirearms.com/ammo/32acp/"
    ],
    ".357 SIG": [
+    "https://www.classicfirearms.com/ammo/357_sig/",
     "https://www.classicfirearms.com/ammo/357_sig/"
    ],
    ".45-70": [
     "https://www.classicfirearms.com/ammo/45_70_government/"
    ],
    "5.45x39": [
+    "https://www.classicfirearms.com/ammo/5.45x39/",
     "https://www.classicfirearms.com/ammo/5.45x39/"
    ],
    "6.5 Grendel": [
+    "https://www.classicfirearms.com/ammo/6.5_grendel/",
     "https://www.classicfirearms.com/ammo/6.5_grendel/"
    ],
    "6.5 PRC": [
+    "https://www.classicfirearms.com/ammo/6.5_prc/",
     "https://www.classicfirearms.com/ammo/6.5_prc/"
    ],
    "7mm PRC": [
+    "https://www.classicfirearms.com/ammo/7mm_prc/",
     "https://www.classicfirearms.com/ammo/7mm_prc/"
    ],
    ".50 BMG": [
+    "https://www.classicfirearms.com/ammo/50bmg/",
     "https://www.classicfirearms.com/ammo/50bmg/"
    ],
    "7.62x51": [
+    "https://www.classicfirearms.com/ammo/7.62x51/",
     "https://www.classicfirearms.com/ammo/7.62x51/"
    ],
    ".450 Bushmaster": [
+    "https://www.classicfirearms.com/ammo/450_bushmaster/",
     "https://www.classicfirearms.com/ammo/450_bushmaster/"
    ],
    ".350 Legend": [
+    "https://www.classicfirearms.com/ammo/350_legend/",
     "https://www.classicfirearms.com/ammo/350_legend/"
    ],
    ".300 PRC": [
+    "https://www.classicfirearms.com/ammo/300_prc/",
     "https://www.classicfirearms.com/ammo/300_prc/"
    ],
    ".22-250": [
+    "https://www.classicfirearms.com/ammo/22_250_rem/",
     "https://www.classicfirearms.com/ammo/22_250_rem/"
    ],
    "6mm Creedmoor": [
+    "https://www.classicfirearms.com/ammo/6mm_creedmoor/",
     "https://www.classicfirearms.com/ammo/6mm_creedmoor/"
    ],
    "28ga": [
+    "https://www.classicfirearms.com/ammo/28ga/",
     "https://www.classicfirearms.com/ammo/28ga/"
    ],
    "16ga": [
+    "https://www.classicfirearms.com/ammo/16ga/",
     "https://www.classicfirearms.com/ammo/16ga/"
    ]
   },
   "eagle-eye-guns": {
    ".22 LR": [
+    "https://eagleeyeguns.com/2500-rounds-cci-0035-standard-velocity-ammunition-22-long-rifle-40-grain-lead-round-nose/",
     "https://eagleeyeguns.com/2500-rounds-cci-0035-standard-velocity-ammunition-22-long-rifle-40-grain-lead-round-nose/"
    ],
    "12ga": [
+    "https://eagleeyeguns.com/250-round-case-federal-premium-law-enforcement-tactical-buckshot-le127-00-12-ga-2-3-4-00-buck-9-pellet/",
     "https://eagleeyeguns.com/250-round-case-federal-premium-law-enforcement-tactical-buckshot-le127-00-12-ga-2-3-4-00-buck-9-pellet/"
    ],
    "5.7x28": [
+    "https://eagleeyeguns.com/pistol-ammunition/5-7x28/",
     "https://eagleeyeguns.com/pistol-ammunition/5-7x28/"
    ]
   },
   "vizards-guns-and-ammo": {
    "9mm": [
+    "https://vizardsgunsandammo.com/?search_query=9mm",
     "https://vizardsgunsandammo.com/?search_query=9mm"
    ],
    "5.56 NATO": [
+    "https://vizardsgunsandammo.com/?search_query=5.56+NATO",
     "https://vizardsgunsandammo.com/?search_query=5.56+NATO"
    ]
   },
   "national-cartridge": {
    "5.56 NATO": [
+    "https://nationalcartridge.com/5-56-55-gr-fmj-250-rounds-american-made/",
     "https://nationalcartridge.com/5-56-55-gr-fmj-250-rounds-american-made/"
    ]
   },
   "deguns": {
    "9mm": [
+    "https://www.deguns.com/9mm-ammo",
     "https://www.deguns.com/9mm-ammo"
    ],
    "5.56 NATO": [
+    "https://www.deguns.com/556-nato-ammo",
     "https://www.deguns.com/556-nato-ammo"
    ],
    ".308 Win": [
+    "https://www.deguns.com/308-winchester-ammo",
     "https://www.deguns.com/308-winchester-ammo"
    ],
    "7.62x39": [
+    "https://www.deguns.com/zastava-ak-47-zr7762wm-zpapm70-7-62x39-semi-automatic-rifle",
     "https://www.deguns.com/zastava-ak-47-zr7762wm-zpapm70-7-62x39-semi-automatic-rifle"
    ],
    ".380 ACP": [
+    "https://www.deguns.com/380-acp-ammo",
     "https://www.deguns.com/380-acp-ammo"
    ],
    ".300 BLK": [
+    "https://www.deguns.com/300-aac-blackout-ammo",
     "https://www.deguns.com/300-aac-blackout-ammo"
    ],
    "6.5 Creedmoor": [
+    "https://www.deguns.com/65-creedmoor-rifles",
     "https://www.deguns.com/65-creedmoor-rifles"
    ],
    "10mm": [
+    "https://www.deguns.com/10mm-auto-ammo",
     "https://www.deguns.com/10mm-auto-ammo"
    ],
    ".357 Mag": [
+    "https://www.deguns.com/357-magnum-ammo",
     "https://www.deguns.com/357-magnum-ammo"
    ],
    ".30-06": [
+    "https://www.deguns.com/30-06-springfield-ammo",
     "https://www.deguns.com/30-06-springfield-ammo"
    ],
    "20ga": [
+    "https://www.deguns.com/20-gauge-ammo",
     "https://www.deguns.com/20-gauge-ammo"
    ],
    ".44 Mag": [
+    "https://www.deguns.com/44-remington-magnum-ammo",
     "https://www.deguns.com/44-remington-magnum-ammo"
    ],
    ".17 HMR": [
+    "https://www.deguns.com/17-hmr-ammo",
     "https://www.deguns.com/17-hmr-ammo"
    ],
    ".243 Win": [
+    "https://www.deguns.com/243-winchester-ammo",
     "https://www.deguns.com/243-winchester-ammo"
    ],
    ".45 Colt": [
+    "https://www.deguns.com/45-colt-lc-ammo",
     "https://www.deguns.com/45-colt-lc-ammo"
    ],
    ".357 SIG": [
+    "https://www.deguns.com/357-sig-ammo",
     "https://www.deguns.com/357-sig-ammo"
    ],
    ".45-70": [
+    "https://www.deguns.com/45-70-government-ammo",
     "https://www.deguns.com/45-70-government-ammo"
    ],
    "6.5 Grendel": [
+    "https://www.deguns.com/65-grendel-rifles",
     "https://www.deguns.com/65-grendel-rifles"
    ],
    "8mm Mauser": [
+    "https://www.deguns.com/8mm-mauser-ammo",
     "https://www.deguns.com/8mm-mauser-ammo"
    ],
    ".22 Creedmoor": [
+    "https://www.deguns.com/22-creedmoor-ammo",
     "https://www.deguns.com/22-creedmoor-ammo"
    ],
    "6.5 PRC": [
+    "https://www.deguns.com/65-prc-rifles",
     "https://www.deguns.com/65-prc-rifles"
    ],
    "6mm ARC": [
+    "https://www.deguns.com/6mm-arc-ammo",
     "https://www.deguns.com/6mm-arc-ammo"
    ],
    "7mm PRC": [
+    "https://www.deguns.com/7mm-prc-ammo",
     "https://www.deguns.com/7mm-prc-ammo"
    ],
    ".50 BMG": [
+    "https://www.deguns.com/50-bmg-ammo",
     "https://www.deguns.com/50-bmg-ammo"
    ],
    "7mm Rem Mag": [
+    "https://www.deguns.com/federal-p7rn-premium-7mm-rem-mag-160-gr-barnes-tsx-20-per-box",
     "https://www.deguns.com/federal-p7rn-premium-7mm-rem-mag-160-gr-barnes-tsx-20-per-box"
    ],
    ".450 Bushmaster": [
+    "https://www.deguns.com/450-bushmaster-ammo",
     "https://www.deguns.com/450-bushmaster-ammo"
    ],
    ".350 Legend": [
+    "https://www.deguns.com/350-legend-ammo",
     "https://www.deguns.com/350-legend-ammo"
    ],
    ".300 PRC": [
+    "https://www.deguns.com/300-prc-ammo",
     "https://www.deguns.com/300-prc-ammo"
    ],
    "7mm-08": [
+    "https://www.deguns.com/7mm-08-remington-ammo",
     "https://www.deguns.com/7mm-08-remington-ammo"
    ],
    ".22-250": [
+    "https://www.deguns.com/22-250-remington-ammo",
     "https://www.deguns.com/22-250-remington-ammo"
    ],
    "6mm Creedmoor": [
+    "https://www.deguns.com/6mm-creedmoor-ammo",
     "https://www.deguns.com/6mm-creedmoor-ammo"
    ],
    ".30 Carbine": [
+    "https://www.deguns.com/30-carbine-ammo",
     "https://www.deguns.com/30-carbine-ammo"
    ]
   },
   "tulammo-zone": {
    "9mm": [
+    "https://www.tulammozone.com/collections/9mm",
     "https://www.tulammozone.com/collections/9mm"
    ],
    ".223 Rem": [
+    "https://www.tulammozone.com/collections/223-rem",
     "https://www.tulammozone.com/collections/223-rem"
    ],
    ".380 ACP": [
+    "https://www.tulammozone.com/collections/380",
     "https://www.tulammozone.com/collections/380"
    ],
    ".300 BLK": [
+    "https://www.tulammozone.com/collections/300-aac",
     "https://www.tulammozone.com/collections/300-aac"
    ]
   },
   "sportsman-fulfillment": {
    "5.56 NATO": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/5.56-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/5.56-ammo/"
    ],
    ".223 Rem": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/223-rem-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/223-rem-ammo/"
    ],
    "12ga": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/shotgun-ammo/12-gauge-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/shotgun-ammo/12-gauge-ammo/"
    ],
    ".308 Win": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/308-winchester-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/308-winchester-ammo/"
    ],
    ".300 BLK": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/300-blackout-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/300-blackout-ammo/"
    ],
    "6.5 Creedmoor": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/6.5mm-creedmoor-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/6.5mm-creedmoor-ammo/"
    ],
    ".30-06": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/30-06-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/30-06-ammo/"
    ],
    "20ga": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/shotgun-ammo/20-gauge-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/shotgun-ammo/20-gauge-ammo/"
    ],
    ".22 WMR": [
+    "https://www.sportsmanfulfillment.com/cci-uppercut-22-wmr-40-grain-copper-plated-hollow-point-1050-fps-50-rounds/",
     "https://www.sportsmanfulfillment.com/cci-uppercut-22-wmr-40-grain-copper-plated-hollow-point-1050-fps-50-rounds/"
    ],
    ".17 HMR": [
+    "https://www.sportsmanfulfillment.com/remington-magnum-rimfire-17-hmr-20-grain-50-rounds/",
     "https://www.sportsmanfulfillment.com/remington-magnum-rimfire-17-hmr-20-grain-50-rounds/"
    ],
    ".243 Win": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/243-winchester-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/243-winchester-ammo/"
    ],
    ".300 Win Mag": [
+    "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/300-win-mag-ammo/",
     "https://www.sportsmanfulfillment.com/shooting/ammo/rifle-ammo/300-win-mag-ammo/"
    ]
   },
@@ -2482,158 +3287,213 @@
   "ammovalley": {},
   "gunmag-warehouse": {
    "12ga": [
+    "https://gunmagwarehouse.com/panzer-arms-lequian-special-hv-2-75-12-gauge-ammo-1oz-rifled-slug-5-shells.html",
     "https://gunmagwarehouse.com/panzer-arms-lequian-special-hv-2-75-12-gauge-ammo-1oz-rifled-slug-5-shells.html"
    ],
    ".308 Win": [
-    "https://gunmagwarehouse.com/nosler-match-grade-308-winchester-ammo-175gr-rdf-20-rounds.html"
+    "https://gunmagwarehouse.com/nosler-match-grade-308-winchester-ammo-175gr-rdf-20-rounds.html",
+    "https://gunmagwarehouse.com/hornady-black-308-winchester-ammo-168gr-a-max-20-rounds.html"
    ],
    ".380 ACP": [
-    "https://gunmagwarehouse.com/novx-ammo-pentagon-380-acp-ammo-80gr-chp-20-rounds.html"
+    "https://gunmagwarehouse.com/novx-ammo-pentagon-380-acp-ammo-80gr-chp-20-rounds.html",
+    "https://gunmagwarehouse.com/pmc-bronze-380-acp-ammo-90gr-fmj.html"
    ],
    "6.5 Creedmoor": [
-    "https://gunmagwarehouse.com/sellier-bellot-6-5-creedmoor-ammo-156gr-soft-point-20-rounds.html"
+    "https://gunmagwarehouse.com/sellier-bellot-6-5-creedmoor-ammo-156gr-soft-point-20-rounds.html",
+    "https://gunmagwarehouse.com/sellier-bellot-6-5-creedmoor-140gr-fmj-20-rounds.html"
    ],
    ".38 Special": [
+    "https://gunmagwarehouse.com/federal-american-eagle-38-special-ammo-130gr-fmj-50-rounds.html",
     "https://gunmagwarehouse.com/federal-american-eagle-38-special-ammo-130gr-fmj-50-rounds.html"
    ],
    "5.7x28": [
+    "https://gunmagwarehouse.com/ammunition/5-7-x-28mm",
     "https://gunmagwarehouse.com/ammunition/5-7-x-28mm"
    ],
    "20ga": [
     "https://gunmagwarehouse.com/ammunition/20-gauge"
    ],
    ".22 WMR": [
+    "https://gunmagwarehouse.com/hornady-critical-defense-22-wmr-ammo-45gr-ftx-50-rounds.html",
     "https://gunmagwarehouse.com/hornady-critical-defense-22-wmr-ammo-45gr-ftx-50-rounds.html"
    ],
    ".17 HMR": [
+    "https://gunmagwarehouse.com/ammunition/17-hmr",
     "https://gunmagwarehouse.com/ammunition/17-hmr"
    ],
    ".243 Win": [
-    "https://gunmagwarehouse.com/federal-fusion-243-winchester-ammo-95gr-soft-point-20-round-box.html"
+    "https://gunmagwarehouse.com/federal-fusion-243-winchester-ammo-95gr-soft-point-20-round-box.html",
+    "https://gunmagwarehouse.com/hornady-american-whitetail-243-winchester-ammo-100gr-interlock-boat-tail-soft-point-20-rounds.html"
    ],
    ".45 Colt": [
-    "https://gunmagwarehouse.com/hornady-critical-defense-45-long-colt-ammo-185gr-ftx-20-rounds.html"
+    "https://gunmagwarehouse.com/hornady-critical-defense-45-long-colt-ammo-185gr-ftx-20-rounds.html",
+    "https://gunmagwarehouse.com/hornady-leverevolution-45-long-colt-ammo-225gr-flextip-20-rounds.html"
    ],
    ".357 SIG": [
+    "https://gunmagwarehouse.com/ammunition/357-sig",
     "https://gunmagwarehouse.com/ammunition/357-sig"
    ],
    ".45-70": [
+    "https://gunmagwarehouse.com/ammunition/45-70-government",
     "https://gunmagwarehouse.com/ammunition/45-70-government"
    ],
    ".300 Win Mag": [
+    "https://gunmagwarehouse.com/federal-premium-gold-medal-300-win-mag-ammo-190gr-boat-tail-hollow-point-20-rounds.html",
     "https://gunmagwarehouse.com/federal-premium-gold-medal-300-win-mag-ammo-190gr-boat-tail-hollow-point-20-rounds.html"
    ],
    "6.5 Grendel": [
+    "https://gunmagwarehouse.com/federal-fusion-msr-6-5-grendel-ammo-120gr-soft-point-20-rounds.html",
     "https://gunmagwarehouse.com/federal-fusion-msr-6-5-grendel-ammo-120gr-soft-point-20-rounds.html"
    ],
    "8mm Mauser": [
+    "https://gunmagwarehouse.com/ammunition/8mm-mauser",
     "https://gunmagwarehouse.com/ammunition/8mm-mauser"
    ],
    ".22 Creedmoor": [
+    "https://gunmagwarehouse.com/ammunition/22-creedmoor",
     "https://gunmagwarehouse.com/ammunition/22-creedmoor"
    ],
    "6.5 PRC": [
+    "https://gunmagwarehouse.com/hornady-precision-hunter-6-5-prc-ammo-143gr-extremely-low-drag-20-rounds.html",
     "https://gunmagwarehouse.com/hornady-precision-hunter-6-5-prc-ammo-143gr-extremely-low-drag-20-rounds.html"
    ],
    "6mm ARC": [
+    "https://gunmagwarehouse.com/hornady-match-6mm-arc-108gr-eld-match-20-rounds.html",
     "https://gunmagwarehouse.com/hornady-match-6mm-arc-108gr-eld-match-20-rounds.html"
    ],
    "7mm PRC": [
+    "https://gunmagwarehouse.com/hornady-match-7mm-prc-ammo-180gr-eld-20-rounds.html",
     "https://gunmagwarehouse.com/hornady-match-7mm-prc-ammo-180gr-eld-20-rounds.html"
    ],
    ".50 BMG": [
+    "https://gunmagwarehouse.com/ammunition/50-bmg",
     "https://gunmagwarehouse.com/ammunition/50-bmg"
    ],
    ".450 Bushmaster": [
-    "https://gunmagwarehouse.com/ammunition/450-bushmaster"
+    "https://gunmagwarehouse.com/ammunition/450-bushmaster",
+    "https://gunmagwarehouse.com/hornady-black-450-bushmaster-250gr-flex-tip-20-rounds.html"
    ],
    ".350 Legend": [
-    "https://gunmagwarehouse.com/ammunition/350-legend"
+    "https://gunmagwarehouse.com/ammunition/350-legend",
+    "https://gunmagwarehouse.com/hornady-subsonic-350-legend-ammo-250gr-sub-x-20-rounds.html"
    ],
    ".300 PRC": [
+    "https://gunmagwarehouse.com/ammunition/300-prc",
     "https://gunmagwarehouse.com/ammunition/300-prc"
    ],
    "7mm-08": [
-    "https://gunmagwarehouse.com/hornady-american-whitetail-7mm-08-ammo-139gr-interlock-soft-point-20-rounds.html"
+    "https://gunmagwarehouse.com/hornady-american-whitetail-7mm-08-ammo-139gr-interlock-soft-point-20-rounds.html",
+    "https://gunmagwarehouse.com/ammunition/7mm-08-remington"
    ],
    ".22-250": [
-    "https://gunmagwarehouse.com/ammunition/22-250-remington"
+    "https://gunmagwarehouse.com/ammunition/22-250-remington",
+    "https://gunmagwarehouse.com/hornady-varmint-express-22-250-remington-ammo-55gr-v-max-20-rounds.html"
    ],
    "6mm Creedmoor": [
-    "https://gunmagwarehouse.com/federal-gold-medal-match-6mm-creedmoor-ammo-109gr-bergera-long-range-hybrid-target-20-round-box.html"
+    "https://gunmagwarehouse.com/federal-gold-medal-match-6mm-creedmoor-ammo-109gr-bergera-long-range-hybrid-target-20-round-box.html",
+    "https://gunmagwarehouse.com/hornady-match-6mm-creedmoor-ammo-108gr-eld-match-20-rounds.html"
    ],
    ".30 Carbine": [
+    "https://gunmagwarehouse.com/ammunition/30-carbine",
     "https://gunmagwarehouse.com/ammunition/30-carbine"
+   ],
+   "5.56 NATO": [
+    "https://gunmagwarehouse.com/pmc-x-tac-5-56-nato-ammo-55gr-fmjbt.html"
    ]
   },
   "right-to-bear": {
    "6.5 Creedmoor": [
+    "https://www.righttobear.com/6-5-creedmoor-barrels/",
     "https://www.righttobear.com/6-5-creedmoor-barrels/"
    ]
   },
   "2a-warehouse": {
    "9mm": [
+    "https://2awarehouse.com/ammo/pistol-ammo/9mm-luger/",
     "https://2awarehouse.com/ammo/pistol-ammo/9mm-luger/"
    ],
    ".223 Rem": [
+    "https://2awarehouse.com/ammo/rifle-ammo/223-remington/",
     "https://2awarehouse.com/ammo/rifle-ammo/223-remington/"
    ],
    "12ga": [
+    "https://2awarehouse.com/ammo/shotgun-ammo/12-gauge/",
     "https://2awarehouse.com/ammo/shotgun-ammo/12-gauge/"
    ],
    ".308 Win": [
+    "https://2awarehouse.com/ammo/rifle-ammo/308-7-62x51mm/",
     "https://2awarehouse.com/ammo/rifle-ammo/308-7-62x51mm/"
    ],
    ".45 ACP": [
+    "https://2awarehouse.com/ammo/pistol-ammo/45-acp-auto/",
     "https://2awarehouse.com/ammo/pistol-ammo/45-acp-auto/"
    ],
    ".380 ACP": [
+    "https://2awarehouse.com/ammo/pistol-ammo/380-auto/",
     "https://2awarehouse.com/ammo/pistol-ammo/380-auto/"
    ],
    ".300 BLK": [
+    "https://2awarehouse.com/ammo/rifle-ammo/300-aac-blackout/",
     "https://2awarehouse.com/ammo/rifle-ammo/300-aac-blackout/"
    ],
    "10mm": [
+    "https://2awarehouse.com/ammo/pistol-ammo/10mm-auto/",
     "https://2awarehouse.com/ammo/pistol-ammo/10mm-auto/"
    ],
    ".357 Mag": [
+    "https://2awarehouse.com/ammo/pistol-ammo/357-mag/",
     "https://2awarehouse.com/ammo/pistol-ammo/357-mag/"
    ],
    ".40 S&W": [
+    "https://2awarehouse.com/ammo/pistol-ammo/40-s-w/",
     "https://2awarehouse.com/ammo/pistol-ammo/40-s-w/"
    ],
    ".38 Special": [
+    "https://2awarehouse.com/ammo/pistol-ammo/38-special/",
     "https://2awarehouse.com/ammo/pistol-ammo/38-special/"
    ],
    ".30-06": [
+    "https://2awarehouse.com/ammo/rifle-ammo/30-06/",
     "https://2awarehouse.com/ammo/rifle-ammo/30-06/"
    ],
    "20ga": [
+    "https://2awarehouse.com/ammo/shotgun-ammo/20-gauge-ammo/",
     "https://2awarehouse.com/ammo/shotgun-ammo/20-gauge-ammo/"
    ],
    ".44 Mag": [
+    "https://2awarehouse.com/ammo/pistol-ammo/44-mag/",
     "https://2awarehouse.com/ammo/pistol-ammo/44-mag/"
    ],
    "7.62x54R": [
+    "https://2awarehouse.com/ammo/rifle-ammo/7-62x54r/",
     "https://2awarehouse.com/ammo/rifle-ammo/7-62x54r/"
    ],
    ".17 HMR": [
+    "https://2awarehouse.com/ammo/rimfire-ammo/17-hmr/",
     "https://2awarehouse.com/ammo/rimfire-ammo/17-hmr/"
    ],
    ".243 Win": [
+    "https://2awarehouse.com/ammo/rifle-ammo/243-win/",
     "https://2awarehouse.com/ammo/rifle-ammo/243-win/"
    ],
    ".45 Colt": [
+    "https://2awarehouse.com/ammo/pistol-ammo/45-colt/",
     "https://2awarehouse.com/ammo/pistol-ammo/45-colt/"
    ],
    ".32 ACP": [
+    "https://2awarehouse.com/ammo/pistol-ammo/32-acp/",
     "https://2awarehouse.com/ammo/pistol-ammo/32-acp/"
    ],
    ".45-70": [
+    "https://2awarehouse.com/ammo/rifle-ammo/45-70/",
     "https://2awarehouse.com/ammo/rifle-ammo/45-70/"
    ],
    ".300 Win Mag": [
+    "https://2awarehouse.com/ammo/rifle-ammo/300-win-mag/",
     "https://2awarehouse.com/ammo/rifle-ammo/300-win-mag/"
+   ],
+   ".22 LR": [
+    "https://2awarehouse.com/ammo/rimfire-ammo/22lr/"
    ]
   },
   "stonewall-supply": {},
@@ -2643,90 +3503,119 @@
   "mcm-tactical": {},
   "montanaar15": {
    ".22 LR": [
+    "https://www.montanaar15.com/categories/rimfire-ammo/22lr-ammo.html",
     "https://www.montanaar15.com/categories/rimfire-ammo/22lr-ammo.html"
    ],
    "12ga": [
+    "https://www.montanaar15.com/categories/shotgun-ammo/12-gauge-ammo.html",
     "https://www.montanaar15.com/categories/shotgun-ammo/12-gauge-ammo.html"
    ],
    ".308 Win": [
+    "https://www.montanaar15.com/categories/magazines/ar-10-308-mags/10-rounds-less.html",
     "https://www.montanaar15.com/categories/magazines/ar-10-308-mags/10-rounds-less.html"
    ],
    ".380 ACP": [
+    "https://www.montanaar15.com/categories/pistol-ammo/380-auto-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/380-auto-ammo.html"
    ],
    "6.5 Creedmoor": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6-5-creedmoor-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6-5-creedmoor-ammo.html"
    ],
    "10mm": [
+    "https://www.montanaar15.com/categories/pistol-ammo/10mm-auto-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/10mm-auto-ammo.html"
    ],
    ".357 Mag": [
+    "https://www.montanaar15.com/categories/pistol-ammo/357-magnum-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/357-magnum-ammo.html"
    ],
    ".38 Special": [
+    "https://www.montanaar15.com/categories/pistol-ammo/38-special-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/38-special-ammo.html"
    ],
    ".30-06": [
+    "https://www.montanaar15.com/categories/rifle-ammo/30-06-springfield-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/30-06-springfield-ammo.html"
    ],
    "5.7x28": [
+    "https://www.montanaar15.com/categories/pistol-ammo/5-7x28-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/5-7x28-ammo.html"
    ],
    "20ga": [
+    "https://www.montanaar15.com/categories/shotgun-ammo/20-gauge-ammo.html",
     "https://www.montanaar15.com/categories/shotgun-ammo/20-gauge-ammo.html"
    ],
    "7.62x54R": [
+    "https://www.montanaar15.com/categories/rifle-ammo/7-62x54r-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/7-62x54r-ammo.html"
    ],
    ".22 WMR": [
+    "https://www.montanaar15.com/categories/rimfire-ammo/22-magnum-wmr-ammo.html",
     "https://www.montanaar15.com/categories/rimfire-ammo/22-magnum-wmr-ammo.html"
    ],
    ".17 HMR": [
+    "https://www.montanaar15.com/categories/rimfire-ammo/17-hmr-ammo.html",
     "https://www.montanaar15.com/categories/rimfire-ammo/17-hmr-ammo.html"
    ],
    ".243 Win": [
+    "https://www.montanaar15.com/categories/rifle-ammo/243-win-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/243-win-ammo.html"
    ],
    ".45 Colt": [
+    "https://www.montanaar15.com/categories/pistol-ammo/45-long-colt-ammo.html",
     "https://www.montanaar15.com/categories/pistol-ammo/45-long-colt-ammo.html"
    ],
    ".45-70": [
+    "https://www.montanaar15.com/categories/rifle-ammo/45-70-govt-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/45-70-govt-ammo.html"
    ],
    ".300 Win Mag": [
+    "https://www.montanaar15.com/categories/rifle-ammo/300-win-mag-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/300-win-mag-ammo.html"
    ],
    "6.5 Grendel": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6-5-grendel-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6-5-grendel-ammo.html"
    ],
    "6.5 PRC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6-5-prc-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6-5-prc-ammo.html"
    ],
    "6mm ARC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6mm-arc.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6mm-arc.html"
    ],
    "7mm PRC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/7mm-prc.html",
     "https://www.montanaar15.com/categories/rifle-ammo/7mm-prc.html"
    ],
    "7.62x51": [
+    "https://www.montanaar15.com/308_762x51_ammo/",
     "https://www.montanaar15.com/308_762x51_ammo/"
    ],
    ".270 Win": [
+    "https://www.montanaar15.com/categories/rifle-ammo/270-win-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/270-win-ammo.html"
    ],
    "7mm Rem Mag": [
+    "https://www.montanaar15.com/categories/rifle-ammo/7mm-rem-mag-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/7mm-rem-mag-ammo.html"
    ],
    ".300 PRC": [
+    "https://www.montanaar15.com/categories/rifle-ammo/300-prc-precision-rifle-cartridge.html",
     "https://www.montanaar15.com/categories/rifle-ammo/300-prc-precision-rifle-cartridge.html"
    ],
    ".22-250": [
+    "https://www.montanaar15.com/categories/rifle-ammo/22-250-rem-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/22-250-rem-ammo.html"
    ],
    "6mm Creedmoor": [
+    "https://www.montanaar15.com/categories/rifle-ammo/6mm-creedmoor-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/6mm-creedmoor-ammo.html"
    ],
    ".30 Carbine": [
+    "https://www.montanaar15.com/categories/rifle-ammo/30-carbine-ammo.html",
     "https://www.montanaar15.com/categories/rifle-ammo/30-carbine-ammo.html"
    ]
   },
@@ -2859,58 +3748,78 @@
   "bruno-shooters-supply": {},
   "impact-guns": {
    ".357 Mag": [
+    "https://www.impactguns.com/357-magnum/",
     "https://www.impactguns.com/357-magnum/"
    ],
    "5.7x28": [
+    "https://www.impactguns.com/5-7x28/",
     "https://www.impactguns.com/5-7x28/"
    ],
    ".44 Mag": [
+    "https://www.impactguns.com/44-magnum/",
     "https://www.impactguns.com/44-magnum/"
    ],
    "7.62x54R": [
     "https://www.impactguns.com/7-62x54r/"
    ],
    ".45 Colt": [
+    "https://www.impactguns.com/45-colt/",
     "https://www.impactguns.com/45-colt/"
    ],
    ".32 ACP": [
+    "https://www.impactguns.com/32-acp/",
     "https://www.impactguns.com/32-acp/"
    ],
    ".357 SIG": [
+    "https://www.impactguns.com/357-sig/",
     "https://www.impactguns.com/357-sig/"
    ],
    "5.45x39": [
+    "https://www.impactguns.com/5-45x39/",
     "https://www.impactguns.com/5-45x39/"
    ],
    ".300 Win Mag": [
-    "https://www.impactguns.com/ammo-storage/cole-tac-ammo-novel-shell-holder-fits-22-250-243-6mm-creedmoor-6-5mm-creedmoor-7mm-08-308-338-federal-7mm-remington-mag-270-win-30-06-300-win-mag-338-win-mag-5-56-223-300-black-204-ruger-6mm-coyote-brown-638362940056-an1002"
+    "https://www.impactguns.com/ammo-storage/cole-tac-ammo-novel-shell-holder-fits-22-250-243-6mm-creedmoor-6-5mm-creedmoor-7mm-08-308-338-federal-7mm-remington-mag-270-win-30-06-300-win-mag-338-win-mag-5-56-223-300-black-204-ruger-6mm-coyote-brown-638362940056-an1002",
+    "https://www.impactguns.com/300-win-mag/"
    ],
    "6.5 Grendel": [
+    "https://www.impactguns.com/6-5-grendel/",
     "https://www.impactguns.com/6-5-grendel/"
    ],
    "6.5 PRC": [
+    "https://www.impactguns.com/6-5-prc/",
     "https://www.impactguns.com/6-5-prc/"
    ],
    "7mm PRC": [
+    "https://www.impactguns.com/7mm-prc/",
     "https://www.impactguns.com/7mm-prc/"
    ],
    ".50 BMG": [
+    "https://www.impactguns.com/50-bmg/",
     "https://www.impactguns.com/50-bmg/"
    ],
    "7mm Rem Mag": [
+    "https://www.impactguns.com/7mm-rem-mag/",
     "https://www.impactguns.com/7mm-rem-mag/"
    ],
    ".450 Bushmaster": [
+    "https://www.impactguns.com/450-bushmaster/",
     "https://www.impactguns.com/450-bushmaster/"
    ],
    ".300 PRC": [
+    "https://www.impactguns.com/300-prc/",
     "https://www.impactguns.com/300-prc/"
    ],
    "7mm-08": [
+    "https://www.impactguns.com/7mm-08/",
     "https://www.impactguns.com/7mm-08/"
    ],
    "6mm Creedmoor": [
+    "https://www.impactguns.com/6mm-creedmoor/",
     "https://www.impactguns.com/6mm-creedmoor/"
+   ],
+   ".22-250": [
+    "https://www.impactguns.com/22-250/"
    ]
   },
   "new-republic-ammo": {},
@@ -2926,6 +3835,7 @@
     "https://www.sportsmans.com/c/cat100003-hpf-22-lr-rifles"
    ],
    "12ga": [
+    "https://www.sportsmans.com/c/cat100124-hpf-12-gauge-ammo",
     "https://www.sportsmans.com/c/cat100124-hpf-12-gauge-ammo"
    ],
    ".308 Win": [
@@ -2941,6 +3851,7 @@
     "https://www.sportsmans.com/c/cat100114-hpf-30-06-springfield-ammo"
    ],
    "20ga": [
+    "https://www.sportsmans.com/c/cat100124-hpf-20-gauge-ammo",
     "https://www.sportsmans.com/c/cat100124-hpf-20-gauge-ammo"
    ],
    "7.62x54R": [
@@ -2950,6 +3861,7 @@
     "https://www.sportsmans.com/c/cat100113-hpf-22-wmr-22-mag-ammo"
    ],
    ".17 HMR": [
+    "https://www.sportsmans.com/c/cat100113-hpf-17-hmr-ammo",
     "https://www.sportsmans.com/c/cat100113-hpf-17-hmr-ammo"
    ],
    ".243 Win": [
@@ -2965,6 +3877,7 @@
     "https://www.sportsmans.com/c/cat100114-hpf-6-5-grendel-ammo"
    ],
    "8mm Mauser": [
+    "https://www.sportsmans.com/c/cat100114-hpf-8mm-mauser-ammo",
     "https://www.sportsmans.com/c/cat100114-hpf-8mm-mauser-ammo"
    ],
    ".22 Creedmoor": [
@@ -2998,190 +3911,250 @@
     "https://www.sportsmans.com/c/cat100114-hpf-7mm-08-remington-ammo"
    ],
    ".22-250": [
+    "https://www.sportsmans.com/c/cat100114-hpf-remington-ammo",
     "https://www.sportsmans.com/c/cat100114-hpf-remington-ammo"
    ],
    "6mm Creedmoor": [
+    "https://www.sportsmans.com/c/cat100114-hpf-6mm-creedmoor-ammo",
     "https://www.sportsmans.com/c/cat100114-hpf-6mm-creedmoor-ammo"
    ],
    ".30 Carbine": [
+    "https://www.sportsmans.com/c/cat100114-hpf-30-carbine-ammo",
     "https://www.sportsmans.com/c/cat100114-hpf-30-carbine-ammo"
    ]
   },
   "ammunition-planet": {},
   "global-ordnance": {
    "5.56 NATO": [
+    "https://globalordnance.com/denex-556-lospatron-blank-ammunition-sealed-plastic-on-stripper-clips-surplus-ammcan900/",
     "https://globalordnance.com/denex-556-lospatron-blank-ammunition-sealed-plastic-on-stripper-clips-surplus-ammcan900/"
    ],
    "12ga": [
+    "https://globalordnance.com/winchester-ammo-xbp12w-super-x-blank-12gauge-275-25-per-bx10-case/",
     "https://globalordnance.com/winchester-ammo-xbp12w-super-x-blank-12gauge-275-25-per-bx10-case/"
    ],
    ".308 Win": [
+    "https://globalordnance.com/browning-bxs-308-win-150-gr-solid-copper-polymer-tip-ammo-20-rd-box/",
     "https://globalordnance.com/browning-bxs-308-win-150-gr-solid-copper-polymer-tip-ammo-20-rd-box/"
    ],
    "20ga": [
+    "https://globalordnance.com/federal-p2563b-premium-magnum-20gauge-275-20pellets-1-18oz-3buckshot-5-per-box50-case/",
     "https://globalordnance.com/federal-p2563b-premium-magnum-20gauge-275-20pellets-1-18oz-3buckshot-5-per-box50-case/"
    ]
   },
   "south-georgia-outdoors": {},
   "locked-and-loaded": {
    ".223 Rem": [
+    "https://www.lockedloaded.com/search.php?q=.223%20Rem",
     "https://www.lockedloaded.com/search.php?q=.223%20Rem"
    ],
    ".22 LR": [
-    "https://www.lockedloaded.com/search.php?q=.22%20LR"
+    "https://www.lockedloaded.com/search.php?q=.22%20LR",
+    "https://www.lockedloaded.com/eley-01100-match-22lr-40gr-eps-ammo-50rd"
    ],
    ".308 Win": [
+    "https://www.lockedloaded.com/search.php?q=.308%20Win",
     "https://www.lockedloaded.com/search.php?q=.308%20Win"
    ],
    "7.62x39": [
+    "https://www.lockedloaded.com/search.php?q=7.62x39",
     "https://www.lockedloaded.com/search.php?q=7.62x39"
    ],
    ".300 BLK": [
+    "https://www.lockedloaded.com/search.php?q=.300%20BLK",
     "https://www.lockedloaded.com/search.php?q=.300%20BLK"
    ],
    "6.5 Creedmoor": [
+    "https://www.lockedloaded.com/search.php?q=6.5%20Creedmoor",
     "https://www.lockedloaded.com/search.php?q=6.5%20Creedmoor"
    ],
    ".30-06": [
+    "https://www.lockedloaded.com/manufacturer/30-06-outdoors",
     "https://www.lockedloaded.com/manufacturer/30-06-outdoors"
    ],
    "20ga": [
+    "https://www.lockedloaded.com/search.php?q=20ga",
     "https://www.lockedloaded.com/search.php?q=20ga"
    ],
    "7.62x54R": [
+    "https://www.lockedloaded.com/search.php?q=7.62x54R",
     "https://www.lockedloaded.com/search.php?q=7.62x54R"
    ],
    ".22 WMR": [
+    "https://www.lockedloaded.com/search.php?q=.22%20WMR",
     "https://www.lockedloaded.com/search.php?q=.22%20WMR"
    ],
    ".17 HMR": [
+    "https://www.lockedloaded.com/search.php?q=.17%20HMR",
     "https://www.lockedloaded.com/search.php?q=.17%20HMR"
    ],
    ".243 Win": [
+    "https://www.lockedloaded.com/search.php?q=.243%20Win",
     "https://www.lockedloaded.com/search.php?q=.243%20Win"
    ],
    ".45-70": [
+    "https://www.lockedloaded.com/search.php?q=.45-70",
     "https://www.lockedloaded.com/search.php?q=.45-70"
    ],
    "5.45x39": [
+    "https://www.lockedloaded.com/search.php?q=5.45x39",
     "https://www.lockedloaded.com/search.php?q=5.45x39"
    ],
    ".300 Win Mag": [
+    "https://www.lockedloaded.com/search.php?q=.300%20Win%20Mag",
     "https://www.lockedloaded.com/search.php?q=.300%20Win%20Mag"
    ],
    "6.5 Grendel": [
+    "https://www.lockedloaded.com/search.php?q=6.5%20Grendel",
     "https://www.lockedloaded.com/search.php?q=6.5%20Grendel"
    ],
    "8mm Mauser": [
+    "https://www.lockedloaded.com/search.php?q=8mm%20Mauser",
     "https://www.lockedloaded.com/search.php?q=8mm%20Mauser"
    ],
    ".22 Creedmoor": [
+    "https://www.lockedloaded.com/search.php?q=.22%20Creedmoor",
     "https://www.lockedloaded.com/search.php?q=.22%20Creedmoor"
    ],
    "6.5 PRC": [
+    "https://www.lockedloaded.com/search.php?q=6.5%20PRC",
     "https://www.lockedloaded.com/search.php?q=6.5%20PRC"
    ],
    ".30-30 Win": [
+    "https://www.lockedloaded.com/search.php?q=.30-30%20Win",
     "https://www.lockedloaded.com/search.php?q=.30-30%20Win"
    ],
    "6mm ARC": [
+    "https://www.lockedloaded.com/search.php?q=6mm%20ARC",
     "https://www.lockedloaded.com/search.php?q=6mm%20ARC"
    ]
   },
   "shark-coast-tactical": {},
   "gunners-outlet": {
    "9mm": [
+    "https://www.gunnersoutlet.com/handgun/9mm-luger-ammo/",
     "https://www.gunnersoutlet.com/handgun/9mm-luger-ammo/"
    ],
    "5.56 NATO": [
+    "https://www.gunnersoutlet.com/rifle/5.56x45-ammo/",
     "https://www.gunnersoutlet.com/rifle/5.56x45-ammo/"
    ],
    ".223 Rem": [
+    "https://www.gunnersoutlet.com/rifle/223-remington-ammo/",
     "https://www.gunnersoutlet.com/rifle/223-remington-ammo/"
    ],
    ".22 LR": [
+    "https://www.gunnersoutlet.com/rimfire/22lr-ammo/",
     "https://www.gunnersoutlet.com/rimfire/22lr-ammo/"
    ],
    "12ga": [
+    "https://www.gunnersoutlet.com/shotgun/12-gauge-ammo/",
     "https://www.gunnersoutlet.com/shotgun/12-gauge-ammo/"
    ],
    ".308 Win": [
+    "https://www.gunnersoutlet.com/rifle/308-winchester-ammo/",
     "https://www.gunnersoutlet.com/rifle/308-winchester-ammo/"
    ],
    "7.62x39": [
+    "https://www.gunnersoutlet.com/rifle/7.62x39-ammo/",
     "https://www.gunnersoutlet.com/rifle/7.62x39-ammo/"
    ],
    ".45 ACP": [
+    "https://www.gunnersoutlet.com/handgun/45-acp-ammo/",
     "https://www.gunnersoutlet.com/handgun/45-acp-ammo/"
    ],
    ".380 ACP": [
+    "https://www.gunnersoutlet.com/handgun/380-acp-ammo/",
     "https://www.gunnersoutlet.com/handgun/380-acp-ammo/"
    ],
    ".300 BLK": [
+    "https://www.gunnersoutlet.com/rifle/300-blackout-ammo/",
     "https://www.gunnersoutlet.com/rifle/300-blackout-ammo/"
    ],
    "6.5 Creedmoor": [
+    "https://www.gunnersoutlet.com/rifle/6.5-creedmoor-ammo/",
     "https://www.gunnersoutlet.com/rifle/6.5-creedmoor-ammo/"
    ],
    "10mm": [
+    "https://www.gunnersoutlet.com/handgun/10mm-auto-ammo/",
     "https://www.gunnersoutlet.com/handgun/10mm-auto-ammo/"
    ],
    ".357 Mag": [
+    "https://www.gunnersoutlet.com/handgun/357-magnum-ammo/",
     "https://www.gunnersoutlet.com/handgun/357-magnum-ammo/"
    ],
    ".40 S&W": [
+    "https://www.gunnersoutlet.com/handgun/40-sw-ammo/",
     "https://www.gunnersoutlet.com/handgun/40-sw-ammo/"
    ],
    ".38 Special": [
+    "https://www.gunnersoutlet.com/handgun/38-special-ammo/",
     "https://www.gunnersoutlet.com/handgun/38-special-ammo/"
    ],
    ".30-06": [
+    "https://www.gunnersoutlet.com/rifle/30-06-springfield-ammo/",
     "https://www.gunnersoutlet.com/rifle/30-06-springfield-ammo/"
    ],
    "20ga": [
+    "https://www.gunnersoutlet.com/shotgun/20-gauge-ammo/",
     "https://www.gunnersoutlet.com/shotgun/20-gauge-ammo/"
    ],
    ".44 Mag": [
+    "https://www.gunnersoutlet.com/handgun/44-magnum-ammo/",
     "https://www.gunnersoutlet.com/handgun/44-magnum-ammo/"
    ],
    ".22 WMR": [
+    "https://www.gunnersoutlet.com/rimfire/22-wmr-ammo/",
     "https://www.gunnersoutlet.com/rimfire/22-wmr-ammo/"
    ],
    ".243 Win": [
+    "https://www.gunnersoutlet.com/rifle/243-winchester-ammo/",
     "https://www.gunnersoutlet.com/rifle/243-winchester-ammo/"
    ],
    ".45 Colt": [
+    "https://www.gunnersoutlet.com/handgun/45-colt-ammo/",
     "https://www.gunnersoutlet.com/handgun/45-colt-ammo/"
    ],
    ".32 ACP": [
+    "https://www.gunnersoutlet.com/handgun/32-acp-ammo/",
     "https://www.gunnersoutlet.com/handgun/32-acp-ammo/"
    ],
    ".357 SIG": [
+    "https://www.gunnersoutlet.com/handgun/357-sig-ammo/",
     "https://www.gunnersoutlet.com/handgun/357-sig-ammo/"
    ],
    ".300 Win Mag": [
+    "https://www.gunnersoutlet.com/rifle/300-win-mag-ammo/",
     "https://www.gunnersoutlet.com/rifle/300-win-mag-ammo/"
    ],
    "6.5 Grendel": [
+    "https://www.gunnersoutlet.com/rifle/6.5-grendel-ammo/",
     "https://www.gunnersoutlet.com/rifle/6.5-grendel-ammo/"
    ]
   },
   "keen-dynamics": {},
   "ammo-city-supply": {
    "5.56 NATO": [
+    "https://ammocitysupply.com/2235.56/",
     "https://ammocitysupply.com/2235.56/"
    ],
    "6.5 Creedmoor": [
+    "https://ammocitysupply.com/categories/rifle-ammo/6-5-creedmoor.html",
     "https://ammocitysupply.com/categories/rifle-ammo/6-5-creedmoor.html"
    ],
    ".357 SIG": [
+    "https://ammocitysupply.com/handgun-ammo/357-sig/",
     "https://ammocitysupply.com/handgun-ammo/357-sig/"
    ]
   },
   "skogens-outdoors": {},
   "officer-store": {
    "7.62x39": [
+    "https://officerstore.com/century-arms-vska-7-62x39-16-red-maple-century-arms-vska-semi-auto-7-62x39-us-palm-grip-and-mag-chevron-brake/",
     "https://officerstore.com/century-arms-vska-7-62x39-16-red-maple-century-arms-vska-semi-auto-7-62x39-us-palm-grip-and-mag-chevron-brake/"
+   ],
+   "5.56 NATO": [
+    "https://officerstore.com/ammunition/223-5-56/"
    ]
   },
   "primary-arms": {},
@@ -3204,83 +4177,109 @@
   "dozer-munitions": {},
   "pt-ammo": {
    "12ga": [
+    "https://ptammo.com/value-pack-2-cases-12-gauge-1oz-7-5-2-75-1280-fps-500-rounds/",
     "https://ptammo.com/value-pack-2-cases-12-gauge-1oz-7-5-2-75-1280-fps-500-rounds/"
    ]
   },
   "gallagher-ammunition": {
    "9mm": [
+    "https://www.gallagherammo.com/search?q=9mm",
     "https://www.gallagherammo.com/search?q=9mm"
    ],
    ".45 ACP": [
+    "https://www.gallagherammo.com/search?q=.45+ACP",
     "https://www.gallagherammo.com/search?q=.45+ACP"
    ],
    ".380 ACP": [
+    "https://www.gallagherammo.com/search?q=.380+ACP",
     "https://www.gallagherammo.com/search?q=.380+ACP"
    ],
    ".357 Mag": [
+    "https://www.gallagherammo.com/search?q=.357+Mag",
     "https://www.gallagherammo.com/search?q=.357+Mag"
    ],
    ".40 S&W": [
+    "https://www.gallagherammo.com/search?q=.40+S%26W",
     "https://www.gallagherammo.com/search?q=.40+S%26W"
    ],
    ".38 Special": [
+    "https://www.gallagherammo.com/search?q=.38+Special",
     "https://www.gallagherammo.com/search?q=.38+Special"
    ],
    "5.7x28": [
+    "https://www.gallagherammo.com/search?q=5.7x28",
     "https://www.gallagherammo.com/search?q=5.7x28"
    ],
    ".44 Mag": [
+    "https://www.gallagherammo.com/search?q=.44+Mag",
     "https://www.gallagherammo.com/search?q=.44+Mag"
    ],
    ".22 WMR": [
+    "https://www.gallagherammo.com/search?q=.22+WMR",
     "https://www.gallagherammo.com/search?q=.22+WMR"
    ],
    ".17 HMR": [
+    "https://www.gallagherammo.com/search?q=.17+HMR",
     "https://www.gallagherammo.com/search?q=.17+HMR"
    ],
    ".32 ACP": [
+    "https://www.gallagherammo.com/search?q=.32+ACP",
     "https://www.gallagherammo.com/search?q=.32+ACP"
    ],
    ".357 SIG": [
+    "https://www.gallagherammo.com/search?q=.357+SIG",
     "https://www.gallagherammo.com/search?q=.357+SIG"
    ],
    "6.5 Grendel": [
+    "https://www.gallagherammo.com/search?q=6.5+Grendel",
     "https://www.gallagherammo.com/search?q=6.5+Grendel"
    ],
    ".22 Creedmoor": [
+    "https://www.gallagherammo.com/search?q=.22+Creedmoor",
     "https://www.gallagherammo.com/search?q=.22+Creedmoor"
    ],
    "6.5 PRC": [
+    "https://www.gallagherammo.com/search?q=6.5+PRC",
     "https://www.gallagherammo.com/search?q=6.5+PRC"
    ],
    "6mm ARC": [
+    "https://www.gallagherammo.com/search?q=6mm+ARC",
     "https://www.gallagherammo.com/search?q=6mm+ARC"
    ],
    "7mm PRC": [
+    "https://www.gallagherammo.com/search?q=7mm+PRC",
     "https://www.gallagherammo.com/search?q=7mm+PRC"
    ],
    ".450 Bushmaster": [
+    "https://www.gallagherammo.com/search?q=.450+Bushmaster",
     "https://www.gallagherammo.com/search?q=.450+Bushmaster"
    ],
    ".350 Legend": [
+    "https://www.gallagherammo.com/search?q=.350+Legend",
     "https://www.gallagherammo.com/search?q=.350+Legend"
    ],
    ".300 PRC": [
+    "https://www.gallagherammo.com/search?q=.300+PRC",
     "https://www.gallagherammo.com/search?q=.300+PRC"
    ],
    "7mm-08": [
+    "https://www.gallagherammo.com/search?q=7mm-08",
     "https://www.gallagherammo.com/search?q=7mm-08"
    ],
    "6mm Creedmoor": [
+    "https://www.gallagherammo.com/search?q=6mm+Creedmoor",
     "https://www.gallagherammo.com/search?q=6mm+Creedmoor"
    ],
    ".30 Carbine": [
+    "https://www.gallagherammo.com/search?q=.30+Carbine",
     "https://www.gallagherammo.com/search?q=.30+Carbine"
    ],
    ".410 bore": [
+    "https://www.gallagherammo.com/search?q=.410+bore",
     "https://www.gallagherammo.com/search?q=.410+bore"
    ],
    "28ga": [
+    "https://www.gallagherammo.com/search?q=28ga",
     "https://www.gallagherammo.com/search?q=28ga"
    ]
   },
@@ -3301,12 +4300,14 @@
     "https://www.sportsmansguide.com/productlist?k=.40+S%26W"
    ],
    "5.7x28": [
+    "https://www.sportsmansguide.com/productlist?k=5.7x28",
     "https://www.sportsmansguide.com/productlist?k=5.7x28"
    ],
    "20ga": [
     "https://www.sportsmansguide.com/productlist?k=20ga"
    ],
    "7.62x54R": [
+    "https://www.sportsmansguide.com/productlist?k=7.62x54R",
     "https://www.sportsmansguide.com/productlist?k=7.62x54R"
    ],
    ".17 HMR": [
@@ -3322,6 +4323,7 @@
     "https://www.sportsmansguide.com/productlist?k=.357+SIG"
    ],
    ".45-70": [
+    "https://www.sportsmansguide.com/productlist?k=.45-70",
     "https://www.sportsmansguide.com/productlist?k=.45-70"
    ],
    ".300 Win Mag": [
@@ -3349,6 +4351,7 @@
     "https://www.sportsmansguide.com/productlist?k=.450+Bushmaster"
    ],
    ".300 PRC": [
+    "https://www.sportsmansguide.com/productlist?k=.300+PRC",
     "https://www.sportsmansguide.com/productlist?k=.300+PRC"
    ],
    "7mm-08": [
@@ -3364,27 +4367,33 @@
   "weatherby": {},
   "ugly-bullets": {
    "9mm": [
-    "https://uglybullets.com/ugly-pistol/250-rounds-9mm-120gr-jhp-nuke-zinc/"
+    "https://uglybullets.com/ugly-pistol/250-rounds-9mm-120gr-jhp-nuke-zinc/",
+    "https://uglybullets.com/ugly-pistol/1000-rounds-9mm-124gr-fmj-new-free-shipping/"
    ]
   },
   "wideners": {},
   "premium-rounds": {
    "12ga": [
+    "https://premiumrounds.com/?s=12ga",
     "https://premiumrounds.com/?s=12ga"
    ]
   },
   "fiocchi-usa": {},
   "federal-premium": {
    "6.5 Creedmoor": [
+    "https://www.federalpremium.com/rifle/shop-by-caliber/6.5-creedmoor--peak/",
     "https://www.federalpremium.com/rifle/shop-by-caliber/6.5-creedmoor--peak/"
    ],
    "10mm": [
+    "https://www.federalpremium.com/handgun/shop-by-caliber/10mm-auto/",
     "https://www.federalpremium.com/handgun/shop-by-caliber/10mm-auto/"
    ],
    ".357 Mag": [
+    "https://www.federalpremium.com/handgun/shop-by-caliber/357-magnum/",
     "https://www.federalpremium.com/handgun/shop-by-caliber/357-magnum/"
    ],
    ".30-06": [
+    "https://www.federalpremium.com/rifle/shop-by-caliber/30-06-springfield/",
     "https://www.federalpremium.com/rifle/shop-by-caliber/30-06-springfield/"
    ]
   },
@@ -3392,194 +4401,250 @@
   "fast-ammo": {},
   "remington-direct": {
    ".308 Win": [
+    "https://www.remington.com/rifle/shop-by-caliber/308-win/",
     "https://www.remington.com/rifle/shop-by-caliber/308-win/"
    ],
    "6.5 Creedmoor": [
+    "https://www.remington.com/rifle/shop-by-caliber/6.5-creedmoor/",
     "https://www.remington.com/rifle/shop-by-caliber/6.5-creedmoor/"
    ],
    "10mm": [
+    "https://www.remington.com/handgun/shop-by-caliber/10mm-auto/",
     "https://www.remington.com/handgun/shop-by-caliber/10mm-auto/"
    ],
    ".357 Mag": [
+    "https://www.remington.com/handgun/shop-by-caliber/357-magnum/",
     "https://www.remington.com/handgun/shop-by-caliber/357-magnum/"
    ],
    ".38 Special": [
+    "https://www.remington.com/handgun/shop-by-caliber/38-special/",
     "https://www.remington.com/handgun/shop-by-caliber/38-special/"
    ],
    ".30-06": [
+    "https://www.remington.com/rifle/shop-by-caliber/30-06-springfield/",
     "https://www.remington.com/rifle/shop-by-caliber/30-06-springfield/"
    ],
    ".243 Win": [
+    "https://www.remington.com/rifle/shop-by-caliber/243-win/",
     "https://www.remington.com/rifle/shop-by-caliber/243-win/"
    ],
    ".45-70": [
+    "https://www.remington.com/rifle/shop-by-caliber/45-70-government/",
     "https://www.remington.com/rifle/shop-by-caliber/45-70-government/"
    ]
   },
   "silver-creek-munitions": {},
   "united-patriot-supply": {
    "9mm": [
+    "https://www.unitedpatriotsupply.com/search?q=9mm",
     "https://www.unitedpatriotsupply.com/search?q=9mm"
    ],
    ".22 LR": [
+    "https://www.unitedpatriotsupply.com/search?q=.22+LR",
     "https://www.unitedpatriotsupply.com/search?q=.22+LR"
    ],
    "12ga": [
+    "https://www.unitedpatriotsupply.com/search?q=12ga",
     "https://www.unitedpatriotsupply.com/search?q=12ga"
    ],
    ".45 ACP": [
     "https://www.unitedpatriotsupply.com/search?q=.45+ACP"
    ],
    ".380 ACP": [
+    "https://www.unitedpatriotsupply.com/search?q=.380+ACP",
     "https://www.unitedpatriotsupply.com/search?q=.380+ACP"
    ],
    ".300 BLK": [
+    "https://www.unitedpatriotsupply.com/search?q=.300+BLK",
     "https://www.unitedpatriotsupply.com/search?q=.300+BLK"
    ],
    "10mm": [
+    "https://www.unitedpatriotsupply.com/search?q=10mm",
     "https://www.unitedpatriotsupply.com/search?q=10mm"
    ],
    ".357 Mag": [
+    "https://www.unitedpatriotsupply.com/search?q=.357+Mag",
     "https://www.unitedpatriotsupply.com/search?q=.357+Mag"
    ],
    ".40 S&W": [
+    "https://www.unitedpatriotsupply.com/search?q=.40+S%26W",
     "https://www.unitedpatriotsupply.com/search?q=.40+S%26W"
    ],
    ".38 Special": [
+    "https://www.unitedpatriotsupply.com/search?q=.38+Special",
     "https://www.unitedpatriotsupply.com/search?q=.38+Special"
    ],
    "5.7x28": [
+    "https://www.unitedpatriotsupply.com/search?q=5.7x28",
     "https://www.unitedpatriotsupply.com/search?q=5.7x28"
    ],
    "20ga": [
+    "https://www.unitedpatriotsupply.com/search?q=20ga",
     "https://www.unitedpatriotsupply.com/search?q=20ga"
    ],
    ".44 Mag": [
+    "https://www.unitedpatriotsupply.com/search?q=.44+Mag",
     "https://www.unitedpatriotsupply.com/search?q=.44+Mag"
    ],
    "7.62x54R": [
+    "https://www.unitedpatriotsupply.com/search?q=7.62x54R",
     "https://www.unitedpatriotsupply.com/search?q=7.62x54R"
    ],
    ".22 WMR": [
+    "https://www.unitedpatriotsupply.com/search?q=.22+WMR",
     "https://www.unitedpatriotsupply.com/search?q=.22+WMR"
    ],
    ".17 HMR": [
+    "https://www.unitedpatriotsupply.com/search?q=.17+HMR",
     "https://www.unitedpatriotsupply.com/search?q=.17+HMR"
    ],
    ".45 Colt": [
+    "https://www.unitedpatriotsupply.com/search?q=.45+Colt",
     "https://www.unitedpatriotsupply.com/search?q=.45+Colt"
    ],
    ".32 ACP": [
+    "https://www.unitedpatriotsupply.com/search?q=.32+ACP",
     "https://www.unitedpatriotsupply.com/search?q=.32+ACP"
    ],
    ".357 SIG": [
+    "https://www.unitedpatriotsupply.com/search?q=.357+SIG",
     "https://www.unitedpatriotsupply.com/search?q=.357+SIG"
    ],
    "5.45x39": [
+    "https://www.unitedpatriotsupply.com/search?q=5.45x39",
     "https://www.unitedpatriotsupply.com/search?q=5.45x39"
    ],
    "6.5 Grendel": [
+    "https://www.unitedpatriotsupply.com/search?q=6.5+Grendel",
     "https://www.unitedpatriotsupply.com/search?q=6.5+Grendel"
    ],
    "8mm Mauser": [
+    "https://www.unitedpatriotsupply.com/search?q=8mm+Mauser",
     "https://www.unitedpatriotsupply.com/search?q=8mm+Mauser"
    ],
    "6.5 PRC": [
+    "https://www.unitedpatriotsupply.com/search?q=6.5+PRC",
     "https://www.unitedpatriotsupply.com/search?q=6.5+PRC"
    ],
    ".50 BMG": [
+    "https://www.unitedpatriotsupply.com/search?q=.50+BMG",
     "https://www.unitedpatriotsupply.com/search?q=.50+BMG"
    ],
    "7.62x51": [
+    "https://www.unitedpatriotsupply.com/search?q=7.62x51",
     "https://www.unitedpatriotsupply.com/search?q=7.62x51"
    ],
    ".450 Bushmaster": [
+    "https://www.unitedpatriotsupply.com/search?q=.450+Bushmaster",
     "https://www.unitedpatriotsupply.com/search?q=.450+Bushmaster"
    ],
    ".22-250": [
+    "https://www.unitedpatriotsupply.com/search?q=.22-250",
     "https://www.unitedpatriotsupply.com/search?q=.22-250"
    ],
    ".30 Carbine": [
+    "https://www.unitedpatriotsupply.com/search?q=.30+Carbine",
     "https://www.unitedpatriotsupply.com/search?q=.30+Carbine"
    ],
    ".410 bore": [
+    "https://www.unitedpatriotsupply.com/search?q=.410+bore",
     "https://www.unitedpatriotsupply.com/search?q=.410+bore"
    ],
    "28ga": [
+    "https://www.unitedpatriotsupply.com/search?q=28ga",
     "https://www.unitedpatriotsupply.com/search?q=28ga"
    ],
    "16ga": [
+    "https://www.unitedpatriotsupply.com/search?q=16ga",
     "https://www.unitedpatriotsupply.com/search?q=16ga"
    ]
   },
   "nosler": {
    "9mm": [
+    "https://www.nosler.com/products/ammunition/cartridge/9mm-luger.html",
     "https://www.nosler.com/products/ammunition/cartridge/9mm-luger.html"
    ],
    "10mm": [
+    "https://www.nosler.com/products/ammunition/cartridge/10mm-auto.html",
     "https://www.nosler.com/products/ammunition/cartridge/10mm-auto.html"
    ]
   },
   "old-arms-of-idaho": {
    "5.56 NATO": [
+    "https://oldarmsofidaho.com/?post_type=product&s=5.56+NATO",
     "https://oldarmsofidaho.com/?post_type=product&s=5.56+NATO"
    ],
    ".223 Rem": [
+    "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/rifle-ammunition/223-5-56mm-ammunition/",
     "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/rifle-ammunition/223-5-56mm-ammunition/"
    ],
    ".308 Win": [
+    "https://oldarmsofidaho.com/product-category/24-hour-gun-show/supplies-reloading/reloading-dies/rifle-reloading-dies/308-dies/",
     "https://oldarmsofidaho.com/product-category/24-hour-gun-show/supplies-reloading/reloading-dies/rifle-reloading-dies/308-dies/"
    ],
    ".300 BLK": [
+    "https://oldarmsofidaho.com/?post_type=product&s=300+blackout",
     "https://oldarmsofidaho.com/?post_type=product&s=300+blackout"
    ],
    ".357 Mag": [
+    "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/handgun-ammunition/357-magnum-ammunition/",
     "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/handgun-ammunition/357-magnum-ammunition/"
    ],
    ".40 S&W": [
+    "https://oldarmsofidaho.com/?post_type=product&s=.40+S%26W",
     "https://oldarmsofidaho.com/?post_type=product&s=.40+S%26W"
    ],
    "20ga": [
+    "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/shotgun-ammunition/20-gauge-ammunition/",
     "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/shotgun-ammunition/20-gauge-ammunition/"
    ],
    ".44 Mag": [
+    "https://oldarmsofidaho.com/product-category/24-hour-gun-show/supplies-reloading/reloading-dies/handgun-reloading-dies/44-remington-magnum-dies/",
     "https://oldarmsofidaho.com/product-category/24-hour-gun-show/supplies-reloading/reloading-dies/handgun-reloading-dies/44-remington-magnum-dies/"
    ],
    ".17 HMR": [
     "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/rifle-ammunition/17-hmr-ammunition/"
    ],
    ".243 Win": [
+    "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/rifle-ammunition/243-winchester-ammunition/",
     "https://oldarmsofidaho.com/product-category/24-hour-gun-show/ammunition/rifle-ammunition/243-winchester-ammunition/"
    ],
    ".357 SIG": [
+    "https://oldarmsofidaho.com/?post_type=product&s=357+sig",
     "https://oldarmsofidaho.com/?post_type=product&s=357+sig"
    ]
   },
   "webbs-sporting-goods": {
    "9mm": [
+    "https://webbssportinggoods.com/sig-sauer-p365-xmacro-w-safety-tac-pro-package-9mm/",
     "https://webbssportinggoods.com/sig-sauer-p365-xmacro-w-safety-tac-pro-package-9mm/"
    ],
    "12ga": [
+    "https://webbssportinggoods.com/winchester-super-x-xpert-high-velocity-steel-waterfowl-12-ga-3-5-1-3-8-oz-case-of-250-shells/",
     "https://webbssportinggoods.com/winchester-super-x-xpert-high-velocity-steel-waterfowl-12-ga-3-5-1-3-8-oz-case-of-250-shells/"
    ]
   },
   "kittery-trading-post": {
    "9mm": [
-    "https://www.kitterytradingpost.com/hornady-backcountry-defense-9mm-luger-p-138-grain-dgh-handgun-ammo-25/"
+    "https://www.kitterytradingpost.com/hornady-backcountry-defense-9mm-luger-p-138-grain-dgh-handgun-ammo-25/",
+    "https://www.kitterytradingpost.com/staccato-9mm-136-grain-otm-handgun-ammo-50/"
    ],
    ".22 LR": [
     "https://www.kitterytradingpost.com/cci-blazer-22-lr-high-velocity-40-grain-lrn-ammo-50/"
    ],
    ".380 ACP": [
+    "https://www.kitterytradingpost.com/sig-sauer-p365-380-auto-12-round-pistol-magazine/",
     "https://www.kitterytradingpost.com/sig-sauer-p365-380-auto-12-round-pistol-magazine/"
    ],
    ".357 Mag": [
     "https://www.kitterytradingpost.com/winchester-big-bore-357-magnum-158-grain-jhp-handgun-ammo-20/"
    ],
    "20ga": [
+    "https://www.kitterytradingpost.com/federal-premium-high-all-over-20-ga-2-75-7-8-oz-7-5-shotshell-ammo-25/",
     "https://www.kitterytradingpost.com/federal-premium-high-all-over-20-ga-2-75-7-8-oz-7-5-shotshell-ammo-25/"
    ],
    ".17 HMR": [
+    "https://www.kitterytradingpost.com/cci-small-game-17-hmr-20-grain-fmj-ammo-50/",
     "https://www.kitterytradingpost.com/cci-small-game-17-hmr-20-grain-fmj-ammo-50/"
    ]
   },
@@ -3588,84 +4653,111 @@
     "https://www.gibsonssports.com/search?q=5.56+NATO"
    ],
    ".22 LR": [
+    "https://www.gibsonssports.com/search?q=.22+LR",
     "https://www.gibsonssports.com/search?q=.22+LR"
    ],
    "12ga": [
+    "https://www.gibsonssports.com/search?q=12ga",
     "https://www.gibsonssports.com/search?q=12ga"
    ],
    ".300 BLK": [
+    "https://www.gibsonssports.com/search?q=.300+BLK",
     "https://www.gibsonssports.com/search?q=.300+BLK"
    ],
    ".30-06": [
+    "https://www.gibsonssports.com/brands/30-06-outdoors",
     "https://www.gibsonssports.com/brands/30-06-outdoors"
    ],
    "20ga": [
+    "https://www.gibsonssports.com/search?q=20ga",
     "https://www.gibsonssports.com/search?q=20ga"
    ],
    "7.62x54R": [
+    "https://www.gibsonssports.com/search?q=7.62x54R",
     "https://www.gibsonssports.com/search?q=7.62x54R"
    ],
    ".22 WMR": [
+    "https://www.gibsonssports.com/search?q=.22+WMR",
     "https://www.gibsonssports.com/search?q=.22+WMR"
    ],
    ".17 HMR": [
+    "https://www.gibsonssports.com/search?q=.17+HMR",
     "https://www.gibsonssports.com/search?q=.17+HMR"
    ],
    ".32 ACP": [
+    "https://www.gibsonssports.com/search?q=.32+ACP",
     "https://www.gibsonssports.com/search?q=.32+ACP"
    ],
    ".300 Win Mag": [
+    "https://www.gibsonssports.com/search?q=.300+Win+Mag",
     "https://www.gibsonssports.com/search?q=.300+Win+Mag"
    ],
    "6.5 Grendel": [
+    "https://www.gibsonssports.com/search?q=6.5+Grendel",
     "https://www.gibsonssports.com/search?q=6.5+Grendel"
    ],
    "8mm Mauser": [
+    "https://www.gibsonssports.com/search?q=8mm+Mauser",
     "https://www.gibsonssports.com/search?q=8mm+Mauser"
    ],
    "6.5 PRC": [
+    "https://www.gibsonssports.com/search?q=6.5+PRC",
     "https://www.gibsonssports.com/search?q=6.5+PRC"
    ],
    ".30-30 Win": [
+    "https://www.gibsonssports.com/search?q=.30-30+Win",
     "https://www.gibsonssports.com/search?q=.30-30+Win"
    ],
    "6mm ARC": [
+    "https://www.gibsonssports.com/search?q=6mm+ARC",
     "https://www.gibsonssports.com/search?q=6mm+ARC"
    ],
    "7mm PRC": [
+    "https://www.gibsonssports.com/search?q=7mm+PRC",
     "https://www.gibsonssports.com/search?q=7mm+PRC"
    ],
    ".50 BMG": [
+    "https://www.gibsonssports.com/search?q=.50+BMG",
     "https://www.gibsonssports.com/search?q=.50+BMG"
    ],
    "7.62x51": [
+    "https://www.gibsonssports.com/search?q=7.62x51",
     "https://www.gibsonssports.com/search?q=7.62x51"
    ],
    ".270 Win": [
+    "https://www.gibsonssports.com/search?q=.270+Win",
     "https://www.gibsonssports.com/search?q=.270+Win"
    ],
    ".300 PRC": [
+    "https://www.gibsonssports.com/search?q=.300+PRC",
     "https://www.gibsonssports.com/search?q=.300+PRC"
    ],
    "7mm-08": [
+    "https://www.gibsonssports.com/search?q=7mm-08",
     "https://www.gibsonssports.com/search?q=7mm-08"
    ],
    ".22-250": [
+    "https://www.gibsonssports.com/search?q=.22-250",
     "https://www.gibsonssports.com/search?q=.22-250"
    ],
    "6mm Creedmoor": [
+    "https://www.gibsonssports.com/search?q=6mm+Creedmoor",
     "https://www.gibsonssports.com/search?q=6mm+Creedmoor"
    ],
    ".30 Carbine": [
+    "https://www.gibsonssports.com/search?q=.30+Carbine",
     "https://www.gibsonssports.com/search?q=.30+Carbine"
    ],
    ".410 bore": [
-    "https://www.gibsonssports.com/search?q=410+bore"
+    "https://www.gibsonssports.com/search?q=410+bore",
+    "https://www.gibsonssports.com/search?q=.410+bore"
    ],
    "28ga": [
+    "https://www.gibsonssports.com/search?q=28ga",
     "https://www.gibsonssports.com/search?q=28ga"
    ],
    "16ga": [
+    "https://www.gibsonssports.com/search?q=16ga",
     "https://www.gibsonssports.com/search?q=16ga"
    ]
   }

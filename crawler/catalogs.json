@@ -39,8 +39,7 @@
  "sportsmans-outdoor-superstore": {
   "kind": "sweep",
   "urls": [
-   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/handgun-ammunition",
-   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/rifle-ammunition"
+   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/handgun-ammunition"
   ]
  },
  "shadowsmith-ammo": {
@@ -102,7 +101,7 @@
   "kind": "sweep",
   "urls": [
    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1",
-   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2"
+   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=105_147"
   ]
  },
  "sportsman-fulfillment": {
@@ -151,8 +150,8 @@
  "gunmag-warehouse": {
   "kind": "sweep",
   "urls": [
-   "https://gunmagwarehouse.com/sellier-bellot-rifle-7-62x39mm-ammo-124gr-fmj-20-rounds.html",
    "https://gunmagwarehouse.com/ppu-rifle-line-30-30-winchester-ammo-150gr-flat-soft-point-20-rounds.html",
+   "https://gunmagwarehouse.com/sellier-bellot-rifle-7-62x39mm-ammo-124gr-fmj-20-rounds.html",
    "https://gunmagwarehouse.com/federal-syntech-action-pistol-40-s-w-ammo-205gr-tsj-50-rounds.html",
    "https://gunmagwarehouse.com/hornady-handgun-hunter-40-s-w-ammo-135gr-monoflex-20-rounds.html"
   ]
@@ -238,18 +237,19 @@
   ]
  },
  "bulk-munitions": {
-  "kind": "sweep",
-  "urls": [
-   "https://bulkmunitions.com/rifle/"
-  ]
+  "kind": "woo",
+  "base": "https://bulkmunitions.com"
  },
  "true-shot": {
   "kind": "shopify",
   "base": "https://trueshotammo.com"
  },
  "steinel-ammunition-co": {
-  "kind": "woo",
-  "base": "https://steinelammo.com"
+  "kind": "sweep",
+  "urls": [
+   "https://steinelammo.com/product-category/rifle-ammo/",
+   "https://steinelammo.com/product-category/handgun-ammo/"
+  ]
  },
  "wildhorse-ammunition": {
   "kind": "woo",
@@ -319,7 +319,8 @@
  "sportsmans-warehouse": {
   "kind": "sweep",
   "urls": [
-   "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/handgun-ammo-hunting-shooting-sports/c/cat100130"
+   "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/handgun-ammo-hunting-shooting-sports/c/cat100130",
+   "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/rifle-ammo-hunting-shooting-sports/c/cat100114"
   ]
  },
  "ammunition-planet": {
@@ -609,10 +610,6 @@
   "urls": [
    "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle"
   ]
- },
- "white-birch-armory": {
-  "kind": "woo",
-  "base": "https://www.wbarmory.com"
  },
  "collector-rifle-ammo": {
   "kind": "sweep",
