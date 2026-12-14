@@ -4,9 +4,9 @@
    "name": "Ammo Hero",
    "status": "ok",
    "note": "Reads the full product list (shopify), first 10,000 products only.",
-   "calibers": 39,
+   "calibers": 38,
    "fails": 0,
-   "at": "2026-12-07T09:56:19.488Z"
+   "at": "2026-12-14T10:39:37.758Z"
   },
   "ammo-steals": {
    "name": "Ammo Steals",
@@ -20,9 +20,9 @@
    "name": "Ammo ASAP",
    "status": "ok",
    "note": "Reads the full product list (shopify), first 10,000 products only.",
-   "calibers": 39,
+   "calibers": 38,
    "fails": 0,
-   "at": "2026-12-07T09:56:00.016Z"
+   "at": "2026-12-14T10:39:30.589Z"
   },
   "ammoboard": {
    "name": "Ammoboard",
@@ -38,7 +38,7 @@
    "note": "Reads the full product list (shopify), first 10,000 products only.",
    "calibers": 60,
    "fails": 0,
-   "at": "2026-12-07T09:55:39.971Z"
+   "at": "2026-12-14T10:39:43.367Z"
   },
   "able-ammo": {
    "name": "Able Ammo",
@@ -46,15 +46,15 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 44,
    "fails": 0,
-   "at": "2026-12-07T09:58:27.653Z"
+   "at": "2026-12-14T10:42:39.468Z"
   },
   "aim-surplus": {
    "name": "Aim Surplus",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:56:59.436Z"
+   "fails": 4,
+   "at": "2026-12-14T10:40:19.313Z"
   },
   "american-marksman": {
    "name": "American Marksman",
@@ -62,7 +62,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 14,
    "fails": 0,
-   "at": "2026-12-07T09:58:38.235Z"
+   "at": "2026-12-14T10:43:46.846Z"
   },
   "300-blackout-club": {
    "name": "300 Blackout Club",
@@ -70,23 +70,23 @@
    "note": "Found a page for each of 6 calibers.",
    "calibers": 6,
    "fails": 0,
-   "at": "2026-12-07T09:58:21.175Z"
+   "at": "2026-12-14T10:42:58.721Z"
   },
   "ae-ammo": {
    "name": "AE Ammo",
    "status": "ok",
-   "note": "Reads 2 ammo listing pages, page by page.",
-   "calibers": 33,
+   "note": "Reads 1 ammo listing page, page by page.",
+   "calibers": 26,
    "fails": 0,
-   "at": "2026-12-07T09:59:04.582Z"
+   "at": "2026-12-14T10:43:56.436Z"
   },
   "ammo-supply-warehouse": {
    "name": "Ammo Supply Warehouse",
    "status": "ok",
    "note": "Reads 2 ammo listing pages, page by page.",
-   "calibers": 56,
+   "calibers": 52,
    "fails": 0,
-   "at": "2026-12-07T10:02:38.065Z"
+   "at": "2026-12-14T10:45:29.368Z"
   },
   "bangitammo": {
    "name": "BangItAmmo",
@@ -98,11 +98,11 @@
   },
   "angelfire-ammunition": {
    "name": "AngelFire Ammunition",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:57:37.346Z"
+   "fails": 4,
+   "at": "2026-12-14T10:40:23.715Z"
   },
   "alexander-arms": {
    "name": "Alexander Arms",
@@ -110,7 +110,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 3,
    "fails": 0,
-   "at": "2026-12-07T09:55:55.627Z"
+   "at": "2026-12-14T10:39:39.352Z"
   },
   "black-butterfly": {
    "name": "Black Butterfly",
@@ -118,15 +118,15 @@
    "note": "Found a page for each of 5 calibers.",
    "calibers": 5,
    "fails": 0,
-   "at": "2026-12-07T10:04:24.304Z"
+   "at": "2026-12-14T10:49:51.646Z"
   },
   "black-basin": {
    "name": "Black Basin",
    "status": "ok",
    "note": "Reads the full product list (shopify), first 10,000 products only.",
-   "calibers": 39,
+   "calibers": 38,
    "fails": 0,
-   "at": "2026-12-07T09:56:52.354Z"
+   "at": "2026-12-14T10:41:05.338Z"
   },
   "brownells": {
    "name": "Brownells",
@@ -142,15 +142,15 @@
    "note": "Reads the full product list (shopify).",
    "calibers": 12,
    "fails": 0,
-   "at": "2026-12-07T09:56:24.672Z"
+   "at": "2026-12-14T10:40:38.797Z"
   },
   "beebe-family-arms": {
    "name": "BeeBe Family Arms",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:58:53.062Z"
+   "fails": 4,
+   "at": "2026-12-14T10:40:37.673Z"
   },
   "castle-arms": {
    "name": "Castle Arms",
@@ -166,7 +166,7 @@
    "note": "Reads 4 ammo listing pages, page by page.",
    "calibers": 29,
    "fails": 0,
-   "at": "2026-12-07T09:57:51.059Z"
+   "at": "2026-12-14T10:42:10.402Z"
   },
   "choice-ammunition": {
    "name": "Choice Ammunition",
@@ -178,11 +178,11 @@
   },
   "civilian-marksmanship-program": {
    "name": "Civilian Marksmanship Program",
-   "status": "unreachable",
-   "note": "The site took longer than 15 seconds to respond.",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:56:38.551Z"
+   "fails": 4,
+   "at": "2026-12-14T10:39:37.758Z"
   },
   "clt-ammo": {
    "name": "CLT Ammo",
@@ -196,9 +196,9 @@
    "name": "Centerfire Systems",
    "status": "ok",
    "note": "Reads the full product list (shopify), first 10,000 products only.",
-   "calibers": 60,
+   "calibers": 61,
    "fails": 0,
-   "at": "2026-12-07T09:56:31.357Z"
+   "at": "2026-12-14T10:40:19.313Z"
   },
   "atlanta-arms": {
    "name": "Atlanta Arms",
@@ -206,23 +206,23 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 11,
    "fails": 0,
-   "at": "2026-12-07T09:59:24.130Z"
+   "at": "2026-12-14T10:43:52.716Z"
   },
   "buds-gun-shop": {
    "name": "Buds Gun Shop",
    "status": "ok",
-   "note": "Reads 2 ammo listing pages, page by page.",
-   "calibers": 52,
+   "note": "Reads 3 ammo listing pages, page by page.",
+   "calibers": 53,
    "fails": 0,
-   "at": "2026-12-07T09:59:24.995Z"
+   "at": "2026-12-14T10:43:20.577Z"
   },
   "armed-in-michigan": {
    "name": "Armed In Michigan",
    "status": "ok",
    "note": "Reads the full product list (woo), first 10,000 products only.",
-   "calibers": 48,
+   "calibers": 49,
    "fails": 0,
-   "at": "2026-12-07T09:59:30.994Z"
+   "at": "2026-12-14T10:43:17.709Z"
   },
   "dodd-s-sporting-goods": {
    "name": "Dodd's Sporting Goods",
@@ -236,17 +236,17 @@
    "name": "Defender Ammunition",
    "status": "ok",
    "note": "Reads the full product list (shopify).",
-   "calibers": 43,
+   "calibers": 46,
    "fails": 0,
-   "at": "2026-12-07T09:56:44.288Z"
+   "at": "2026-12-14T10:40:15.984Z"
   },
   "doubletap-ammunition": {
    "name": "DoubleTap Ammunition",
    "status": "ok",
    "note": "Reads the full product list (shopify).",
-   "calibers": 28,
+   "calibers": 29,
    "fails": 0,
-   "at": "2026-12-07T09:56:12.461Z"
+   "at": "2026-12-14T10:39:46.544Z"
   },
   "extreme-reloading": {
    "name": "Extreme Reloading",
@@ -270,23 +270,23 @@
    "note": "HTTP 403",
    "calibers": 31,
    "fails": 0,
-   "at": "2026-12-07T09:59:59.789Z"
+   "at": "2026-12-14T10:42:59.477Z"
   },
   "creedmoor-sports": {
    "name": "Creedmoor Sports",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:59:19.378Z"
+   "fails": 4,
+   "at": "2026-12-14T10:41:23.896Z"
   },
   "dance-s-sporting-goods": {
    "name": "Dance's Sporting Goods",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:59:28.270Z"
+   "fails": 4,
+   "at": "2026-12-14T10:43:51.652Z"
   },
   "good-shooting": {
    "name": "Good Shooting",
@@ -306,19 +306,19 @@
   },
   "buffalo-bore-ammunition": {
    "name": "Buffalo Bore Ammunition",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:00:06.555Z"
+   "fails": 4,
+   "at": "2026-12-14T10:41:54.731Z"
   },
   "ar15-discounts": {
    "name": "AR15 Discounts",
    "status": "ok",
    "note": "Reads the full product list (woo), first 10,000 products only.",
-   "calibers": 58,
+   "calibers": 57,
    "fails": 0,
-   "at": "2026-12-07T10:03:00.253Z"
+   "at": "2026-12-14T10:44:16.050Z"
   },
   "gunbuyer-com": {
    "name": "gunbuyer.com",
@@ -334,7 +334,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 32,
    "fails": 0,
-   "at": "2026-12-07T09:59:32.102Z"
+   "at": "2026-12-14T10:42:51.585Z"
   },
   "firearms-depot": {
    "name": "Firearms Depot",
@@ -342,15 +342,15 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 30,
    "fails": 0,
-   "at": "2026-12-07T09:58:56.255Z"
+   "at": "2026-12-14T10:42:08.699Z"
   },
   "flip-ammo": {
    "name": "Flip Ammo",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:58:32.033Z"
+   "fails": 4,
+   "at": "2026-12-14T10:41:21.725Z"
   },
   "killough-shooting-sports": {
    "name": "Killough Shooting Sports",
@@ -358,7 +358,7 @@
    "note": "Reads the full product list (shopify).",
    "calibers": 6,
    "fails": 0,
-   "at": "2026-12-07T09:56:41.132Z"
+   "at": "2026-12-14T10:40:13.124Z"
   },
   "liberty-tree-collectors": {
    "name": "Liberty Tree Collectors",
@@ -374,7 +374,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 47,
    "fails": 0,
-   "at": "2026-12-07T09:57:09.090Z"
+   "at": "2026-12-14T10:40:56.967Z"
   },
   "georgia-arms": {
    "name": "Georgia Arms",
@@ -382,7 +382,7 @@
    "note": "Found a page for each of 10 calibers.",
    "calibers": 10,
    "fails": 0,
-   "at": "2026-12-07T09:59:59.284Z"
+   "at": "2026-12-14T10:43:50.629Z"
   },
   "mass-ammo": {
    "name": "Mass Ammo",
@@ -398,15 +398,15 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 51,
    "fails": 0,
-   "at": "2026-12-07T10:03:48.995Z"
+   "at": "2026-12-14T10:46:42.400Z"
   },
   "max-arms": {
    "name": "Max Arms",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 7,
+   "calibers": 6,
    "fails": 0,
-   "at": "2026-12-07T09:56:27.686Z"
+   "at": "2026-12-14T10:39:40.462Z"
   },
   "midwest-gunworks": {
    "name": "Midwest Gunworks",
@@ -422,15 +422,15 @@
    "note": "Reads the full product list (woo), first 10,000 products only.",
    "calibers": 44,
    "fails": 0,
-   "at": "2026-12-07T09:57:26.196Z"
+   "at": "2026-12-14T10:40:28.374Z"
   },
   "lg-outdoors": {
    "name": "LG Outdoors",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:58:40.067Z"
+   "fails": 4,
+   "at": "2026-12-14T10:41:50.262Z"
   },
   "mountain-city-supply": {
    "name": "Mountain City Supply",
@@ -444,9 +444,9 @@
    "name": "Norma Shooting",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 24,
+   "calibers": 23,
    "fails": 0,
-   "at": "2026-12-07T09:57:23.038Z"
+   "at": "2026-12-14T10:41:18.796Z"
   },
   "omusha-firearms": {
    "name": "Omusha Firearms",
@@ -462,7 +462,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 45,
    "fails": 0,
-   "at": "2026-12-07T10:01:50.963Z"
+   "at": "2026-12-14T10:44:17.571Z"
   },
   "peak-performance-ammunition": {
    "name": "Peak Performance Ammunition",
@@ -484,17 +484,17 @@
    "name": "Madison Guns",
    "status": "ok",
    "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 17,
+   "calibers": 19,
    "fails": 0,
-   "at": "2026-12-07T10:00:28.390Z"
+   "at": "2026-12-14T10:45:42.753Z"
   },
   "maryland-munitions": {
    "name": "Maryland Munitions",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:57:59.287Z"
+   "fails": 4,
+   "at": "2026-12-14T10:40:26.512Z"
   },
   "powder-valley": {
    "name": "Powder Valley",
@@ -502,7 +502,7 @@
    "note": "Reads the full product list (shopify), first 10,000 products only.",
    "calibers": 60,
    "fails": 0,
-   "at": "2026-12-07T09:57:47.780Z"
+   "at": "2026-12-14T10:41:43.685Z"
   },
   "precision-one-ammunition": {
    "name": "Precision One Ammunition",
@@ -514,11 +514,11 @@
   },
   "military-shooters": {
    "name": "Military Shooters",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:59:13.690Z"
+   "fails": 4,
+   "at": "2026-12-14T10:43:20.700Z"
   },
   "prime-ammunition": {
    "name": "Prime Ammunition",
@@ -534,7 +534,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 28,
    "fails": 0,
-   "at": "2026-12-07T10:00:16.237Z"
+   "at": "2026-12-14T10:44:26.684Z"
   },
   "collector-rifle-ammo": {
    "name": "Collector Rifle & Ammo",
@@ -542,15 +542,15 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 23,
    "fails": 0,
-   "at": "2026-12-07T10:05:01.482Z"
+   "at": "2026-12-14T10:50:19.574Z"
   },
   "outdoor-limited": {
    "name": "Outdoor Limited",
    "status": "ok",
-   "note": "Found a page for each of 5 calibers.",
-   "calibers": 5,
+   "note": "Reads 1 ammo listing page, page by page.",
+   "calibers": 44,
    "fails": 0,
-   "at": "2026-12-07T10:00:05.991Z"
+   "at": "2026-12-14T10:44:36.523Z"
   },
   "precision-delta": {
    "name": "Precision Delta",
@@ -558,7 +558,7 @@
    "note": "Found a page for each of 5 calibers.",
    "calibers": 5,
    "fails": 0,
-   "at": "2026-12-07T09:58:58.236Z"
+   "at": "2026-12-14T10:43:20.731Z"
   },
   "precision-firearms": {
    "name": "Precision Firearms",
@@ -582,15 +582,15 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 40,
    "fails": 0,
-   "at": "2026-12-07T10:00:54.064Z"
+   "at": "2026-12-14T10:45:10.652Z"
   },
   "prepper-gun-shop": {
    "name": "Prepper Gun Shop",
    "status": "ok",
    "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 43,
+   "calibers": 44,
    "fails": 0,
-   "at": "2026-12-07T09:59:35.195Z"
+   "at": "2026-12-14T10:42:19.499Z"
   },
   "shooters-pro-shop": {
    "name": "Shooters Pro Shop",
@@ -602,27 +602,27 @@
   },
   "kosher-surplus": {
    "name": "Kosher Surplus",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:06:41.098Z"
+   "fails": 4,
+   "at": "2026-12-14T10:44:56.905Z"
   },
   "rogers-sporting-goods": {
    "name": "Rogers Sporting Goods",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:01:02.869Z"
+   "fails": 4,
+   "at": "2026-12-14T10:41:54.935Z"
   },
   "selway-armory": {
    "name": "Selway Armory",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:08:59.003Z"
+   "fails": 4,
+   "at": "2026-12-14T10:44:26.684Z"
   },
   "southern-munitions": {
    "name": "Southern Munitions",
@@ -638,7 +638,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 50,
    "fails": 0,
-   "at": "2026-12-07T10:00:52.857Z"
+   "at": "2026-12-14T10:44:48.273Z"
   },
   "stillwood-ammo": {
    "name": "Stillwood Ammo",
@@ -654,23 +654,23 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 50,
    "fails": 0,
-   "at": "2026-12-07T10:01:50.638Z"
+   "at": "2026-12-14T10:43:42.510Z"
   },
   "swfa-outdoors": {
    "name": "SWFA Outdoors",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:06:35.958Z"
+   "fails": 4,
+   "at": "2026-12-14T10:43:52.716Z"
   },
   "simpson-limited": {
    "name": "Simpson Limited",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:59:31.200Z"
+   "fails": 4,
+   "at": "2026-12-14T10:42:10.402Z"
   },
   "steinel-ammunition-co": {
    "name": "Steinel Ammunition Co",
@@ -678,23 +678,23 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 26,
    "fails": 0,
-   "at": "2026-12-07T10:03:47.016Z"
+   "at": "2026-12-14T10:47:42.515Z"
   },
   "shop-tactical-com": {
    "name": "Shop.tactical.com",
-   "status": "blocked",
-   "note": "HTTP 403",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:00:16.716Z"
+   "fails": 4,
+   "at": "2026-12-14T10:43:06.732Z"
   },
   "targetsportsusa": {
    "name": "TargetSportsUSA",
    "status": "ok",
    "note": "Reads the full product list (shopify).",
-   "calibers": 53,
+   "calibers": 54,
    "fails": 0,
-   "at": "2026-12-07T09:58:29.605Z"
+   "at": "2026-12-14T10:42:16.408Z"
   },
   "sniper-central": {
    "name": "Sniper Central",
@@ -702,7 +702,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 10,
    "fails": 0,
-   "at": "2026-12-07T09:58:12.299Z"
+   "at": "2026-12-14T10:41:59.962Z"
   },
   "red-river-reloading": {
    "name": "Red River Reloading",
@@ -726,15 +726,15 @@
    "note": "Reads the full product list (shopify).",
    "calibers": 54,
    "fails": 0,
-   "at": "2026-12-07T09:58:39.364Z"
+   "at": "2026-12-14T10:41:57.025Z"
   },
   "surplusammo-com": {
    "name": "surplusammo.com",
    "status": "ok",
-   "note": "Reads 2 ammo listing pages, page by page.",
+   "note": "Reads 3 ammo listing pages, page by page.",
    "calibers": 45,
    "fails": 0,
-   "at": "2026-12-07T10:01:12.876Z"
+   "at": "2026-12-14T10:43:27.349Z"
   },
   "vitalis-precision": {
    "name": "Vitalis Precision",
@@ -748,9 +748,9 @@
    "name": "Velocity Ammunition Sales",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 41,
+   "calibers": 38,
    "fails": 0,
-   "at": "2026-12-07T10:01:19.002Z"
+   "at": "2026-12-14T10:45:17.611Z"
   },
   "underwood-ammo": {
    "name": "Underwood Ammo",
@@ -758,15 +758,15 @@
    "note": "Reads 3 ammo listing pages, page by page.",
    "calibers": 26,
    "fails": 0,
-   "at": "2026-12-07T10:01:53.879Z"
+   "at": "2026-12-14T10:45:13.306Z"
   },
   "weaponspro": {
    "name": "Weaponspro",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:00:16.888Z"
+   "fails": 4,
+   "at": "2026-12-14T10:43:06.732Z"
   },
   "top-gun-supply": {
    "name": "Top Gun Supply",
@@ -774,15 +774,15 @@
    "note": "Found a page for each of 12 calibers.",
    "calibers": 12,
    "fails": 0,
-   "at": "2026-12-07T10:02:18.590Z"
+   "at": "2026-12-14T10:44:05.684Z"
   },
   "tnt-munitions": {
    "name": "TNT Munitions",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:02:13.021Z"
+   "fails": 4,
+   "at": "2026-12-14T10:43:46.846Z"
   },
   "we-kick-brass": {
    "name": "We Kick Brass",
@@ -790,7 +790,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 50,
    "fails": 0,
-   "at": "2026-12-07T10:00:57.612Z"
+   "at": "2026-12-14T10:45:18.528Z"
   },
   "zincpoint": {
    "name": "zincpoint",
@@ -804,73 +804,73 @@
    "name": "Reeds Family Outdoor Outfitters",
    "status": "blocked",
    "note": "This site blocked automated access (HTTP 401). It may not allow price checks, so it can’t be compared automatically. This app doesn’t try to get around bot protection.",
-   "calibers": 36,
+   "calibers": 37,
    "fails": 0,
-   "at": "2026-12-07T10:00:58.568Z"
+   "at": "2026-12-14T10:46:23.586Z"
   },
   "ventura-munitions": {
    "name": "Ventura Munitions",
    "status": "ok",
-   "note": "Found a page for each of 38 calibers.",
-   "calibers": 38,
+   "note": "Found a page for each of 41 calibers.",
+   "calibers": 41,
    "fails": 0,
-   "at": "2026-12-07T10:03:02.290Z"
+   "at": "2026-12-14T10:46:32.583Z"
   },
   "west-coast-armory": {
    "name": "West Coast Armory",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T09:59:59.057Z"
+   "fails": 4,
+   "at": "2026-12-14T10:43:51.652Z"
   },
   "wholesale-hunter": {
    "name": "Wholesale Hunter",
-   "status": "ok",
-   "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 37,
+   "status": "blocked",
+   "note": "This site blocked automated access (HTTP 503). It may not allow price checks, so it can’t be compared automatically. This app doesn’t try to get around bot protection.",
+   "calibers": 34,
    "fails": 0,
-   "at": "2026-12-07T10:01:55.991Z"
+   "at": "2026-12-14T10:45:37.033Z"
   },
   "tombstone-tactical": {
    "name": "Tombstone Tactical",
-   "status": "ok",
-   "note": "",
+   "status": "retired",
+   "note": "Paused after repeated failures; re-tried every 4th week.",
    "calibers": 0,
-   "fails": 3,
-   "at": "2026-12-07T10:03:12.690Z"
+   "fails": 4,
+   "at": "2026-12-14T10:44:37.681Z"
   },
   "wildhorse-ammunition": {
    "name": "Wildhorse Ammunition",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 28,
+   "calibers": 31,
    "fails": 0,
-   "at": "2026-12-07T09:58:55.505Z"
+   "at": "2026-12-14T10:42:15.932Z"
   },
   "white-birch-armory": {
    "name": "White Birch Armory",
    "status": "ok",
-   "note": "Found a page for each of 46 calibers.",
+   "note": "Reads the full product list (woo), first 10,000 products only.",
    "calibers": 46,
    "fails": 0,
-   "at": "2026-12-07T10:21:51.013Z"
+   "at": "2026-12-14T10:47:34.249Z"
   },
   "lucky-gunner": {
    "name": "Lucky Gunner",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:06.170Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.667Z"
   },
   "american-reloading": {
    "name": "American Reloading",
    "status": "ok",
    "note": "Reads the full product list (shopify).",
-   "calibers": 48,
+   "calibers": 49,
    "fails": 0,
-   "at": "2026-12-07T09:54:16.450Z"
+   "at": "2026-12-14T10:39:10.233Z"
   },
   "graf-and-sons": {
    "name": "Graf & Sons",
@@ -878,63 +878,63 @@
    "note": "Reads the full product list (shopify), first 10,000 products only.",
    "calibers": 66,
    "fails": 0,
-   "at": "2026-12-07T09:54:32.252Z"
+   "at": "2026-12-14T10:39:26.820Z"
   },
   "sentry-ammo": {
    "name": "Sentry Ammo",
    "status": "ok",
    "note": "Reads the full product list (shopify), first 10,000 products only.",
-   "calibers": 39,
+   "calibers": 38,
    "fails": 0,
-   "at": "2026-12-07T09:54:32.298Z"
+   "at": "2026-12-14T10:39:27.315Z"
   },
   "midwayusa": {
    "name": "MidwayUSA",
    "status": "blocked",
    "note": "This site blocked automated access (HTTP 403). It may not allow price checks, so it can’t be compared automatically. This app doesn’t try to get around bot protection.",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:11.026Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:04.900Z"
   },
   "rooftop-defense": {
    "name": "Rooftop Defense",
-   "status": "ok",
-   "note": "Reads the full product list (woo).",
-   "calibers": 9,
-   "fails": 0,
-   "at": "2026-12-07T09:54:48.191Z"
+   "status": "blocked",
+   "note": "HTTP 403",
+   "calibers": 0,
+   "fails": 1,
+   "at": "2026-12-14T10:39:02.152Z"
   },
   "dons-weaponry": {
    "name": "Don's Weaponry",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:08.093Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:01.748Z"
   },
   "hop-munitions": {
    "name": "HOP Munitions",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 24,
+   "calibers": 23,
    "fails": 0,
-   "at": "2026-12-07T09:54:10.016Z"
+   "at": "2026-12-14T10:39:04.285Z"
   },
   "shooting-surplus": {
    "name": "Shooting Surplus",
    "status": "ok",
    "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 46,
+   "calibers": 47,
    "fails": 0,
-   "at": "2026-12-07T09:55:37.008Z"
+   "at": "2026-12-14T10:40:23.863Z"
   },
   "old-south-ammo": {
    "name": "Old South Ammo",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 12,
+   "calibers": 14,
    "fails": 0,
-   "at": "2026-12-07T09:54:21.964Z"
+   "at": "2026-12-14T10:39:17.012Z"
   },
   "dahlonega-armory": {
    "name": "Dahlonega Armory",
@@ -942,23 +942,23 @@
    "note": "Found a page for each of 29 calibers.",
    "calibers": 29,
    "fails": 0,
-   "at": "2026-12-07T09:55:48.200Z"
+   "at": "2026-12-14T10:40:37.672Z"
   },
   "bulkammo": {
    "name": "BulkAmmo.com",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:11.562Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.670Z"
   },
   "ammoman": {
    "name": "Ammo Man",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:12.075Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.693Z"
   },
   "free-shipping-ammo": {
    "name": "Free Shipping Ammo",
@@ -966,7 +966,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 31,
    "fails": 0,
-   "at": "2026-12-07T09:56:18.271Z"
+   "at": "2026-12-14T10:41:17.807Z"
   },
   "tela-impex": {
    "name": "Tela Impex",
@@ -974,31 +974,31 @@
    "note": "Found a page for each of 1 calibers.",
    "calibers": 1,
    "fails": 0,
-   "at": "2026-12-07T09:55:34.563Z"
+   "at": "2026-12-14T10:40:14.037Z"
   },
   "chesapeake-gunslingers": {
    "name": "Chesapeake Gunslingers",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:22.694Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:01.674Z"
   },
   "d4-guns": {
    "name": "D4 Guns",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:56:39.954Z"
+   "fails": 3,
+   "at": "2026-12-14T10:41:54.935Z"
   },
   "sportsmans-outdoor-superstore": {
    "name": "Sportsman's Outdoor Superstore",
    "status": "ok",
-   "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 30,
+   "note": "Reads 2 ammo listing pages, page by page.",
+   "calibers": 49,
    "fails": 0,
-   "at": "2026-12-07T10:09:08.598Z"
+   "at": "2026-12-14T10:51:38.444Z"
   },
   "shadowsmith-ammo": {
    "name": "Shadowsmith Ammo",
@@ -1006,15 +1006,15 @@
    "note": "Reads the full product list (woo), first 10,000 products only.",
    "calibers": 49,
    "fails": 0,
-   "at": "2026-12-07T09:56:12.812Z"
+   "at": "2026-12-14T10:40:52.356Z"
   },
   "classic-firearms": {
    "name": "Classic Firearms",
    "status": "ok",
    "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 47,
+   "calibers": 48,
    "fails": 0,
-   "at": "2026-12-07T09:57:50.927Z"
+   "at": "2026-12-14T10:42:00.950Z"
   },
   "eagle-eye-guns": {
    "name": "Eagle Eye Guns",
@@ -1022,7 +1022,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 10,
    "fails": 0,
-   "at": "2026-12-07T09:57:19.232Z"
+   "at": "2026-12-14T10:41:18.158Z"
   },
   "vizards-guns-and-ammo": {
    "name": "Vizard's Guns & Ammo",
@@ -1030,7 +1030,7 @@
    "note": "Found a page for each of 2 calibers.",
    "calibers": 2,
    "fails": 0,
-   "at": "2026-12-07T09:58:26.742Z"
+   "at": "2026-12-14T10:43:08.020Z"
   },
   "national-cartridge": {
    "name": "National Cartridge",
@@ -1038,7 +1038,7 @@
    "note": "Found a page for each of 1 calibers.",
    "calibers": 1,
    "fails": 0,
-   "at": "2026-12-07T09:57:39.321Z"
+   "at": "2026-12-14T10:41:54.730Z"
   },
   "deguns": {
    "name": "DEGuns",
@@ -1046,7 +1046,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 41,
    "fails": 0,
-   "at": "2026-12-07T09:59:40.177Z"
+   "at": "2026-12-14T10:44:49.680Z"
   },
   "tulammo-zone": {
    "name": "TulAmmo Zone",
@@ -1054,7 +1054,7 @@
    "note": "Found a page for each of 4 calibers.",
    "calibers": 4,
    "fails": 0,
-   "at": "2026-12-07T10:00:06.959Z"
+   "at": "2026-12-14T11:07:58.270Z"
   },
   "sportsman-fulfillment": {
    "name": "Sportsman Fulfillment",
@@ -1062,15 +1062,15 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 30,
    "fails": 0,
-   "at": "2026-12-07T10:02:44.487Z"
+   "at": "2026-12-14T10:47:13.437Z"
   },
   "rivertown-munitions": {
    "name": "Rivertown Munitions",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 50,
+   "calibers": 52,
    "fails": 0,
-   "at": "2026-12-07T09:54:40.947Z"
+   "at": "2026-12-14T10:39:29.929Z"
   },
   "fox-cartridge": {
    "name": "Fox Cartridge",
@@ -1078,31 +1078,31 @@
    "note": "Reads the full product list (woo).",
    "calibers": 15,
    "fails": 0,
-   "at": "2026-12-07T09:54:18.926Z"
+   "at": "2026-12-14T10:39:12.539Z"
   },
   "grizzly-cartridge": {
    "name": "Grizzly Cartridge",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 27,
+   "calibers": 25,
    "fails": 0,
-   "at": "2026-12-07T09:54:19.263Z"
+   "at": "2026-12-14T10:39:06.417Z"
   },
   "macks-prairie-wings": {
    "name": "Mack's Prairie Wings",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:09.763Z"
+   "fails": 3,
+   "at": "2026-12-14T10:38:59.739Z"
   },
   "ammosquared": {
    "name": "AmmoSquared",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:55:18.726Z"
+   "fails": 3,
+   "at": "2026-12-14T10:40:10.703Z"
   },
   "super-vel-ammunition": {
    "name": "Super Vel Ammunition",
@@ -1110,23 +1110,23 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 12,
    "fails": 0,
-   "at": "2026-12-07T09:55:35.607Z"
+   "at": "2026-12-14T10:40:26.512Z"
   },
   "ammovalley": {
    "name": "AmmoValley",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:55:34.078Z"
+   "fails": 3,
+   "at": "2026-12-14T10:40:23.715Z"
   },
   "gunmag-warehouse": {
    "name": "GunMag Warehouse",
    "status": "ok",
-   "note": "Reads 4 ammo listing pages, page by page.",
-   "calibers": 48,
+   "note": "Reads 3 ammo listing pages, page by page.",
+   "calibers": 43,
    "fails": 0,
-   "at": "2026-12-07T09:56:36.225Z"
+   "at": "2026-12-14T10:41:42.944Z"
   },
   "right-to-bear": {
    "name": "Right To Bear",
@@ -1134,7 +1134,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 11,
    "fails": 0,
-   "at": "2026-12-07T09:56:25.292Z"
+   "at": "2026-12-14T10:41:46.311Z"
   },
   "2a-warehouse": {
    "name": "2A Warehouse",
@@ -1142,15 +1142,15 @@
    "note": "Found a page for each of 22 calibers.",
    "calibers": 22,
    "fails": 0,
-   "at": "2026-12-07T09:56:40.656Z"
+   "at": "2026-12-14T10:41:58.281Z"
   },
   "stonewall-supply": {
    "name": "Stonewall Supply",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 3,
+   "calibers": 4,
    "fails": 0,
-   "at": "2026-12-07T09:54:24.152Z"
+   "at": "2026-12-14T10:39:05.669Z"
   },
   "sleeping-dog-ammo": {
    "name": "Sleeping Dog Ammo",
@@ -1158,47 +1158,47 @@
    "note": "Reads the full product list (woo).",
    "calibers": 14,
    "fails": 0,
-   "at": "2026-12-07T09:54:37.697Z"
+   "at": "2026-12-14T10:39:12.545Z"
   },
   "usa-gun-stores": {
    "name": "USA Gun Stores",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:38.302Z"
+   "fails": 3,
+   "at": "2026-12-14T10:38:59.975Z"
   },
   "netti-ammo": {
    "name": "Netti Ammo",
    "status": "ok",
    "note": "Reads the full product list (woo), first 10,000 products only.",
-   "calibers": 49,
+   "calibers": 51,
    "fails": 0,
-   "at": "2026-12-07T09:55:53.505Z"
+   "at": "2026-12-14T10:40:15.913Z"
   },
   "mcm-tactical": {
    "name": "MCM Tactical",
    "status": "ok",
    "note": "Reads the full product list (woo), first 10,000 products only.",
-   "calibers": 53,
+   "calibers": 54,
    "fails": 0,
-   "at": "2026-12-07T09:56:20.148Z"
+   "at": "2026-12-14T10:40:52.559Z"
   },
   "montanaar15": {
    "name": "MontanaAR15",
    "status": "ok",
-   "note": "Reads 2 ammo listing pages, page by page.",
+   "note": "Reads 3 ammo listing pages, page by page.",
    "calibers": 45,
    "fails": 0,
-   "at": "2026-12-07T09:56:51.347Z"
+   "at": "2026-12-14T10:41:51.481Z"
   },
   "reloading-unlimited": {
    "name": "Reloading Unlimited",
    "status": "ok",
-   "note": "Reads the full product list (woo).",
-   "calibers": 40,
+   "note": "Reads 2 ammo listing pages, page by page.",
+   "calibers": 36,
    "fails": 0,
-   "at": "2026-12-07T09:57:16.044Z"
+   "at": "2026-12-14T10:55:50.235Z"
   },
   "unknown-munitions": {
    "name": "Unknown Munitions",
@@ -1206,15 +1206,15 @@
    "note": "Reads the full product list (woo).",
    "calibers": 13,
    "fails": 0,
-   "at": "2026-12-07T09:56:01.684Z"
+   "at": "2026-12-14T10:39:32.550Z"
   },
   "socal-ammo": {
    "name": "SoCal Ammo",
-   "status": "ok",
-   "note": "",
+   "status": "blocked",
+   "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:57:38.106Z"
+   "fails": 3,
+   "at": "2026-12-14T10:40:25.190Z"
   },
   "ammo-wholesale-usa": {
    "name": "Ammo Wholesale USA",
@@ -1222,7 +1222,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 26,
    "fails": 0,
-   "at": "2026-12-07T09:57:46.168Z"
+   "at": "2026-12-14T10:41:50.262Z"
   },
   "barnes-bullets": {
    "name": "Barnes (direct)",
@@ -1230,15 +1230,15 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 20,
    "fails": 0,
-   "at": "2026-12-07T09:58:13.384Z"
+   "at": "2026-12-14T10:42:14.150Z"
   },
   "gordy-and-sons": {
    "name": "Gordy & Sons",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:58:44.851Z"
+   "fails": 3,
+   "at": "2026-12-14T10:43:52.211Z"
   },
   "bulk-munitions": {
    "name": "Bulk Munitions",
@@ -1246,23 +1246,23 @@
    "note": "Reads the full product list (woo).",
    "calibers": 55,
    "fails": 0,
-   "at": "2026-12-07T09:58:56.050Z"
+   "at": "2026-12-14T10:43:01.419Z"
   },
   "cheaper-than-dirt": {
    "name": "Cheaper Than Dirt",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:07.348Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.674Z"
   },
   "ammo-com": {
    "name": "Ammo.com",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:07.343Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.680Z"
   },
   "fenix-ammunition": {
    "name": "Fenix Ammunition",
@@ -1270,7 +1270,7 @@
    "note": "Reads the full product list (shopify).",
    "calibers": 5,
    "fails": 0,
-   "at": "2026-12-07T09:54:08.866Z"
+   "at": "2026-12-14T10:39:02.292Z"
   },
   "true-shot-ammo": {
    "name": "True Shot Ammo",
@@ -1278,15 +1278,15 @@
    "note": "Reads the full product list (shopify).",
    "calibers": 54,
    "fails": 0,
-   "at": "2026-12-07T09:54:18.760Z"
+   "at": "2026-12-14T10:39:12.505Z"
   },
   "lanbos-armory": {
    "name": "Lanbo's Armory",
    "status": "blocked",
    "note": "This site blocked automated access (HTTP 403). It may not allow price checks, so it can’t be compared automatically. This app doesn’t try to get around bot protection.",
-   "calibers": 8,
+   "calibers": 10,
    "fails": 0,
-   "at": "2026-12-07T09:54:14.985Z"
+   "at": "2026-12-14T10:39:11.475Z"
   },
   "sgammo": {
    "name": "SGAmmo",
@@ -1294,15 +1294,15 @@
    "note": "Reads the full product list (woo).",
    "calibers": 62,
    "fails": 0,
-   "at": "2026-12-07T09:54:44.411Z"
+   "at": "2026-12-14T10:39:46.934Z"
   },
   "ammojoy": {
    "name": "AmmoJoy",
    "status": "ok",
    "note": "Reads the full product list (shopify), first 10,000 products only.",
-   "calibers": 53,
+   "calibers": 55,
    "fails": 0,
-   "at": "2026-12-07T09:54:30.752Z"
+   "at": "2026-12-14T10:39:24.487Z"
   },
   "evergreen-ballistics": {
    "name": "Evergreen Ballistics",
@@ -1310,15 +1310,15 @@
    "note": "Reads the full product list (woo).",
    "calibers": 21,
    "fails": 0,
-   "at": "2026-12-07T09:54:21.712Z"
+   "at": "2026-12-14T10:39:18.181Z"
   },
   "precision-reloading": {
    "name": "Precision Reloading",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:55:14.195Z"
+   "fails": 3,
+   "at": "2026-12-14T10:40:23.124Z"
   },
   "royal-tiger-imports": {
    "name": "Royal Tiger Imports",
@@ -1326,7 +1326,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 18,
    "fails": 0,
-   "at": "2026-12-07T09:54:26.690Z"
+   "at": "2026-12-14T10:39:28.309Z"
   },
   "bruno-shooters-supply": {
    "name": "Bruno Shooters Supply",
@@ -1334,7 +1334,7 @@
    "note": "Reads the full product list (woo), first 10,000 products only.",
    "calibers": 39,
    "fails": 0,
-   "at": "2026-12-07T09:55:47.423Z"
+   "at": "2026-12-14T10:41:12.547Z"
   },
   "impact-guns": {
    "name": "Impact Guns",
@@ -1342,7 +1342,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 47,
    "fails": 0,
-   "at": "2026-12-07T09:55:58.284Z"
+   "at": "2026-12-14T10:41:21.725Z"
   },
   "new-republic-ammo": {
    "name": "The New Republic Ammo",
@@ -1350,7 +1350,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 10,
    "fails": 0,
-   "at": "2026-12-07T09:54:24.267Z"
+   "at": "2026-12-14T10:39:07.208Z"
   },
   "war-pig-armory": {
    "name": "War Pig Armory",
@@ -1358,15 +1358,15 @@
    "note": "Reads the full product list (woo).",
    "calibers": 14,
    "fails": 0,
-   "at": "2026-12-07T09:54:46.690Z"
+   "at": "2026-12-14T10:39:29.903Z"
   },
   "sportsmans-warehouse": {
    "name": "Sportsman's Warehouse",
    "status": "ok",
    "note": "Reads 2 ammo listing pages, page by page.",
-   "calibers": 47,
+   "calibers": 49,
    "fails": 0,
-   "at": "2026-12-07T09:55:38.447Z"
+   "at": "2026-12-14T10:41:09.204Z"
   },
   "ammunition-planet": {
    "name": "Ammunition Planet",
@@ -1374,31 +1374,31 @@
    "note": "Reads the full product list (woo).",
    "calibers": 2,
    "fails": 0,
-   "at": "2026-12-07T09:54:29.410Z"
+   "at": "2026-12-14T10:39:04.577Z"
   },
   "global-ordnance": {
    "name": "Global Ordnance",
    "status": "ok",
    "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 21,
+   "calibers": 24,
    "fails": 0,
-   "at": "2026-12-07T09:56:09.594Z"
+   "at": "2026-12-14T10:41:23.895Z"
   },
   "south-georgia-outdoors": {
    "name": "South Georgia Outdoors",
    "status": "ok",
    "note": "Reads the full product list (woo), first 10,000 products only.",
-   "calibers": 55,
+   "calibers": 52,
    "fails": 0,
-   "at": "2026-12-07T09:55:52.311Z"
+   "at": "2026-12-14T10:40:42.867Z"
   },
   "locked-and-loaded": {
    "name": "Locked & Loaded",
    "status": "ok",
    "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 40,
+   "calibers": 41,
    "fails": 0,
-   "at": "2026-12-07T09:57:58.180Z"
+   "at": "2026-12-14T10:44:45.497Z"
   },
   "shark-coast-tactical": {
    "name": "Shark Coast Tactical",
@@ -1406,7 +1406,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 40,
    "fails": 0,
-   "at": "2026-12-07T09:55:10.510Z"
+   "at": "2026-12-14T10:39:34.326Z"
   },
   "gunners-outlet": {
    "name": "Gunner's Outlet",
@@ -1414,15 +1414,15 @@
    "note": "Found a page for each of 25 calibers.",
    "calibers": 25,
    "fails": 0,
-   "at": "2026-12-07T09:57:37.476Z"
+   "at": "2026-12-14T10:43:06.732Z"
   },
   "keen-dynamics": {
    "name": "Keen Dynamics",
    "status": "slow",
    "note": "The site asked us to slow down (HTTP 429). Progress is kept; the rest is tried next week.",
    "calibers": 0,
-   "fails": 1,
-   "at": "2026-12-07T09:56:59.003Z"
+   "fails": 2,
+   "at": "2026-12-14T10:41:09.321Z"
   },
   "ammo-city-supply": {
    "name": "Ammo City Supply",
@@ -1430,7 +1430,7 @@
    "note": "Reads 3 ammo listing pages, page by page.",
    "calibers": 33,
    "fails": 0,
-   "at": "2026-12-07T09:57:31.221Z"
+   "at": "2026-12-14T10:42:01.946Z"
   },
   "skogens-outdoors": {
    "name": "Skogen's Outdoors",
@@ -1438,7 +1438,7 @@
    "note": "Reads the full product list (woo), first 10,000 products only.",
    "calibers": 59,
    "fails": 0,
-   "at": "2026-12-07T09:57:57.667Z"
+   "at": "2026-12-14T10:43:18.207Z"
   },
   "officer-store": {
    "name": "Officer Store",
@@ -1446,71 +1446,71 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 19,
    "fails": 0,
-   "at": "2026-12-07T09:58:50.405Z"
+   "at": "2026-12-14T10:43:56.801Z"
   },
   "primary-arms": {
    "name": "Primary Arms",
    "status": "ok",
-   "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 20,
+   "note": "Reads 2 ammo listing pages, page by page.",
+   "calibers": 26,
    "fails": 0,
-   "at": "2026-12-07T10:01:40.773Z"
+   "at": "2026-12-14T10:47:37.689Z"
   },
   "wild-west-guns": {
    "name": "Wild West Guns",
    "status": "slow",
    "note": "The site asked us to slow down (HTTP 429). Progress is kept; the rest is tried next week.",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T10:00:24.795Z"
+   "fails": 3,
+   "at": "2026-12-14T10:45:10.495Z"
   },
   "guns-com": {
    "name": "Guns.com",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:08.723Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.559Z"
   },
   "bass-pro-shops": {
    "name": "Bass Pro Shops / Cabela's",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:08.731Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.727Z"
   },
   "grabagun": {
    "name": "GrabAGun",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:08.729Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.573Z"
   },
   "palmetto-state-armory": {
    "name": "Palmetto State Armory",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:09.220Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.956Z"
   },
   "botach": {
    "name": "Botach",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:09.229Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.980Z"
   },
   "ammo-to-go": {
    "name": "Ammo To Go",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:08.819Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:00.718Z"
   },
   "ammo-nerds": {
    "name": "Ammo Nerds",
@@ -1518,7 +1518,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 10,
    "fails": 0,
-   "at": "2026-12-07T09:54:15.473Z"
+   "at": "2026-12-14T10:39:07.347Z"
   },
   "best-value-ammo": {
    "name": "Best Value Ammo",
@@ -1526,15 +1526,15 @@
    "note": "Reads the full product list (woo).",
    "calibers": 5,
    "fails": 0,
-   "at": "2026-12-07T09:54:12.777Z"
+   "at": "2026-12-14T10:39:05.541Z"
   },
   "optics-planet": {
    "name": "OpticsPlanet",
    "status": "blocked",
    "note": "This site blocked automated access (HTTP 200). It may not allow price checks, so it can’t be compared automatically. This app doesn’t try to get around bot protection.",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:27.730Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:22.311Z"
   },
   "hsl-ammunition": {
    "name": "HSL Ammunition",
@@ -1542,7 +1542,7 @@
    "note": "Reads the full product list (woo).",
    "calibers": 4,
    "fails": 0,
-   "at": "2026-12-07T09:54:14.825Z"
+   "at": "2026-12-14T10:39:05.987Z"
   },
   "nemo-arms": {
    "name": "Nemo Arms",
@@ -1550,39 +1550,39 @@
    "note": "Reads the full product list (woo).",
    "calibers": 8,
    "fails": 0,
-   "at": "2026-12-07T09:54:21.542Z"
+   "at": "2026-12-14T10:39:17.361Z"
   },
   "natchez-shooting-outdoors": {
    "name": "Natchez Shooting & Outdoors",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:54:59.827Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:53.950Z"
   },
   "kir-ammo": {
    "name": "KIR Ammo",
    "status": "ok",
    "note": "Reads the full product list (woo).",
-   "calibers": 59,
+   "calibers": 60,
    "fails": 0,
-   "at": "2026-12-07T09:55:35.672Z"
+   "at": "2026-12-14T10:40:36.762Z"
   },
   "bereli": {
    "name": "Bereli",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:55:45.027Z"
+   "fails": 3,
+   "at": "2026-12-14T10:40:45.242Z"
   },
   "kentucky-gun-company": {
    "name": "Kentucky Gun Company",
    "status": "ok",
    "note": "",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:56:16.239Z"
+   "fails": 3,
+   "at": "2026-12-14T10:41:36.814Z"
   },
   "dozer-munitions": {
    "name": "Dozer Munitions",
@@ -1590,7 +1590,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 9,
    "fails": 0,
-   "at": "2026-12-07T09:56:04.697Z"
+   "at": "2026-12-14T10:41:09.774Z"
   },
   "pt-ammo": {
    "name": "PT Ammo",
@@ -1598,7 +1598,7 @@
    "note": "Found a page for each of 1 calibers.",
    "calibers": 1,
    "fails": 0,
-   "at": "2026-12-07T09:55:44.449Z"
+   "at": "2026-12-14T10:40:38.263Z"
   },
   "gallagher-ammunition": {
    "name": "Gallagher Ammunition",
@@ -1606,23 +1606,23 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 48,
    "fails": 0,
-   "at": "2026-12-07T09:56:22.203Z"
+   "at": "2026-12-14T10:42:19.936Z"
   },
   "sportsmans-guide": {
    "name": "Sportsman's Guide",
    "status": "ok",
    "note": "Reads 1 ammo listing page, page by page.",
-   "calibers": 48,
+   "calibers": 49,
    "fails": 0,
-   "at": "2026-12-07T09:55:49.154Z"
+   "at": "2026-12-14T10:40:37.573Z"
   },
   "weatherby": {
    "name": "Weatherby",
    "status": "ok",
-   "note": "Reads the full product list (woo).",
-   "calibers": 3,
-   "fails": 0,
-   "at": "2026-12-07T09:55:40.775Z"
+   "note": "",
+   "calibers": 0,
+   "fails": 1,
+   "at": "2026-12-14T11:03:13.610Z"
   },
   "ugly-bullets": {
    "name": "Ugly Bullets",
@@ -1630,15 +1630,15 @@
    "note": "Found a page for each of 1 calibers.",
    "calibers": 1,
    "fails": 0,
-   "at": "2026-12-07T09:56:51.462Z"
+   "at": "2026-12-14T10:41:54.827Z"
   },
   "wideners": {
    "name": "Widener's Reloading & Shooting Supply",
    "status": "blocked",
    "note": "HTTP 403",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:55:41.423Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:06.090Z"
   },
   "premium-rounds": {
    "name": "Premium Rounds",
@@ -1646,7 +1646,7 @@
    "note": "Found a page for each of 1 calibers.",
    "calibers": 1,
    "fails": 0,
-   "at": "2026-12-07T09:58:06.177Z"
+   "at": "2026-12-14T10:44:10.372Z"
   },
   "fiocchi-usa": {
    "name": "Fiocchi USA (direct)",
@@ -1654,39 +1654,39 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 4,
    "fails": 0,
-   "at": "2026-12-07T09:57:14.204Z"
+   "at": "2026-12-14T10:42:27.169Z"
   },
   "federal-premium": {
    "name": "Federal Premium (direct)",
    "status": "ok",
-   "note": "Reads 3 ammo listing pages, page by page.",
-   "calibers": 21,
+   "note": "Reads 2 ammo listing pages, page by page.",
+   "calibers": 15,
    "fails": 0,
-   "at": "2026-12-07T09:57:13.032Z"
+   "at": "2026-12-14T10:42:26.692Z"
   },
   "pnr-ammo": {
    "name": "PNR Ammo",
-   "status": "unreachable",
-   "note": "HTTP 520",
+   "status": "robots",
+   "note": "HTTP ",
    "calibers": 0,
-   "fails": 2,
-   "at": "2026-12-07T09:55:50.092Z"
+   "fails": 3,
+   "at": "2026-12-14T10:39:17.604Z"
   },
   "fast-ammo": {
    "name": "Fast Ammo",
    "status": "ok",
    "note": "Reads the full product list (shopify), first 10,000 products only.",
-   "calibers": 39,
+   "calibers": 38,
    "fails": 0,
-   "at": "2026-12-07T09:56:17.718Z"
+   "at": "2026-12-14T10:40:19.963Z"
   },
   "remington-direct": {
    "name": "Remington (direct)",
    "status": "ok",
    "note": "Reads 3 ammo listing pages, page by page.",
-   "calibers": 23,
+   "calibers": 20,
    "fails": 0,
-   "at": "2026-12-07T09:57:42.837Z"
+   "at": "2026-12-14T10:43:02.094Z"
   },
   "silver-creek-munitions": {
    "name": "Silver Creek Munitions",
@@ -1694,7 +1694,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 4,
    "fails": 0,
-   "at": "2026-12-07T09:58:33.251Z"
+   "at": "2026-12-14T10:44:37.681Z"
   },
   "united-patriot-supply": {
    "name": "United Patriot Supply",
@@ -1702,7 +1702,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 50,
    "fails": 0,
-   "at": "2026-12-07T09:58:04.495Z"
+   "at": "2026-12-14T10:43:20.699Z"
   },
   "nosler": {
    "name": "Nosler (direct)",
@@ -1710,7 +1710,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 20,
    "fails": 0,
-   "at": "2026-12-07T09:58:45.065Z"
+   "at": "2026-12-14T10:44:20.749Z"
   },
   "old-arms-of-idaho": {
    "name": "Old Arms of Idaho",
@@ -1718,7 +1718,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 36,
    "fails": 0,
-   "at": "2026-12-07T09:59:08.646Z"
+   "at": "2026-12-14T10:45:11.009Z"
   },
   "webbs-sporting-goods": {
    "name": "Webb's Sporting Goods",
@@ -1726,7 +1726,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 26,
    "fails": 0,
-   "at": "2026-12-07T09:58:42.838Z"
+   "at": "2026-12-14T10:43:51.652Z"
   },
   "kittery-trading-post": {
    "name": "Kittery Trading Post",
@@ -1734,7 +1734,7 @@
    "note": "Reads 1 ammo listing page, page by page.",
    "calibers": 26,
    "fails": 0,
-   "at": "2026-12-07T09:59:22.011Z"
+   "at": "2026-12-14T10:44:56.905Z"
   },
   "gibsons-sporting-goods": {
    "name": "Gibson's Sporting Goods",
@@ -1742,7 +1742,7 @@
    "note": "Reads 2 ammo listing pages, page by page.",
    "calibers": 49,
    "fails": 0,
-   "at": "2026-12-07T10:00:42.641Z"
+   "at": "2026-12-14T10:46:17.259Z"
   }
  }
 }

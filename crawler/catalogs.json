@@ -11,10 +11,6 @@
   "kind": "shopify",
   "base": "https://sentryammo.com"
  },
- "rooftop-defense": {
-  "kind": "woo",
-  "base": "https://www.rooftopdefense.com"
- },
  "hop-munitions": {
   "kind": "woo",
   "base": "https://hopmunitions.com"
@@ -39,7 +35,8 @@
  "sportsmans-outdoor-superstore": {
   "kind": "sweep",
   "urls": [
-   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/handgun-ammunition"
+   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/handgun-ammunition",
+   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/rifle-ammunition"
   ]
  },
  "shadowsmith-ammo": {
@@ -101,7 +98,7 @@
   "kind": "sweep",
   "urls": [
    "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1",
-   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=105_147"
+   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2"
   ]
  },
  "sportsman-fulfillment": {
@@ -120,7 +117,8 @@
   "kind": "sweep",
   "urls": [
    "https://www.montanaar15.com/pistol-ammo.html",
-   "https://www.montanaar15.com/categories/rifle-ammo.html"
+   "https://www.montanaar15.com/categories/rifle-ammo.html",
+   "https://www.montanaar15.com/categories/rimfire-ammo.html"
   ]
  },
  "shoot-ammo": {
@@ -151,7 +149,6 @@
   "kind": "sweep",
   "urls": [
    "https://gunmagwarehouse.com/ppu-rifle-line-30-30-winchester-ammo-150gr-flat-soft-point-20-rounds.html",
-   "https://gunmagwarehouse.com/sellier-bellot-rifle-7-62x39mm-ammo-124gr-fmj-20-rounds.html",
    "https://gunmagwarehouse.com/federal-syntech-action-pistol-40-s-w-ammo-205gr-tsj-50-rounds.html",
    "https://gunmagwarehouse.com/hornady-handgun-hunter-40-s-w-ammo-135gr-monoflex-20-rounds.html"
   ]
@@ -182,12 +179,16 @@
   "kind": "sweep",
   "urls": [
    "https://www.montanaar15.com/pistol-ammo.html",
-   "https://www.montanaar15.com/categories/rifle-ammo.html"
+   "https://www.montanaar15.com/categories/rifle-ammo.html",
+   "https://www.montanaar15.com/categories/rimfire-ammo.html"
   ]
  },
  "reloading-unlimited": {
-  "kind": "woo",
-  "base": "https://reloadingunlimited.com"
+  "kind": "sweep",
+  "urls": [
+   "https://reloadingunlimited.com/product-category/ammunition/handgun-ammo/",
+   "https://reloadingunlimited.com/product-category/ammunition/rifle-ammo/"
+  ]
  },
  "unknown-munitions": {
   "kind": "woo",
@@ -400,6 +401,7 @@
  "primary-arms": {
   "kind": "sweep",
   "urls": [
+   "https://www.primaryarms.com/brand/norma-ammunition",
    "https://www.primaryarms.com/ammo"
   ]
  },
@@ -407,7 +409,8 @@
   "kind": "sweep",
   "urls": [
    "https://www.budsgunshop.com/categories/ammo",
-   "https://www.budsgunshop.com/categories/ammo/bulk-ammo"
+   "https://www.budsgunshop.com/categories/ammo/bulk-ammo",
+   "https://www.budsgunshop.com/categories/ammo/centerfire"
   ]
  },
  "armed-in-michigan": {
@@ -482,10 +485,6 @@
    "https://www.sportsmansguide.com/productlist/ammo?d=121&amp;k="
   ]
  },
- "weatherby": {
-  "kind": "woo",
-  "base": "https://weatherby.com"
- },
  "fiocchi-usa": {
   "kind": "sweep",
   "urls": [
@@ -495,7 +494,6 @@
  "federal-premium": {
   "kind": "sweep",
   "urls": [
-   "https://www.federalpremium.com/suppressor-ammo/",
    "https://www.federalpremium.com/shotshell/",
    "https://www.federalpremium.com/rimfire/"
   ]
@@ -507,9 +505,9 @@
  "remington-direct": {
   "kind": "sweep",
   "urls": [
-   "https://www.remington.com/suppressor-ammo/",
    "https://www.remington.com/shotshell/",
-   "https://www.remington.com/rimfire/"
+   "https://www.remington.com/rimfire/",
+   "https://www.remington.com/shotshell/duck-club-steel/"
   ]
  },
  "silver-creek-munitions": {
@@ -568,8 +566,7 @@
  "ae-ammo": {
   "kind": "sweep",
   "urls": [
-   "https://aeammo.com/Ammo/Handgun-Ammo",
-   "https://aeammo.com/Ammo/Rifle-Ammo"
+   "https://aeammo.com/Ammo/Handgun-Ammo"
   ]
  },
  "kittery-trading-post": {
@@ -617,5 +614,15 @@
    "https://www.308ammo.com/RIFLEAMMO-s/100.htm",
    "https://www.308ammo.com/PISTOLAMMO-s/103.htm"
   ]
+ },
+ "outdoor-limited": {
+  "kind": "sweep",
+  "urls": [
+   "https://outdoorlimited.com/featured-brands/ammo-inc/"
+  ]
+ },
+ "white-birch-armory": {
+  "kind": "woo",
+  "base": "https://www.wbarmory.com"
  }
 }
