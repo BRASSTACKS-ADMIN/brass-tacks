@@ -36,7 +36,7 @@
   "kind": "sweep",
   "urls": [
    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/handgun-ammunition",
-   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/rifle-ammunition"
+   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/ammunition"
   ]
  },
  "shadowsmith-ammo": {
@@ -148,8 +148,9 @@
  "gunmag-warehouse": {
   "kind": "sweep",
   "urls": [
-   "https://gunmagwarehouse.com/ppu-rifle-line-30-30-winchester-ammo-150gr-flat-soft-point-20-rounds.html",
    "https://gunmagwarehouse.com/federal-syntech-action-pistol-40-s-w-ammo-205gr-tsj-50-rounds.html",
+   "https://gunmagwarehouse.com/ppu-rifle-line-30-30-winchester-ammo-150gr-flat-soft-point-20-rounds.html",
+   "https://gunmagwarehouse.com/sellier-bellot-rifle-7-62x39mm-ammo-124gr-fmj-20-rounds.html",
    "https://gunmagwarehouse.com/hornady-handgun-hunter-40-s-w-ammo-135gr-monoflex-20-rounds.html"
   ]
  },
@@ -181,13 +182,6 @@
    "https://www.montanaar15.com/pistol-ammo.html",
    "https://www.montanaar15.com/categories/rifle-ammo.html",
    "https://www.montanaar15.com/categories/rimfire-ammo.html"
-  ]
- },
- "reloading-unlimited": {
-  "kind": "sweep",
-  "urls": [
-   "https://reloadingunlimited.com/product-category/ammunition/handgun-ammo/",
-   "https://reloadingunlimited.com/product-category/ammunition/rifle-ammo/"
   ]
  },
  "unknown-munitions": {
@@ -291,10 +285,6 @@
   "kind": "shopify",
   "base": "https://www.ammojoy.com"
  },
- "evergreen-ballistics": {
-  "kind": "woo",
-  "base": "https://evergreenballistics.com"
- },
  "royal-tiger-imports": {
   "kind": "woo",
   "base": "https://royaltigerimports.com"
@@ -313,20 +303,12 @@
   "kind": "woo",
   "base": "https://nrammo.com"
  },
- "war-pig-armory": {
-  "kind": "woo",
-  "base": "https://warpigarmory.com"
- },
  "sportsmans-warehouse": {
   "kind": "sweep",
   "urls": [
    "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/handgun-ammo-hunting-shooting-sports/c/cat100130",
    "https://www.sportsmans.com/shooting-gear-gun-supplies/ammunition-ammo-for-hunting-shooting-sports/rifle-ammo-hunting-shooting-sports/c/cat100114"
   ]
- },
- "ammunition-planet": {
-  "kind": "woo",
-  "base": "https://ammunitionplanet.com"
  },
  "global-ordnance": {
   "kind": "sweep",
@@ -402,15 +384,14 @@
   "kind": "sweep",
   "urls": [
    "https://www.primaryarms.com/brand/norma-ammunition",
-   "https://www.primaryarms.com/ammo"
+   "https://www.primaryarms.com/sale-name/Hornady-Ammunition-On-Sale"
   ]
  },
  "buds-gun-shop": {
   "kind": "sweep",
   "urls": [
    "https://www.budsgunshop.com/categories/ammo",
-   "https://www.budsgunshop.com/categories/ammo/bulk-ammo",
-   "https://www.budsgunshop.com/categories/ammo/centerfire"
+   "https://www.budsgunshop.com/categories/ammo/bulk-ammo"
   ]
  },
  "armed-in-michigan": {
@@ -534,7 +515,7 @@
   "kind": "sweep",
   "urls": [
    "https://www.nosler.com/products/ammunition/cartridge.html",
-   "https://www.nosler.com/products/ammunition.html"
+   "https://www.nosler.com/products/factory-seconds/ammunition-menu.html"
   ]
  },
  "j-g-sales": {
@@ -605,7 +586,8 @@
  "wholesale-hunter": {
   "kind": "sweep",
   "urls": [
-   "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle"
+   "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle",
+   "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun"
   ]
  },
  "collector-rifle-ammo": {
@@ -624,5 +606,9 @@
  "white-birch-armory": {
   "kind": "woo",
   "base": "https://www.wbarmory.com"
+ },
+ "rooftop-defense": {
+  "kind": "woo",
+  "base": "https://www.rooftopdefense.com"
  }
 }
