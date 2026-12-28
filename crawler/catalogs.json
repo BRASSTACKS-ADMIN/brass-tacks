@@ -36,7 +36,7 @@
   "kind": "sweep",
   "urls": [
    "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/handgun-ammunition",
-   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/ammunition"
+   "https://www.sportsmansoutdoorsuperstore.com/category.cfm/sportsman/rifle-ammunition"
   ]
  },
  "shadowsmith-ammo": {
@@ -46,7 +46,8 @@
  "classic-firearms": {
   "kind": "sweep",
   "urls": [
-   "https://www.classicfirearms.com/ammo/rifle-ammo/"
+   "https://www.classicfirearms.com/ammo/rifle-ammo/",
+   "https://www.classicfirearms.com/ammo/handgun-ammo/"
   ]
  },
  "ammo-asap": {
@@ -65,10 +66,6 @@
   "urls": [
    "https://www.deguns.com/bulk-ammo"
   ]
- },
- "max-arms": {
-  "kind": "woo",
-  "base": "https://max-arms.com"
  },
  "green-acres": {
   "kind": "woo",
@@ -92,13 +89,6 @@
   "kind": "sweep",
   "urls": [
    "https://www.preppergunshop.com/ammunition"
-  ]
- },
- "ammo-supply-warehouse": {
-  "kind": "sweep",
-  "urls": [
-   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=1",
-   "https://www.ammosupplywarehouse.com/index.php?main_page=index&amp;cPath=2"
   ]
  },
  "sportsman-fulfillment": {
@@ -263,12 +253,6 @@
    "https://www.shawarms.com/catalog/ammo"
   ]
  },
- "we-kick-brass": {
-  "kind": "sweep",
-  "urls": [
-   "https://www.wekickbrass.com/catalog/ammo/rifle-ammo"
-  ]
- },
  "fenix-ammunition": {
   "kind": "shopify",
   "base": "https://fenixammo.com"
@@ -384,7 +368,7 @@
   "kind": "sweep",
   "urls": [
    "https://www.primaryarms.com/brand/norma-ammunition",
-   "https://www.primaryarms.com/sale-name/Hornady-Ammunition-On-Sale"
+   "https://www.primaryarms.com/ammo"
   ]
  },
  "buds-gun-shop": {
@@ -410,10 +394,6 @@
   "urls": [
    "https://gunprime.com/tags/ammo"
   ]
- },
- "ar15-discounts": {
-  "kind": "woo",
-  "base": "https://ar15discounts.com"
  },
  "velocity-ammunition-sales": {
   "kind": "woo",
@@ -457,7 +437,8 @@
  "gallagher-ammunition": {
   "kind": "sweep",
   "urls": [
-   "https://www.gallagherammo.com/catalog/ammo/rifle"
+   "https://www.gallagherammo.com/catalog/ammo/handgun",
+   "https://www.gallagherammo.com/catalog/ammo/shotgun"
   ]
  },
  "sportsmans-guide": {
@@ -495,12 +476,6 @@
   "kind": "sweep",
   "urls": [
    "https://www.silvercreekmunitions.com/catalog/ammo"
-  ]
- },
- "united-patriot-supply": {
-  "kind": "sweep",
-  "urls": [
-   "https://www.unitedpatriotsupply.com/catalog/ammo/rifle"
   ]
  },
  "bone-frog-gun-club": {
@@ -567,8 +542,8 @@
  "gibsons-sporting-goods": {
   "kind": "sweep",
   "urls": [
-   "https://www.gibsonssports.com/catalog/ammo/rifle",
-   "https://www.gibsonssports.com/catalog/ammo/handgun"
+   "https://www.gibsonssports.com/catalog/ammo/handgun",
+   "https://www.gibsonssports.com/catalog/ammo/shotgun"
   ]
  },
  "madison-guns": {
@@ -586,8 +561,7 @@
  "wholesale-hunter": {
   "kind": "sweep",
   "urls": [
-   "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle",
-   "https://www.wholesalehunter.com/Search/13-ammunition-centerfire-handgun"
+   "https://www.wholesalehunter.com/Search/11-ammunition-centerfire-rifle"
   ]
  },
  "collector-rifle-ammo": {
@@ -610,5 +584,23 @@
  "rooftop-defense": {
   "kind": "woo",
   "base": "https://www.rooftopdefense.com"
+ },
+ "ammunition-planet": {
+  "kind": "woo",
+  "base": "https://ammunitionplanet.com"
+ },
+ "evergreen-ballistics": {
+  "kind": "woo",
+  "base": "https://evergreenballistics.com"
+ },
+ "war-pig-armory": {
+  "kind": "woo",
+  "base": "https://warpigarmory.com"
+ },
+ "kentucky-gun-company": {
+  "kind": "sweep",
+  "urls": [
+   "https://www.kygunco.com/category/ammunition"
+  ]
  }
 }
