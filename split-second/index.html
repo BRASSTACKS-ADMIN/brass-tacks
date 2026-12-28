@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Split Second</title>
+<meta name="claude:search" content="Split Second is a shot timer for the range that runs in a phone browser. It calls make ready and stand by, waits a random or fixed delay, beeps, then listens on the microphone and logs each shot with its split. Has par time, adjustable sensitivity, and saved strings. Black, red and white look; the whole screen turns white, red, then black as the string runs.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000"><meta name="color-scheme" content="dark"><meta name="robots" content="noindex,nofollow">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Split Second"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<style>
+/* Brass Tacks look: black, signal red, white */
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#161616;--ink:#f4f4f4;--dim:#9b9b9b;--line:#2c2c2c;--soft:#202020;--accent:#e10600;--accent-text:#ff4d45;--go:#e10600;--go-ink:#fff;--bar:#8f0a06}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+/* whole-screen state, readable from the line: white = make ready, red = stand by, black = running */
+body.ready{--bg:#fff;--ink:#0a0a0a;--card:#ececec;--line:#dcdcdc;--soft:#dcdcdc;--dim:#5f5f5f}
+body.standby{--bg:#d40000;--ink:#fff;--card:#a80500;--line:#ff4d45;--soft:#a80500;--dim:#ffe3e1;--go:#0a0a0a}
+body.live{--bg:#000;--go:#fff;--go-ink:#0a0a0a}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;min-height:48px;padding:0 16px;font-weight:600;cursor:pointer;user-select:none;-webkit-user-select:none}
+button:active{opacity:.75}button:disabled{opacity:.45}
+:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+.w{max-width:720px;margin:auto;padding-inline:14px}h1,h2,p{margin:0}
+.brand{font-family:Futura,Futura-Bold,"Avenir Next",Montserrat,"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;font-size:25px;line-height:1;color:#fff;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:1}
+.slab{background:#e10600;color:#fff;padding:4px 9px 4px 7px;transform:skewX(-9deg)}.slab span{display:inline-block;transform:skewX(9deg)}
+h2{font-size:13px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:10px}h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:24px}
+@media (max-width:350px){.brand{font-size:21px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border-bottom:2px solid #e10600;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;min-height:56px}
+#mic{background:#161616;border-color:#2c2c2c;min-height:36px;padding:0 10px;font-size:13px}#mic::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d45;margin-right:6px}
+#timer{--h:calc(58px + env(safe-area-inset-top));min-height:calc(100vh - var(--h));min-height:calc(100dvh - var(--h));display:flex;flex-direction:column;padding-block:14px calc(14px + env(safe-area-inset-bottom))}
+.state{white-space:nowrap;font-size:clamp(30px,10vw,60px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
+.big{--w:44.5vw;font-size:clamp(90px,min(var(--w),36vh),330px);font-weight:800;line-height:.92;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:2px 0 10px -4px}
+.big.l5{--w:34.5vw}.big.l6{--w:28vw}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 12px;background:var(--card);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:10px 12px}
+.stats div{display:flex;flex-direction:column}.stats dt{font-size:13px;font-weight:600;color:var(--dim)}.stats dd{margin:0;font-size:26px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+#list{flex:1 1 100px;overflow-y:auto;max-height:44vh;margin:0 0 12px;padding:0;list-style:none}
+#list li{display:grid;grid-template-columns:24px minmax(0,1fr) 56px 44px;align-items:center;gap:8px;min-height:44px;font-variant-numeric:tabular-nums}
+.live #list li{grid-template-columns:24px minmax(0,1fr) 56px}
+#list .s{position:relative;font-size:20px;font-weight:800;line-height:36px;padding-left:10px;background:var(--soft);border-radius:8px;overflow:hidden}
+#list .s i{position:absolute;inset:0 auto 0 0;background:var(--bar)}#list .s span{position:relative}
+#list .n,#list .t{color:var(--dim)}#list .t{text-align:right}#list button,#hist button{background:none;border:0;padding:0;font-size:22px;min-height:44px;color:var(--dim)}
+#msg{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#232323;color:#e8e8e8;border-left:3px solid #e10600}#msg button{margin-top:10px}
+.go{display:flex;gap:10px;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4}.framed header{padding-right:72px}.go button{flex:1;white-space:nowrap;padding:0 8px;min-height:104px;font-size:clamp(28px,10vw,42px);border-radius:18px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+.go #skip{font-size:clamp(22px,6.4vw,32px)}.ready .go #go{font-size:clamp(22px,6.4vw,32px)}.live .go button{min-height:128px}
+.go #go{background:var(--go);color:var(--go-ink);border-color:transparent}
+</style>
+<header><h1 class="brand" aria-label="Split Second"><span>Split</span><span class="slab"><span>Second</span></span></h1><button id="mic" aria-label="Turn the microphone off" hidden>Mic on</button></header>
+<main id="timer" class="w">
+<div class="seg" id="modes" role="group" aria-label="What you are shooting"><button data-m="live" aria-pressed="true">Live fire</button><button data-m="dry" aria-pressed="false">Dry fire</button></div>
+<div class="state" id="state" role="status">Press start</div>
+<div class="big" id="big">0.00</div>
+<dl class="stats"><div><dt id="sNL">Shots</dt><dd id="sN">0</dd></div><div><dt id="sFL">First</dt><dd id="sF">–</dd></div><div><dt id="sBL">Best split</dt><dd id="sB">–</dd></div><div><dt id="sAL">Avg split</dt><dd id="sA">–</dd></div></dl>
+<div class="plan" id="plan"><label>Reps<select id="reps"><option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="0">Until I stop</option></select></label><label>Par, seconds<input id="par2" type="number" inputmode="decimal" min="0.5" max="120" step="0.1" placeholder="None"></label></div>
+<div id="msg" hidden></div>
+<ol id="list" aria-label="Shots: split and time"></ol>
+<div class="card" id="re" hidden><p><b>Wrong number of shots?</b> <span id="reN"></span></p><div class="row"><button id="more">Missed some</button><button id="less">Too many</button></div><p class="hint" id="reT"></p><button id="snd">Share this string's sound</button></div>
+<div class="go"><button id="skip" hidden>Ready now</button><button id="go">Start</button></div>
+</main>
+<style>
+.below section{padding-top:20px}.below{padding-bottom:calc(28px + env(safe-area-inset-bottom))}
+.f{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.f:last-child{border:0}.f label{flex:1;font-weight:600}
+.f small{display:block;color:var(--dim);font-size:13px;font-weight:400}
+.f select,.f input[type=number]{width:162px;flex:none;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background-color:var(--bg);padding:0 12px;appearance:none;-webkit-appearance:none}
+.f select{background-image:linear-gradient(45deg,transparent 50%,var(--dim) 50%),linear-gradient(135deg,var(--dim) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:34px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.row button{padding:0 6px;font-size:15px}.row.one{grid-template-columns:1fr}.hint{color:var(--dim);margin:8px 0;font-size:14px}
+body:not(.idle) .below{display:none}
+#re{padding:12px 14px;margin-bottom:12px}#reN{color:var(--accent-text);font-weight:700}.ends{display:flex;justify-content:space-between;margin:0 0 10px}#snd{width:100%}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent-text)}body:not(.idle) .seg,body:not(.idle) .plan{display:none}
+.plan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.plan label{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--dim)}
+.plan select,.plan input{display:block;width:100%;border:0;background:none;padding:0;min-height:44px;font-size:26px;font-weight:800;color:var(--ink);appearance:none;-webkit-appearance:none}.plan ::placeholder{color:var(--dim)}
+.plan select{background:linear-gradient(45deg,transparent 50%,var(--dim) 50%) calc(100% - 7px) 55%/7px 7px no-repeat,linear-gradient(135deg,var(--dim) 50%,transparent 50%) 100% 55%/7px 7px no-repeat}
+body.rest{--bg:#1d1d1d;--card:#2a2a2a;--line:#3a3a3a;--go:#fff;--go-ink:#0a0a0a}#list .made{color:var(--ink);font-weight:800}.idle #list{flex:1 0 auto;max-height:none}
+#hist{list-style:none;padding:0;margin:0}#hist li{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:4px 10px;align-items:center;font-size:15px}
+#hist b{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}#hist small{color:var(--dim);font-size:13px;display:block}
+#how ol{margin:8px 0;padding-left:20px}#how li{margin:8px 0}
+</style>
+<div class="below"><section id="setup" class="w"><h2>Setup</h2><div class="card">
+<div class="f"><label for="mr">Make ready time</label><select id="mr"><option value="0">Skip it</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="tap">Until I tap</option></select></div>
+<div class="f"><label for="dl">Delay after stand by</label><select id="dl"><option value="1,4">Random 1–4 s</option><option value="2,5">Random 2–5 s</option><option value="3,8">Random 3–8 s</option><option value="1,1">Fixed 1 s</option><option value="3,3">Fixed 3 s</option></select></div>
+<div class="f"><label for="par">Par time, seconds<small>Second beep. In dry fire, clicks during that beep are not logged.</small></label><input id="par" type="number" inputmode="decimal" min="0.5" max="120" step="0.1" placeholder="None"></div>
+<div class="f"><label for="rs">Rest between reps<small>Dry fire reps only. Time to reset the gun.</small></label><select id="rs"><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select></div>
+<div class="f"><label for="vo">Spoken commands</label><select id="vo"><option value="1">On</option><option value="0">Off</option></select></div>
+<div class="f"><label for="gap">Echo guard<small>Ignores sound this long after a shot. Raise it if echoes count as shots.</small></label><select id="gap"><option value="60">0.06 s</option><option value="80">0.08 s</option><option value="100">0.10 s</option><option value="120">0.12 s</option><option value="150">0.15 s</option></select></div></div>
+<h2>Microphone</h2><div class="card">
+<p class="hint">Live fire and Dry fire come preset. For the best results, match them to your gun and where the phone sits.</p>
+<div class="row one"><button id="test">Set with a test shot</button></div><p class="hint" id="tT" role="status"></p><div class="row one"><button id="std" hidden>Back to standard</button></div></div>
+</section>
+<section id="log" class="w"><h2>Saved strings</h2><div class="card"><p class="hint" id="none">Each string with shots is saved here, on this phone only.</p><ol id="hist"></ol>
+<div class="row"><button id="copy" hidden>Copy all as text</button><button id="undo" hidden>Undo delete</button></div></div></section>
+<section id="how" class="w"><h2>How to use it</h2><div class="card"><ol>
+<li><b>Allow the microphone</b> when the phone asks. It only listens for shots. The last string stays in memory so you can recount it. Nothing leaves the phone unless you share it.</li>
+<li>Turn the phone's volume all the way up and set it close to you.</li>
+<li>Pick <b>Live fire</b> or <b>Dry fire</b>. The first time, tap <b>Set with a test shot</b> under Microphone.</li>
+<li>Press <b>Start</b>. White screen: make ready. Red: stand by. Black and the beep: go. Press <b>Stop</b> when you finish.</li>
+<li><b>Dry fire reps:</b> choose how many and a par time, then press Start once. It beeps, listens, rests and repeats by itself. The last click is your time, so wait for the soft chirp before you rack or reset. Without a par time, each rep ends 2 seconds after your last click.</li>
+<li>Tap × beside any shot that was not yours, such as an echo or a neighbor. If several are wrong, tap <b>Missed some</b> or <b>Too many</b>.</li></ol>
+<p class="hint" id="inst">To keep it on your phone: in Safari, tap Share, then Add to Home Screen. After that it opens without a signal.</p>
+<p class="hint">A practice aid, not a certified timer. Range commands and gun safety rules always come first.</p>
+<div class="row" id="shareRow"><button id="share">Send to a friend</button></div></div></section></div>
+<script>
+// Shot detector. Runs in the audio thread; also used directly by the fallback and the tests.
+// Times are in seconds on the audio clock, taken from sample positions, so screen lag never affects splits.
+function Detector(sr, post){
+  const B=128, F=2400, k=2*Math.cos(2*Math.PI*F/sr);
+  let thr=.5, gap=.08, mode='off', t0=0, dur=.3, heard=0, tones=0, toneAt=0, last=-9, parAt=0, bg=[0,0,0,0], res=[0,0,0,0], pk=0, cnt=0, id=0, buf=null, fill=0, bufAt=0;
+  const flush=()=>{if(fill)post({pcm:buf.slice(0,fill),at:bufAt,id});fill=0};
+  this.msg=m=>{
+    if(m.thr)thr=m.thr; if(m.gap)gap=m.gap;
+    if(m.mode){if(id)flush();id=m.mode==='live'&&m.id||0;mode=m.mode}
+    if(m.mode==='live'){t0=m.t0;dur=m.dur;parAt=m.par?m.t0+m.par:0;heard=0;tones=0;last=-9}
+  };
+  this.run=(x,t)=>{
+    if(id){ if(!buf)buf=new Float32Array(8192); if(!fill)bufAt=t; if(fill+x.length>buf.length){flush();bufAt=t} buf.set(x,fill); fill+=x.length }
+    for(let o=0;o+B<=x.length;o+=B)block(x,o,t+o/sr) };
+  function block(x,o,t){
+    let e=0,p=0,hit=-1,s1=0,s2=0;
+    for(let i=0;i<B;i++){
+      const v=x[o+i],a=v<0?-v:v; e+=v*v; if(a>p)p=a; if(hit<0&&a>=thr)hit=i;
+      const s=v+k*s1-s2; s2=s1; s1=s;
+    }
+    const rms=Math.sqrt(e/B), tone=e>0?2*(s1*s1+s2*s2-k*s1*s2)/(B*e):0; // share of energy at the beep pitch
+    if(p>pk)pk=p;
+    if((cnt+=B)>=sr/20){post({pk});pk=0;cnt=0}
+    const prev=(bg[0]+bg[1]+bg[2]+bg[3])/4; bg.shift(); bg.push(rms);
+    const rest=rms*Math.sqrt(Math.max(0,1-tone)), prevR=Math.max(...res); res.shift(); res.push(rest); // loudness with the beep pitch taken out
+    if(mode!=='live'||t<t0)return;
+    // Time zero is when the mic hears the beep, which cancels speaker and mic delay.
+    if(!heard&&t<t0+.6){
+      if(tone>.5&&rms>.002){ if(!tones++)toneAt=t; if(tones>=6){heard=toneAt;post({heard})} } else tones=0;
+    }
+    if(t<(heard?heard+dur+.08:t0+dur+.3))return;
+    if(parAt&&t>=parAt-.02&&t<parAt+dur+.5&&(tone>.1||bg[2]>res[2]*1.5)){ // the par beep is sounding: judge only what is left without it (at dry-fire levels, ignore everything)
+      if(thr>=.2&&tone<.85&&rest>thr*.25&&rest>prevR*1.6&&t-last>=gap){last=t;post({shot:last,pk:p})}
+      return;
+    }
+    if(hit>=0&&t+hit/sr-last>=gap&&rms>prev*1.6){last=t+hit/sr;post({shot:last,pk:p})}
+  }
+}
+</script>
+<script>{
+const $=i=>document.getElementById(i), f2=n=>n.toFixed(2), BEEP=.3;
+const framed=self!==top;
+// Say what actually blocked the microphone, not a guess.
+async function micHelp(e){
+  if(e.name==='NotFoundError')return'No microphone was found.';
+  if(e.name==='NotReadableError')return'Another app is using the microphone. End any call or recording, then press start again.';
+  if(!framed)return'The microphone is blocked for this site. In Safari, tap the button at the left of the address bar, open the website settings and set Microphone to Allow, then reload. From the Home Screen icon, close the app and open it again.';
+  let st='';try{const p=await Promise.race([self.claude?.use?.('permissions'),new Promise(r=>setTimeout(r,1500))]);st=p?String(await p.state('microphone')):''}catch{}
+  return(st==='denied'?'The microphone was turned down for this page. Open the page menu (the three dots at the top), choose Permissions, and allow it.'
+    :st==='unavailable'?'Claude does not offer the microphone to pages in this view. Use the GitHub version of the timer instead.'
+    :'The microphone is blocked here. If you just tapped Allow, press start once more. If this message stays, use the GitHub version of the timer.')+' ('+e.name+(st?', '+st:'')+')';
+}
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const cfg=Object.assign({mr:'5',dl:'2,5',par:'',vo:'1',gap:'80',mode:'live',lv:{},reps:'1',rs:'5'},store('st.cfg')||{});
+let hist=store('st.hist')||[], gone=null;
+let ctx,node,stream,micOn=false,phase='idle',run=0,t0=0,start=0,shots=[],raf=0,osc=[],skipFn=null,metering=false,lock=null,cur=null,busy=false,cut=0,rec=null,set=null;
+
+/* ---- audio ---- */
+const tell=m=>node&&(node.port?node.port.postMessage(m):node.det.msg(m));
+// Preset levels in dB, and how far each may be moved
+const STD={live:-6,dry:-26},LIM={live:[-24,-.5],dry:[-42,-10]};
+if(!STD[cfg.mode])cfg.mode='live'; if(!cfg.lv||typeof cfg.lv!=='object')cfg.lv={};
+const level=()=>cfg.lv[cfg.mode]??STD[cfg.mode], lin=(d=level())=>Math.pow(10,d/20);
+const setLevel=d=>{const[a,b]=LIM[cfg.mode];cfg.lv={...cfg.lv,[cfg.mode]:Math.max(a,Math.min(b,Math.round(d*2)/2))};store('st.cfg',cfg);tell({thr:lin()});showMode()};
+function onMsg(m){
+  if(m.pcm){if(rec&&m.id===rec.id&&rec.n<rec.sr*180){rec.parts.push(m);rec.n+=m.pcm.length}return}
+  if(m.shot!==undefined&&phase==='live'){shots.push(m.shot);draw()}
+  if(m.heard&&phase==='live'){start=m.heard;draw()}
+  if(m.pk!==undefined&&metering)testHeard(m.pk);
+}
+async function openMic(){
+  if(stream&&stream.getAudioTracks()[0].readyState==='live'&&ctx&&ctx.state!=='closed'){await wake();return}
+  closeAudio();
+  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
+  if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(new Error,{name:'NotAllowedError'});
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
+  catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  ctx=new(window.AudioContext||webkitAudioContext)({latencyHint:'interactive'});
+  await wake();
+  const src=ctx.createMediaStreamSource(stream), mute=ctx.createGain(); mute.gain.value=0;
+  try{
+    const code=Detector.toString()+`;registerProcessor('shots',class extends AudioWorkletProcessor{constructor(){super();this.d=new Detector(sampleRate,m=>this.port.postMessage(m));this.port.onmessage=e=>this.d.msg(e.data)}process(i){if(i[0][0])this.d.run(i[0][0],currentTime);return true}})`;
+    const u=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
+    await ctx.audioWorklet.addModule(u); node=new AudioWorkletNode(ctx,'shots'); node.port.onmessage=e=>onMsg(e.data);
+  }catch{
+    node=ctx.createScriptProcessor(1024,1,1); node.det=new Detector(ctx.sampleRate,onMsg);
+    let n=null; node.onaudioprocess=e=>{ // count samples; resync only if the clock jumps
+      const now=ctx.currentTime; if(n===null||Math.abs(now-n)>.25)n=now; node.det.run(e.inputBuffer.getChannelData(0),n); n+=1024/ctx.sampleRate};
+  }
+  src.connect(node);node.connect(mute);mute.connect(ctx.destination);
+  tell({thr:lin(),gap:cfg.gap/1000});
+  micOn=true;$('mic').hidden=false;
+  stream.getAudioTracks()[0].onended=()=>{if(phase!=='idle')finish();closeAudio();say('The microphone was turned off by the phone. Press start to turn it back on.')};
+}
+const wake=async()=>{if(ctx.state!=='running')await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,800))])};
+function closeAudio(){
+  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()}); if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
+  stream=ctx=node=null;micOn=metering=false;$('mic').hidden=true;testOff();
+}
+function beep(at,f=2400,d=BEEP,type='square',ramp=.003){
+  const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
+  g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+ramp);g.gain.setValueAtTime(1,at+d-.015);g.gain.linearRampToValueAtTime(0,at+d);
+  o.connect(g).connect(ctx.destination);o.start(at);o.stop(at+d);osc.push(o);
+}
+function speak(t){
+  if(cfg.vo!=='1'||!window.speechSynthesis){beep(ctx.currentTime+.02,1100,.12);return wait(300)}
+  return new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.onend=u.onerror=r;setTimeout(r,2500);speechSynthesis.cancel();speechSynthesis.speak(u)});
+}
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---- the run ---- */
+const big=v=>{const t=String(v),e=$('big');if(e.textContent!==t){e.textContent=t;e.className='big'+(t.length>5?' l6':t.length>4?' l5':'')}};
+function setPhase(p,label){phase=p;document.body.className=p;$('state').textContent=label;
+  $('go').textContent=p==='idle'?'Start':p==='live'||(set&&p!=='ready')?'Stop':'Cancel';$('skip').hidden=p!=='ready'}
+async function begin(noMic){
+  if(busy||phase!=='idle')return; busy=true; const me=++run; hush();
+  if(window.speechSynthesis&&cfg.vo==='1')speechSynthesis.speak(new SpeechSynthesisUtterance('')); // unlock speech inside the tap
+  $('go').disabled=true;
+  try{
+    if(noMic){closeAudio();ctx=new(window.AudioContext||webkitAudioContext)();await wake()}
+    else await openMic();
+  }catch(e){
+    busy=false;$('go').disabled=false;if(me!==run)return;
+    const why=await micHelp(e);if(me===run&&phase==='idle')say(why,'Run beeps only',()=>begin(true));
+    return;
+  }
+  busy=false;$('go').disabled=false; if(me!==run||!ctx)return;
+  ctx.onstatechange=()=>{if(ctx&&(phase==='live'||phase==='rest')&&ctx.state!=='running'){finish();say('The phone interrupted the sound, so the timer stopped there.')}};
+  rec=null;testOff(); shots=[];cut=0;cur=null;set=null;
+  if(cfg.mode==='dry'&&cfg.reps!=='1')set={n:+cfg.reps||Infinity,par:+cfg.par,reps:[],last:null};
+  start=t0=0;draw();big('0.00');scrollTo(0,0);
+  navigator.wakeLock?.request('screen').then(l=>{if(me===run)lock=l;else l.release()}).catch(()=>{});
+  if(cfg.mr!=='0'){
+    setPhase('ready','Make ready');
+    const skipped=new Promise(r=>skipFn=r); await Promise.race([speak('Make ready'),skipped]); if(me!==run)return;
+    if(cfg.mr!=='tap'){
+      const end=Date.now()+cfg.mr*1000, tick=setInterval(()=>{if(me===run&&phase==='ready')big(Math.max(0,Math.ceil((end-Date.now())/1000)))},100);
+      await Promise.race([wait(cfg.mr*1000),skipped]);clearInterval(tick);
+    }else await skipped;
+    if(me!==run)return;
+  }
+  if(!set)return void oneString(me);
+  for(let i=1;;i++){ // hands-free: beep, listen, rest, again
+    await oneString(me,'Rep '+i+(set.n<1/0?' of '+set.n:'')); if(me!==run)return;
+    while(1){await wait(50);if(me!==run)return;
+      if(phase!=='live')continue; const now=ctx.currentTime;
+      if(set.par?now>=start+set.par+.8:now>=start+10||shots.length&&now>=shots.at(-1)+2)break}
+    cancelAnimationFrame(raf);tell({mode:'off'});osc=[];
+    set.reps.push(shots.map(s=>Math.max(0,s-start)));shots=[];
+    if(i>=set.n){set.done=true;speak('Set complete');finish(true);return}
+    setPhase('rest','Next rep in');beep(ctx.currentTime+.02,1100,.12);draw();
+    const end=ctx.currentTime+ +cfg.rs;
+    while(ctx.currentTime<end){big(Math.ceil(end-ctx.currentTime));await wait(80);if(me!==run)return}
+  }
+}
+async function oneString(me,label){
+  shots=[];setPhase('standby','Stand by');draw();big('0.00');
+  await speak('Stand by'); if(me!==run)return;
+  await wake();
+  if(ctx.state!=='running'){finish();say('The phone paused the sound. Press start to try again.');return}
+  const [a,b]=cfg.dl.split(',').map(Number); t0=ctx.currentTime+a+Math.random()*(b-a);
+  beep(t0); const par=+cfg.par; if(par)beep(t0+par,2400,BEEP,'sine',.015);
+  const lag=Math.min(.3,(ctx.outputLatency||0)+(ctx.baseLatency||0)+.02);
+  start=t0+lag; if(micOn&&!set)rec={id:me,sr:ctx.sampleRate,parts:[],n:0,t0,par,start,cut:0}; tell({mode:'live',id:set?0:me,t0,dur:BEEP,par,thr:lin(),gap:cfg.gap/1000});
+  const loop=()=>{ if(me!==run||!ctx)return;
+    if(phase==='standby'&&ctx.currentTime>=t0)setPhase('live',label||'Go');
+    if(phase==='live'){const e=Math.max(0,ctx.currentTime-start);
+      if(!shots.length)big(f2(e));else if(!set)$('state').textContent='Running '+e.toFixed(1)}
+    raf=requestAnimationFrame(loop)}; loop();
+}
+function finish(quiet){
+  const was=phase; run++;cancelAnimationFrame(raf);skipFn?.();tell({mode:'off'});if(!quiet)window.speechSynthesis?.cancel();
+  osc.forEach(o=>{try{o.stop();o.disconnect()}catch{}});osc=[];lock?.release?.().catch(()=>{});lock=null;
+  const el=ctx?Math.max(0,ctx.currentTime-start):0;
+  // The thump of the finger on Stop is not a shot.
+  if(rec)rec.cut=cut;
+  if(cut){shots=shots.filter(s=>s<cut);cut=0}
+  if(set){
+    const {reps,par,done}=set;set=null;rec=null;if(was==='live'&&!done&&shots.length)reps.push(shots.map(s=>Math.max(0,s-start)));shots=[];
+    const heard=reps.some(t=>t.length);
+    setPhase('idle',!reps.length?'Press start':heard&&reps.length>1?'Best of '+reps.length:reps.length+(reps.length===1?' rep done':' reps done'));
+    if(heard){cur={d:Date.now(),set:reps,par};hist.unshift(cur);hist=hist.slice(0,200);save()}else{big('0.00');if(reps.length&&micOn)say('No clicks were heard. Tap Set with a test shot under Microphone, or move the phone closer.')}
+    draw();return;
+  }
+  setPhase('idle',was==='live'?(shots.length?'String saved':micOn?'No shots heard':'Stopped'):'Press start');
+  if(was==='live'&&shots.length){cur={d:Date.now(),t:shots.map(s=>Math.max(0,s-start))};hist.unshift(cur);hist=hist.slice(0,200);save()}
+  else if(was==='live'){if(!shots.length)$('list').textContent='';big(f2(el));if(micOn)say('If you did fire, tap Missed some.')}
+  else{big('0.00');rec=null}
+  draw();
+}
+/* ---- count the same string again at another sensitivity ---- */
+function sound(){ // one continuous piece, with any gap left silent
+  const a=rec.parts[0].at,z=rec.parts.at(-1),x=new Float32Array(Math.ceil(((z.at-a)*rec.sr+z.pcm.length)/128+1)*128);
+  for(const p of rec.parts)x.set(p.pcm,Math.round((p.at-a)*rec.sr));
+  return x;
+}
+function countAt(x,db){
+  let zero=rec.start;const out=[],d=new Detector(rec.sr,m=>{if(m.heard)zero=m.heard;if(m.shot!==undefined&&(!rec.cut||m.shot<rec.cut))out.push(m.shot)});
+  d.msg({mode:'live',t0:rec.t0,dur:BEEP,par:rec.par,thr:lin(db),gap:cfg.gap/1000});d.run(x,rec.parts[0].at);
+  return out.map(s=>Math.max(0,s-zero));
+}
+// Move the level just far enough to change the count, and keep it for next time.
+function recount(dir){
+  if(phase!=='idle'||!rec||!rec.parts.length)return;
+  const x=sound(),[a,b]=LIM[cfg.mode],had=cur?cur.t.length:0;let t=null,db=level();
+  while((db+=dir)>=a&&db<=b){const c=countAt(x,db);if(dir<0?c.length>had:c.length<had){t=c;break}}
+  if(!t){$('reT').textContent=dir<0?'No more shots found in the sound. Move the phone closer next time.':'The extra shots are as loud as yours. Tap × beside each one to remove it.';return}
+  setLevel(db);
+  if(t.length){if(cur&&hist.includes(cur))cur.t=t;else{cur={d:cur?.d||Date.now(),t};hist.unshift(cur)}}
+  else{hist=hist.filter(h=>h!==cur);cur=null;shots=[];big('0.00')}
+  $('state').textContent=t.length?'String saved':'No shots heard';hush();save();draw();$('reT').textContent='Fixed, and remembered for next time.';
+}
+function wav(){
+  const x=sound(),b=new DataView(new ArrayBuffer(44+x.length*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
+  w(0,'RIFF');b.setUint32(4,36+x.length*2,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,rec.sr,true);b.setUint32(28,rec.sr*2,true);b.setUint16(32,2,true);b.setUint16(34,16,true);w(36,'data');b.setUint32(40,x.length*2,true);
+  for(let i=0;i<x.length;i++)b.setInt16(44+i*2,Math.max(-1,Math.min(1,x[i]))*32767,true);
+  return new File([b],'shot-string.wav',{type:'audio/wav'});
+}
+const stats=t=>{const s=t.slice(1).map((v,i)=>v-t[i]);return{s,best:s.length?Math.min(...s):null,avg:s.length?(t.at(-1)-t[0])/s.length:null}};
+// A set of reps: the time that counts is the last shot of each rep.
+function setStats(reps,par){const e=reps.filter(t=>t.length).map(t=>t.at(-1));
+  return{e,best:e.length?Math.min(...e):null,avg:e.length?e.reduce((a,b)=>a+b,0)/e.length:null,made:par?e.filter(v=>v<=par).length:null}}
+const lab=(...l)=>['sNL','sFL','sBL','sAL'].forEach((i,k)=>$(i).textContent=l[k]), num=(...v)=>['sN','sF','sB','sA'].forEach((i,k)=>$(i).textContent=v[k]);
+const n2=v=>v===null||v===undefined?'–':f2(v);
+function drawSet(){
+  const reps=set?set.reps:cur.set,par=set?set.par:cur.par,q=setStats(reps,par),top=Math.max(.01,par||0,...q.e);
+  lab(set?'Rep':'Reps',par?'Made par':'Last','Best','Average');
+  num(set?Math.min(reps.length+(phase==='rest'?0:1),set.n):reps.length,par?(reps.length?q.made+'/'+reps.length:'–'):n2(reps.at(-1)?.at(-1)),n2(q.best),n2(q.avg));
+  if(phase==='idle')big(n2(q.best));
+  if(phase==='live'&&shots.length)big(f2(Math.max(0,shots.at(-1)-start)));
+  const rows=reps.map((t,i)=>{const v=t.at(-1);return`<li><span class="n">${i+1}</span><span class="s"><i style="width:${v===undefined?0:Math.min(100,v/top*100)}%"></i><span>${v===undefined?'Nothing heard':f2(v)}</span></span><span class="t${par&&v<=par?' made':''}">${v===undefined?'':par?(v<=par?'Made':'Late'):t.length+(t.length===1?' shot':' shots')}</span>${phase==='idle'?`<button data-i="${i}" aria-label="Remove rep ${i+1}">×</button>`:''}</li>`});
+  $('list').innerHTML=(phase==='idle'?rows:rows.reverse()).join(''); if(phase!=='idle')$('list').scrollTop=0;
+  $('re').hidden=true;
+}
+function draw(){
+  if(set||cur?.set)return drawSet();
+  lab('Shots','First','Best split','Avg split');
+  const t=cur?cur.t:shots.map(s=>Math.max(0,s-start)), st=stats(t), top=Math.max(.01,...t.map((v,i)=>i?st.s[i-1]:v));
+  $('sN').textContent=t.length;$('sF').textContent=t.length?f2(t[0]):'–';$('sB').textContent=st.best===null?'–':f2(st.best);$('sA').textContent=st.avg===null?'–':f2(st.avg);
+  if(t.length)big(f2(t.at(-1)));
+  $('list').innerHTML=t.map((v,i)=>{const s=i?st.s[i-1]:v;return`<li><span class="n">${i+1}</span><span class="s"><i style="width:${s/top*100}%"></i><span>${f2(s)}</span></span><span class="t">${f2(v)}</span>${cur?`<button data-i="${i}" aria-label="Remove shot ${i+1}">×</button>`:''}</li>`}).join('');
+  if(phase==='live')$('list').scrollTop=1e6;
+  $('re').hidden=phase!=='idle'||!rec;$('reT').textContent='';$('reN').textContent=t.length+(t.length===1?' shot':' shots');
+}
+function save(){store('st.hist',hist);drawHist()}
+function drawHist(){
+  $('none').hidden=hist.length>0;$('copy').hidden=!hist.length;$('undo').hidden=!gone;
+  $('hist').innerHTML=hist.map((h,i)=>{if(h.set){const q=setStats(h.set,h.par);return`<li><b>${n2(q.best)}</b><span>${h.set.length} dry reps, average ${n2(q.avg)}${h.par?`, made ${f2(h.par)} par ${q.made} of ${h.set.length}`:''}<small>${new Date(h.d).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><button data-i="${i}" aria-label="Delete set">×</button></li>`}const s=stats(h.t);return`<li><b>${f2(h.t.at(-1))}</b><span>${h.t.length} shot${h.t.length>1?'s':''}, first ${f2(h.t[0])}${s.avg===null?'':', avg split '+f2(s.avg)}<small>${new Date(h.d).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><button data-i="${i}" aria-label="Delete string">×</button></li>`}).join('');
+}
+function say(t,b,fn){$('msg').hidden=false;$('msg').textContent=t;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=fn;$('msg').append(document.createElement('br'),x)}}
+const hush=()=>$('msg').hidden=true;
+
+/* ---- controls ---- */
+$('go').onpointerdown=()=>{if(phase==='live'&&ctx){const c=cut=ctx.currentTime-.05;setTimeout(()=>{if(cut===c)cut=0},1500)}};
+$('go').onclick=()=>phase==='idle'?begin():finish();
+$('skip').onclick=()=>skipFn?.();
+$('mic').onclick=()=>{if(phase!=='idle')finish();else run++;closeAudio()};
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b||!cur)return;if(cur.set){cur.set.splice(+b.dataset.i,1);if(!cur.set.some(t=>t.length)){hist=hist.filter(h=>h!==cur);cur=null;big('0.00')}save();draw();return}cur.t.splice(+b.dataset.i,1);if(!cur.t.length){hist=hist.filter(h=>h!==cur);cur=null;shots=[];big('0.00')}save();draw()};
+$('hist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;gone=[i,hist[i]];hist.splice(i,1);save()};
+$('undo').onclick=()=>{if(!gone)return;hist.splice(gone[0],0,gone[1]);gone=null;save()};
+$('copy').onclick=async()=>{const t=hist.map(h=>new Date(h.d).toLocaleString()+(h.set?'\tdry reps '+h.set.length+(h.par?'\tpar '+f2(h.par):'')+'\ttimes '+h.set.map(t=>t.length?f2(t.at(-1)):'none').join(' '):'\ttotal '+f2(h.t.at(-1))+'\tfirst '+f2(h.t[0])+'\tsplits '+(stats(h.t).s.map(f2).join(' ')||'none'))).join('\n');
+  try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy all as text',1500)};
+for(const k of['mr','dl','par','vo','gap','reps','rs']){$(k).value=cfg[k];if($(k).value!==String(cfg[k])&&k!=='par')$(k).value=cfg[k]=k==='reps'?'1':'5';$(k).onchange=()=>{let v=$(k).value;if(k==='par'){v=+v>=.5?String(Math.min(120,+v)):'';$(k).value=v}cfg[k]=v;if(k==='par')$('par2').value=v;store('st.cfg',cfg);tell({gap:cfg.gap/1000})}}
+$('par2').value=cfg.par;$('par2').onchange=()=>{$('par').value=$('par2').value;$('par').onchange()};
+function showMode(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.mode));$('std').hidden=cfg.lv[cfg.mode]===undefined;$('plan').hidden=cfg.mode!=='dry'}
+$('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m||busy)return;cfg.mode=m;store('st.cfg',cfg);tell({thr:lin()});if(metering)closeAudio();rec=null;$('tT').textContent='';showMode();draw()};
+$('std').onclick=()=>{cfg.lv={...cfg.lv};delete cfg.lv[cfg.mode];store('st.cfg',cfg);tell({thr:lin()});$('tT').textContent='Back to the standard level.';showMode()};
+$('more').onclick=()=>recount(-1);$('less').onclick=()=>recount(1);
+/* One test shot: listen to the room, then set the level halfway below the shot. */
+let tst=null;
+function testOff(){metering=false;if(tst){clearTimeout(tst.end);tst=null}$('test').textContent='Set with a test shot'}
+function testHeard(p){
+  if(!tst)return;const t=performance.now()-tst.t0;
+  if(t<900)return; // the tap on the button
+  if(t<2000){tst.room=Math.max(tst.room,p);return}
+  if(!tst.go){tst.go=true;$('tT').textContent=cfg.mode==='live'?'Fire one shot now.':'Dry fire once now.'}
+  const need=Math.max(cfg.mode==='live'?.12:.012,Math.min(tst.room*3,cfg.mode==='live'?.6:.3));
+  if(!tst.hit){if(p>=need){tst.hit=t;tst.pk=p}return}
+  tst.pk=Math.max(tst.pk,p); if(t-tst.hit<300)return;
+  const pk=Math.min(1,tst.pk),room=tst.room;closeAudio();
+  const top=20*Math.log10(pk);setLevel(Math.min(top-1,Math.max(top-6,20*Math.log10(Math.max(room,1e-4))+4)));
+  $('tT').textContent='Set. '+(cfg.mode==='live'?'Live fire':'Dry fire')+' is matched to that shot.';
+}
+$('snd').onclick=async()=>{const f=wav();
+  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
+$('test').onclick=async()=>{if(metering){closeAudio();$('tT').textContent='';return}
+  if(busy||phase!=='idle')return;busy=true;
+  try{await openMic();metering=true;$('test').textContent='Cancel';$('tT').textContent='Listening to the room. Stay quiet.';
+    tst={t0:performance.now(),room:0,end:setTimeout(()=>{if(metering){closeAudio();$('tT').textContent='No shot heard. Move the phone closer and try again.'}},25000)}}
+  catch(e){$('tT').textContent=await micHelp(e)}finally{busy=false}};
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(phase!=='idle')finish();else run++;closeAudio()}});
+setPhase('idle','Press start');showMode();drawHist();
+document.documentElement.classList.toggle('framed',framed);$('inst').hidden=$('shareRow').hidden=framed;
+$('share').onclick=async()=>{const url=location.href.split(/[?#]/)[0];
+  if(navigator.share){try{await navigator.share({title:'Split Second',text:'Split Second, a shot timer for your phone. Open it in Safari and allow the microphone.',url})}catch{}return}
+  try{await navigator.clipboard.writeText(url);$('share').textContent='Link copied'}catch{$('share').textContent='Copy was blocked'}setTimeout(()=>$('share').textContent='Send to a friend',1500)};
+if(!framed&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}</script></body></html>
