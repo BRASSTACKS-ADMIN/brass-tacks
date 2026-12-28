@@ -30,7 +30,7 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);dis
 #hello{position:fixed;inset:0;z-index:50;background:#0a0a0a;color:#f4f4f4;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
 #hello .in{max-width:520px;width:100%;margin:auto;display:flex;flex-direction:column;gap:16px}#hello h3{margin:0;font-size:clamp(30px,9vw,42px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
 #hello ol{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:10px}#hello li{counter-increment:a;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:#161616;border:1px solid #2c2c2c;border-radius:14px;padding:12px;font-size:17px;line-height:1.35}#hello li::before{content:counter(a);width:40px;height:40px;border-radius:50%;background:#e10600;display:grid;place-items:center;font-weight:900;font-size:20px}
-#hello svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#ff4d45;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hello .go1{min-height:84px;font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase;border-radius:18px}#hello p:not(.brand){color:#b9b9b9}#hello{--accent:#e10600;--soft:#202020;--ink:#f4f4f4;--card:#161616;--line:#2c2c2c;--accent-text:#ff4d45}#menu{background:none;border:0;padding:0;width:44px;min-height:44px;display:grid;place-items:center}#menu svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}body:not(.idle) #menu{display:none}
+#hello svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#ff4d45;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.btnl{display:grid;place-items:center;min-height:48px;border:1.5px solid #2c2c2c;border-radius:12px;background:#161616;color:#f4f4f4;font-weight:600;text-decoration:none}#hello .go1{min-height:84px;font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase;border-radius:18px}#hello p:not(.brand){color:#b9b9b9}#hello{--accent:#e10600;--soft:#202020;--ink:#f4f4f4;--card:#161616;--line:#2c2c2c;--accent-text:#ff4d45}#menu{background:none;border:0;padding:0;width:44px;min-height:44px;display:grid;place-items:center}#menu svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}body:not(.idle) #menu{display:none}
 #sheet{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}#sheet::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--veil),var(--veil)),var(--img) 0 0/512px}
 #sheet header{justify-content:space-between}#sheet header b{font-size:22px;font-weight:900;font-style:italic;text-transform:uppercase}#sheet section{padding-top:20px}#sheet .w{padding-bottom:0}#sheet .end{padding-bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:13px}
 .th{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:10px 0}.th button{padding:0 0 8px;overflow:hidden;font-size:13px;min-height:96px;display:flex;flex-direction:column;gap:7px}.th i{display:block;width:100%;height:60px;background-size:150px}.th [aria-pressed=true]{outline:3px solid var(--accent-text);outline-offset:1px}
@@ -69,7 +69,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;b
 #list .s i{position:absolute;inset:0 auto 0 0;background:var(--bar)}#list .s span{position:relative}
 #list .n,#list .t{color:var(--dim)}#list .t{text-align:right}#list button,#hist button{background:none;border:0;padding:0;font-size:22px;min-height:44px;color:var(--dim)}
 #msg{margin:0 0 12px;padding:12px 14px;border-radius:12px;background:#232323;color:#e8e8e8;border-left:3px solid #e10600}#msg button{margin-top:10px}
-.go{display:flex;gap:10px;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4}.framed header{padding-right:72px}.go button{flex:1;white-space:nowrap;padding:0 8px;min-height:104px;font-size:clamp(28px,10vw,42px);border-radius:18px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
+.go{order:2;display:flex;gap:10px;position:sticky;bottom:calc(10px + env(safe-area-inset-bottom));z-index:4}.framed header{padding-right:72px}.go button{flex:1;white-space:nowrap;padding:0 8px;min-height:104px;font-size:clamp(28px,10vw,42px);border-radius:18px;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.01em}
 .go #skip{font-size:clamp(22px,6.4vw,32px)}.ready .go #go{font-size:clamp(22px,6.4vw,32px)}.live .go button{min-height:128px}
 .go #go{background:var(--go);color:var(--go-ink);border-color:transparent}
 </style>
@@ -79,10 +79,11 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;b
 <div class="state" id="state" role="status">Press start</div>
 <div class="big" id="big">0.00</div>
 <dl class="stats"><div><dt id="sNL">Shots</dt><dd id="sN">0</dd></div><div><dt id="sFL">First</dt><dd id="sF">–</dd></div><div><dt id="sBL">Best split</dt><dd id="sB">–</dd></div><div><dt id="sAL">Avg split</dt><dd id="sA">–</dd></div></dl>
-<div class="plan" id="plan"><label>Reps<select id="reps"><option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="0">Until I stop</option></select></label><label>Par, seconds<input id="par2" type="number" inputmode="decimal" min="0.5" max="120" step="0.1" placeholder="None"></label></div>
+<div class="plan" id="plan"><label id="shL">Shots<select id="sh"><option value="0">Any</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="15">15</option><option value="18">18</option><option value="20">20</option><option value="24">24</option><option value="30">30</option></select></label><label id="repL">Reps<select id="reps"><option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="0">∞</option></select></label><label>Par, sec<input id="par2" type="number" inputmode="decimal" min="0.5" max="120" step="0.1" placeholder="None"></label><label>Ignore first<select id="hd2"><option value="0">Off</option><option value="0.5">0.5 s</option><option value="0.7">0.7 s</option><option value="1">1 s</option><option value="1.5">1.5 s</option><option value="2">2 s</option></select></label></div>
 <div class="card" id="ear" style="padding:12px 14px;margin-bottom:12px"><div class="earh"><b id="earT">Microphone is off</b><span class="heard"></span></div><button id="micGo" class="pri" style="width:100%;min-height:60px;font-size:18px;margin-top:8px">Turn on microphone</button><div id="earOn" hidden><div class="bar" aria-hidden="true"><i></i><b></b></div>
-<label class="sl"><span>Less</span><input class="sens" type="range" min="0" max="100" step="1" aria-label="Sensitivity"><span>More</span></label></div></div>
+<label class="sl"><span>Less</span><input class="sens" type="range" min="0" max="100" step="1" aria-label="Sensitivity"><span>More</span></label><p class="hint" style="margin:0">Hears everything here, so you can test it. Ignore first only applies after the beep.</p></div></div>
 <div id="msg" hidden></div>
+<p class="hint" id="fixT" style="margin:0 0 6px" hidden>Wrong time? Tap the rep to change it.</p>
 <ol id="list" aria-label="Shots: split and time"></ol>
 <div class="card" id="re" hidden><p><b>Wrong number of shots?</b> <span id="reN"></span></p><div class="row"><button id="more">Missed some</button><button id="less">Too many</button></div><p class="hint" id="reT"></p><button id="snd">Share this string's sound</button></div>
 <div class="go"><button id="skip" hidden>Ready now</button><button id="go">Start</button></div>
@@ -97,10 +98,10 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;b
 body:not(.idle) .below{display:none}
 #re{padding:12px 14px;margin-bottom:12px}#reN{color:var(--accent-text);font-weight:700}.ends{display:flex;justify-content:space-between;margin:0 0 10px}#snd{width:100%}
 .seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent-text)}body:not(.idle) .seg,body:not(.idle) .plan,body:not(.idle) #ear{display:none}
-.plan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.plan label{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--dim)}
-.plan select,.plan input{display:block;width:100%;border:0;background:none;padding:0;min-height:44px;font-size:26px;font-weight:800;color:var(--ink);appearance:none;-webkit-appearance:none}.plan ::placeholder{color:var(--dim)}
+.plan{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}.plan label{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 10px 4px;font-size:13px;font-weight:600;color:var(--dim)}
+.plan select,.plan input{display:block;width:100%;border:0;background:none;padding:0;min-height:44px;font-size:clamp(20px,5.9vw,26px);font-weight:800;color:var(--ink);appearance:none;-webkit-appearance:none}.plan ::placeholder{color:var(--dim)}
 .plan select{background:linear-gradient(45deg,transparent 50%,var(--dim) 50%) calc(100% - 7px) 55%/7px 7px no-repeat,linear-gradient(135deg,var(--dim) 50%,transparent 50%) 100% 55%/7px 7px no-repeat}
-body.rest{--bg:#1d1d1d;--card:#2a2a2a;--line:#3a3a3a;--go:#fff;--go-ink:#0a0a0a}#list .made{color:var(--ink);font-weight:800}.idle #list{flex:1 0 auto;max-height:none}
+body.rest{--bg:#1d1d1d;--card:#2a2a2a;--line:#3a3a3a;--go:#fff;--go-ink:#0a0a0a}#list .best .s{outline:2px solid var(--accent-text);outline-offset:-2px}#list .made{color:var(--ink);font-weight:800}.idle #list{flex:1 0 auto;max-height:none}
 #hist{list-style:none;padding:0;margin:0}#hist li{border-bottom:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:84px minmax(0,1fr) 44px;gap:4px 10px;align-items:center;font-size:15px}
 #hist b{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}#hist small{color:var(--dim);font-size:13px;display:block}
 #how ol{margin:8px 0;padding-left:20px}#how li{margin:8px 0}
@@ -113,18 +114,20 @@ body.rest{--bg:#1d1d1d;--card:#2a2a2a;--line:#3a3a3a;--go:#fff;--go-ink:#0a0a0a}
 <div class="f"><label for="am">Turn on when the app opens<small>Your iPhone will still ask you to tap Allow each time.</small></label><select id="am" style="width:110px"><option value="1">Yes</option><option value="0">No</option></select></div>
 <div class="row"><button id="chk" class="pri">Check everything</button><button id="fix">Restart microphone</button></div><p class="hint" id="chkT" role="status"></p><ol id="chkL"></ol><div class="row one"><button id="rep" hidden>Send the report</button></div>
 <details><summary>It asks for the microphone every time</summary><p>iPhones ask each time a Home Screen web app opens. Apple has no setting to stop it. Tap Allow once and it stays on until you close the app.</p><p>In Safari itself you can stop the question: tap the menu button in the address bar, then Website Settings, then set Microphone to Allow.</p></details>
-<details><summary>I tapped Don't Allow</summary><p>Close Split Second fully by swiping it away, open it again and tap Allow.</p><p>If it never asks, open iPhone Settings, then Apps, then Safari, then Microphone, and choose Ask or Allow. Then open Split Second again. If that fails, delete the icon and add it to your Home Screen again.</p></details>
+<details><summary>I tapped Don't Allow</summary><p>Close Split Second fully by swiping it away, open it again and tap Allow.</p><p>If it never asks, open the iPhone Settings app, then Apps, then Safari, then Microphone, and choose Ask. If this site is listed as Deny, change it too. Then close and open Split Second. If that fails, delete the icon and add it to your Home Screen again.</p></details>
 <details><summary>It does not hear me</summary><p>Tap Restart microphone, then Check everything. Slide Sensitivity toward More on the main screen. Keep the bottom edge of the phone uncovered, because the microphone is there. End any call and turn off Bluetooth headphones.</p></details>
-<details><summary>It counts noises that are not mine</summary><p>Slide Sensitivity toward Less and move the phone closer to you. For holster noise, raise Holster delay under Timer.</p></details>
+<details><summary>It counts noises that are not mine</summary><p>Slide Sensitivity toward Less and move the phone closer to you. For holster noise in dry fire, keep Dry fire counts on Smart, or raise Ignore first on the main screen.</p></details>
 <details><summary>I cannot hear the beep</summary><p>Press the volume up button while the timer is running, since the phone keeps a separate volume for it. Turn off Bluetooth headphones and speakers.</p></details></div></section>
 <section id="setup" class="w"><h2>Timer</h2><div class="card">
 <div class="f"><label for="mr">Make ready time</label><select id="mr"><option value="0">Skip it</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="tap">Until I tap</option></select></div>
 <div class="f"><label for="dl">Delay after stand by</label><select id="dl"><option value="1,4">Random 1–4 s</option><option value="2,5">Random 2–5 s</option><option value="3,8">Random 3–8 s</option><option value="1,1">Fixed 1 s</option><option value="3,3">Fixed 3 s</option></select></div>
 <div class="f"><label for="par">Par time, seconds<small>Second beep. In dry fire, clicks during that beep are not logged.</small></label><input id="par" type="number" inputmode="decimal" min="0.5" max="120" step="0.1" placeholder="None"></div>
-<div class="f"><label for="hd">Holster delay<small>Dry fire only. Ignores sound this long after the beep, so drawing from a holster does not count.</small></label><select id="hd"><option value="0">Off</option><option value="0.5">0.5 seconds</option><option value="0.7">0.7 seconds</option><option value="1">1 second</option><option value="1.5">1.5 seconds</option></select></div>
+<div class="f"><label for="pk2">Dry fire counts<small>Smart skips holster and gear noise and the trigger reset, and finds the trigger itself.</small></label><select id="pk2"><option value="last">Smart</option><option value="first">First click</option></select></div>
+<div class="f"><label for="hdD">Holster delay, dry fire<small>Ignores all sound this long after the beep.</small></label><select id="hdD"><option value="0">Off</option><option value="0.5">0.5 s</option><option value="0.7">0.7 s</option><option value="1">1 s</option><option value="1.5">1.5 s</option><option value="2">2 s</option></select></div>
+<div class="f"><label for="hdL">Holster delay, live fire<small>Usually Off, since holsters are far quieter than shots. A first shot faster than this would not be counted.</small></label><select id="hdL"><option value="0">Off</option><option value="0.5">0.5 s</option><option value="0.7">0.7 s</option><option value="1">1 s</option><option value="1.5">1.5 s</option><option value="2">2 s</option></select></div>
 <div class="f"><label for="rs">Rest between reps<small>Dry fire reps only. Time to reset the gun.</small></label><select id="rs"><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select></div>
 <div class="f"><label for="vo">Spoken commands</label><select id="vo"><option value="1">On</option><option value="0">Off</option></select></div>
-<div class="f"><label for="gap">Echo guard<small>Ignores sound this long after a shot. Raise it if echoes count as shots.</small></label><select id="gap"><option value="60">0.06 s</option><option value="80">0.08 s</option><option value="100">0.10 s</option><option value="120">0.12 s</option><option value="150">0.15 s</option></select></div></div>
+<div class="f"><label for="gap">Echo guard<small>Ignores sound this long after a shot. Use 0.10 indoors or if echoes count as shots.</small></label><select id="gap"><option value="60">0.06 s</option><option value="80">0.08 s</option><option value="100">0.10 s</option><option value="120">0.12 s</option><option value="150">0.15 s</option></select></div></div>
 </section>
 <section class="w"><h2>Theme</h2><div class="card"><div class="th" id="th"></div><p class="hint">The white, red and black screens during a string stay the same in every theme so you can read them from a distance.</p></div></section>
 <section class="w"><h2>Your data</h2><div class="card"><p class="hint">Everything is saved on this phone only.</p><div class="row"><button id="wipe">Delete all strings</button><button id="reset">Reset settings</button></div></div></section>
@@ -133,7 +136,8 @@ body.rest{--bg:#1d1d1d;--card:#2a2a2a;--line:#3a3a3a;--go:#fff;--go-ink:#0a0a0a}
 <li>Turn the phone's volume all the way up and set it close to you.</li>
 <li>Pick <b>Live fire</b> or <b>Dry fire</b>. Turn on the microphone, snap your fingers and make sure it says Heard. If not, slide Sensitivity toward More.</li>
 <li>Press <b>Start</b>. White screen: make ready. Red: stand by. Black and the beep: go. Press <b>Stop</b> when you finish.</li>
-<li><b>Dry fire reps:</b> choose how many and a par time, then press Start once. It beeps, listens, rests and repeats by itself. Your first click after the holster delay is your time. Reset the gun when you hear the soft chirp.</li>
+<li><b>Dry fire reps:</b> choose how many and a par time, then press Start once. It beeps, listens, rests and repeats by itself. It finds the trigger and skips holster noise. Do not rack the slide until you hear the soft chirp. If a time is wrong, tap that rep to use another sound it heard.</li>
+<li><b>Live fire shots:</b> pick how many you will fire and the timer stops itself after the last one. Pick Any to stop it yourself.</li>
 <li>Tap × beside any shot that was not yours, such as an echo or a neighbor. If several are wrong, tap <b>Missed some</b> or <b>Too many</b>.</li></ol>
 <p class="hint" id="inst">To keep it on your phone: in Safari, tap Share, then Add to Home Screen. After that it opens without a signal.</p>
 <p class="hint">A practice aid, not a certified timer. Range commands and gun safety rules always come first.</p>
@@ -141,7 +145,7 @@ body.rest{--bg:#1d1d1d;--card:#2a2a2a;--line:#3a3a3a;--go:#fff;--go-ink:#0a0a0a}
 <div id="hello" role="dialog" aria-modal="true" aria-label="Welcome" hidden><div class="in">
 <p class="brand" aria-hidden="true" style="flex:none"><span>Split</span><span class="slab"><span>Second</span></span></p>
 <div id="h1" class="in"><h3>Put it on your Home Screen</h3><ol><li><span>Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> in Safari. If you do not see it, tap <b>•••</b> or the menu button in the address bar first.</span></li><li><span>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</span></li><li><span>Close Safari and open <b>Split Second</b> from its new icon.</span></li></ol><button id="hSkip">Just use it in Safari</button></div>
-<div id="h2" class="in" hidden><h3>Turn on the microphone</h3><p style="font-size:17px">It listens for your shots and clicks. Nothing leaves your phone.</p><button id="hMic" class="pri go1">Turn on microphone</button><p id="hErr" role="alert" style="color:#ff6b63"></p><p id="hWhy"></p></div>
+<div id="h2" class="in" hidden><h3>Turn on the microphone</h3><p style="font-size:17px">It listens for your shots and clicks. Nothing leaves your phone.</p><button id="hMic" class="pri go1">Turn on microphone</button><div id="hFix" class="in" hidden style="gap:10px"><p role="alert" style="color:#ff6b63;font-weight:700;font-size:17px" id="hErr"></p><ol id="hSteps"><li><span>Open your iPhone's <b>Settings</b> app.</span></li><li><span>Tap <b>Apps</b>, then <b>Safari</b>.</span></li><li><span>Scroll down to <b>Microphone</b> and choose <b>Ask</b>. If this site is listed as Deny, change it too.</span></li><li><span>Swipe Split Second closed, open it again and tap <b>Turn on microphone</b>.</span></li></ol><a id="hSaf" class="btnl" hidden>Open it in Safari instead</a><button id="hLater">Set this up later</button></div><p id="hWhy"></p></div>
 <div id="h3" class="in" hidden><h3>Snap your fingers 3 times</h3><p class="cnt" id="hN">0</p><div class="bar" aria-hidden="true"><i></i><b></b></div>
 <label class="sl"><span>Less</span><input class="sens" type="range" min="0" max="100" step="1" aria-label="Sensitivity"><span>More</span></label><p id="hTip">Not counting? Slide toward More. Counting by itself? Slide toward Less. Set the phone where you will use it.</p><button id="hDone" class="pri go1">Start using it</button></div></div></div>
 <script>
@@ -206,17 +210,23 @@ const framed=self!==top;
 // Say what actually blocked the microphone, not a guess.
 async function micHelp(e){
   if(e.name==='NotFoundError')return'No microphone was found.';
+  if(e.stage==='sound')return'The microphone was allowed, but the sound did not start. Close the app fully and open it again. ('+e.name+')';
   if(e.name==='NotReadableError')return'Another app is using the microphone. End any call or recording, then press start again.';
-  if(!framed)return'The microphone is blocked for this site. In Safari, tap the button at the left of the address bar, open the website settings and set Microphone to Allow, then reload. From the Home Screen icon, close the app fully, open it again and tap Allow.';
+  if(!framed){
+    const tag=' ('+e.name+')';
+    if(e.name!=='NotAllowedError')return'The microphone could not start. End any call, close the app fully and open it again.'+tag;
+    if(e.asked)return home?"It looks like Don't Allow was tapped. Close the app fully, open it again and tap Allow."+tag:"It looks like Don't Allow was tapped. Reload the page and tap Allow."+tag;
+    return'Your iPhone is set to refuse without asking. Open the iPhone Settings app, tap Apps, then Safari, then Microphone, and choose Ask. Then close this app fully and open it again.'+tag;
+  }
   let st='';try{const p=await Promise.race([self.claude?.use?.('permissions'),new Promise(r=>setTimeout(r,1500))]);st=p?String(await p.state('microphone')):''}catch{}
   return(st==='denied'?'The microphone was turned down for this page. Open the page menu (the three dots at the top), choose Permissions, and allow it.'
     :st==='unavailable'?'Claude does not offer the microphone to pages in this view. Use the GitHub version of the timer instead.'
     :'The microphone is blocked here. If you just tapped Allow, press start once more. If this message stays, use the GitHub version of the timer.')+' ('+e.name+(st?', '+st:'')+')';
 }
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
-const cfg=Object.assign({mr:'5',dl:'2,5',par:'',vo:'1',gap:'80',mode:'live',lv:{},reps:'1',rs:'5',hd:'0.5',am:'1',theme:'blackout',sens:{}},store('st.cfg')||{});
+const cfg=Object.assign({mr:'5',dl:'2,5',par:'',vo:'1',gap:'80',mode:'live',lv:{},reps:'1',sh:'0',rs:'5',hdD:'0.7',hdL:'0',pk2:'last',am:'1',theme:'blackout',sens:{}},store('st.cfg')||{});
 let hist=store('st.hist')||[], gone=null;
-let ctx,node,stream,micOn=false,phase='idle',run=0,t0=0,start=0,shots=[],raf=0,osc=[],skipFn=null,lock=null,cur=null,busy=false,cut=0,rec=null,set=null;
+let ctx,node,stream,micOn=false,phase='idle',run=0,t0=0,start=0,shots=[],raf=0,osc=[],skipFn=null,lock=null,cur=null,busy=false,cut=0,rec=null,set=null,want=0;
 
 /* ---- audio ---- */
 const tell=m=>node&&(node.port?node.port.postMessage(m):node.det.msg(m));
@@ -224,12 +234,22 @@ const tell=m=>node&&(node.port?node.port.postMessage(m):node.det.msg(m));
 const SENS={live:50,dry:65}; if(!SENS[cfg.mode])cfg.mode='live'; if(!cfg.sens||typeof cfg.sens!=='object')cfg.sens={};
 const sens=()=>cfg.sens[cfg.mode]??SENS[cfg.mode], dB=v=>Math.pow(10,v/20), isDry=()=>cfg.mode==='dry';
 const params=(v=sens())=>isDry()?{dry:{floor:dB(-26-.36*v),ratio:14*Math.pow(3/14,v/100)},gap:Math.max(.15,cfg.gap/1000)}:{dry:null,thr:dB(-.5-23.5*(v/100)**2),gap:cfg.gap/1000};
+// Sound to ignore after the beep. Never longer than a par time allows.
+const skipFor=par=>{const v=+cfg[isDry()?'hdD':'hdL'];return par?Math.min(v,Math.max(0,par-.2)):v};
+// Which click is the time of a dry rep: the last one (holster and gear noise comes before the trigger) or the first
+const clickOf=(t,p)=>p==='last'?t[trigger(t)]:t[0];
+// Holster and gear come before the trigger, so start from the last sound. A trigger reset follows closely after a longer pause (the sights settling), so step back over it.
+function trigger(t){let i=t.length-1;while(i>0){const g=t[i]-t[i-1],b=t[i-1]-(i>1?t[i-2]:.4);if(g<.6&&b>g*1.2)i--;else break}return i}
 const setSens=v=>{cfg.sens={...cfg.sens,[cfg.mode]:Math.max(0,Math.min(100,Math.round(v)))};store('st.cfg',cfg);tell(params());showMode()};
 let onBeep=null,onSnap=null,errs=[];
 let gotSound=false,pkAt=0,liveAt=0,openedAt=0,fixAt=0,fixes=0,micP=null,keep=null,heardN=0,hitT=0;
 function onMsg(m){
   if(m.pcm){if(rec&&m.id===rec.id&&rec.n<rec.sr*180){rec.parts.push(m);rec.n+=m.pcm.length}return}
-  if(m.shot!==undefined&&phase==='live'){shots.push(m.shot);draw()}
+  if(m.shot!==undefined&&phase==='live'){
+    const n=set?0:want;if(n&&shots.length>=n)return; // echo after the last shot
+    shots.push(m.shot);draw();
+    if(n&&shots.length===n){const me=run;setTimeout(()=>{if(me===run&&phase==='live'){finish();if(ctx){tell({hold:ctx.currentTime+.6});beep(ctx.currentTime+.05,1100,.12);beep(ctx.currentTime+.25,1100,.12)}}},450)}
+  }
   if(m.heard&&onBeep)onBeep(m.heard);
   if(m.heard&&phase==='live'){start=m.heard;draw()}
   if(m.snap){onSnap?.();heardN++;ear();document.querySelectorAll('.bar').forEach(b=>b.classList.add('hit'));clearTimeout(hitT);hitT=setTimeout(()=>document.querySelectorAll('.bar').forEach(b=>b.classList.remove('hit')),220)}
@@ -255,10 +275,19 @@ setInterval(()=>{if(!micOn||micP||document.hidden)return;if(ctx.state!=='running
 async function openMic1(force){
   if(!force&&alive()){await wake();return}
   closeAudio();
-  try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
   if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(new Error,{name:'NotAllowedError'});
-  try{stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1}})}
-  catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;stream=await navigator.mediaDevices.getUserMedia({audio:true})}
+  const kind=v=>{try{if(navigator.audioSession)navigator.audioSession.type=v}catch{}}; kind('auto'); // a leftover sound setting can block the question
+  const t0=performance.now(), best={echoCancellation:false,noiseSuppression:false,autoGainControl:false,channelCount:1};
+  try{stream=await navigator.mediaDevices.getUserMedia({audio:best})}
+  catch(e){
+    if(e.name==='NotFoundError'||performance.now()-t0>700){e.asked=e.name==='NotAllowedError';throw e} // nobody taps faster than that, so a quick no came from the phone
+    try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(f){f.asked=performance.now()-t0>1200&&f.name==='NotAllowedError';throw f}
+    try{await stream.getAudioTracks()[0].applyConstraints(best)}catch{}
+  }
+  kind('play-and-record');
+  try{await startSound()}catch(e){try{e.stage='sound'}catch{}closeAudio();throw e}
+}
+async function startSound(){
   ctx=new(window.AudioContext||webkitAudioContext)({latencyHint:'interactive'});
   await wake();
   await loadVoice();
@@ -315,8 +344,8 @@ async function begin(noMic){
     return;
   }
   busy=false;$('go').disabled=false; if(me!==run||!ctx)return;
-  rec=null; shots=[];cut=0;cur=null;set=null;
-  if(cfg.mode==='dry'&&cfg.reps!=='1')set={n:+cfg.reps||Infinity,par:+cfg.par,reps:[],last:null};
+  rec=null; shots=[];cut=0;cur=null;set=null;want=isDry()?0:+cfg.sh;
+  if(isDry())set={n:+cfg.reps||Infinity,pick:cfg.pk2==='first'?'first':'last',par:+cfg.par,reps:[],last:null};
   start=t0=0;draw();big('0.00');scrollTo(0,0);
   navigator.wakeLock?.request('screen').then(l=>{if(me===run)lock=l;else l.release()}).catch(()=>{});
   if(cfg.mr!=='0'){
@@ -330,13 +359,13 @@ async function begin(noMic){
   }
   if(!set)return void oneString(me);
   for(let i=1;;i++){ // hands-free: beep, listen, rest, again
-    await oneString(me,'Rep '+i+(set.n<1/0?' of '+set.n:'')); if(me!==run)return;
+    await oneString(me,set.n===1?'Go':'Rep '+i+(set.n<1/0?' of '+set.n:'')); if(me!==run)return;
     while(1){await wait(50);if(me!==run)return;
       if(phase!=='live')continue; const now=ctx.currentTime;
-      if(set.par?now>=start+set.par+.8:now>=start+10||shots.length&&now>=shots[0]+1.2)break}
+      if(set.par?now>=start+set.par+.8:now>=start+10||shots.length&&now>=(set.pick==='last'?shots.at(-1)+1.5:shots[0]+1.2))break}
     cancelAnimationFrame(raf);tell({mode:'off'});osc=[];
-    set.reps.push(shots.map(s=>Math.max(0,s-start)));shots=[];
-    if(i>=set.n){set.done=true;finish();speak('Set complete');return}
+    {const t=shots.map(s=>Math.max(0,s-start));if(t.length&&set.pick==='last'){const k=trigger(t);t.unshift(...t.splice(k,1))}set.reps.push(t)}shots=[]; // the chosen click is kept first, the other sounds after it
+    if(i>=set.n){set.done=true;const many=set.n>1;finish();if(many)speak('Set complete');return}
     setPhase('rest','Next rep in');tell({hold:ctx.currentTime+.4});beep(ctx.currentTime+.02,1100,.12);draw();
     const end=performance.now()+cfg.rs*1000;
     while(performance.now()<end){big(Math.ceil((end-performance.now())/1000));await wait(80);if(me!==run)return}
@@ -354,11 +383,11 @@ async function oneString(me,label){
   const [a,b]=cfg.dl.split(',').map(Number); t0=ctx.currentTime+a+Math.random()*(b-a);
   beep(t0); const par=+cfg.par; if(par)beep(t0+par,2400,BEEP,'sine',.015);
   const lag=Math.min(.3,(ctx.outputLatency||0)+(ctx.baseLatency||0)+.02);
-  start=t0+lag; if(micOn&&!set)rec={id:me,sr:ctx.sampleRate,parts:[],n:0,t0,par,start,cut:0}; tell({mode:'live',id:set?0:me,t0,dur:BEEP,par,skip:isDry()?+cfg.hd:0,...params()});
+  start=t0+lag; if(micOn&&!set)rec={id:me,sr:ctx.sampleRate,parts:[],n:0,t0,par,start,cut:0}; tell({mode:'live',id:set?0:me,t0,dur:BEEP,par,skip:skipFor(par),...params()});
   const loop=()=>{ if(me!==run||!ctx)return;
-    if(phase==='standby'&&ctx.currentTime>=t0)setPhase('live',label||'Go');
+    if(phase==='standby'&&ctx.currentTime>=t0)setPhase('live',label||(want?'Go for '+want:'Go'));
     if(phase==='live'){const e=Math.max(0,ctx.currentTime-start);
-      if(!shots.length)big(f2(e));else if(!set)$('state').textContent='Running '+e.toFixed(1)}
+      if(!shots.length)big(f2(e));else if(!set)$('state').textContent=want?shots.length+' of '+want:'Running '+e.toFixed(1)}
     raf=requestAnimationFrame(loop)}; loop();
 }
 function finish(){
@@ -369,13 +398,13 @@ function finish(){
   if(rec)rec.cut=cut;
   if(cut){shots=shots.filter(s=>s<cut);cut=0}
   if(set){
-    const {reps,par,done}=set;set=null;rec=null;if(was==='live'&&!done&&shots.length)reps.push(shots.map(s=>Math.max(0,s-start)));shots=[];
+    const {reps,par,done,pick}=set;set=null;rec=null;if(was==='live'&&!done&&shots.length){const t=shots.map(s=>Math.max(0,s-start));if(pick==='last')t.unshift(...t.splice(trigger(t),1));reps.push(t)}shots=[];
     const heard=reps.some(t=>t.length);
     setPhase('idle',!reps.length?'Press start':heard&&reps.length>1?'Best of '+reps.length:reps.length+(reps.length===1?' rep done':' reps done'));
     if(heard){cur={d:Date.now(),set:reps,par};hist.unshift(cur);hist=hist.slice(0,200);save()}else{big('0.00');if(reps.length&&micOn)say('No clicks were heard. Slide Sensitivity toward More, snap your fingers and watch for Heard. If nothing shows, open Settings and tap Check everything.')}
     draw();return;
   }
-  setPhase('idle',was==='live'?(shots.length?'String saved':micOn?'No shots heard':'Stopped'):'Press start');
+  setPhase('idle',was==='live'?(shots.length?(want?(shots.length<want?'Heard ':'')+shots.length+(shots.length<want?' of '+want:shots.length===1?' shot done':' shots done'):'String saved'):micOn?'No shots heard':'Stopped'):'Press start');
   if(was==='live'&&shots.length){cur={d:Date.now(),t:shots.map(s=>Math.max(0,s-start))};hist.unshift(cur);hist=hist.slice(0,200);save()}
   else if(was==='live'){if(!shots.length)$('list').textContent='';big(f2(el));if(micOn)say('If you did fire, tap Missed some.')}
   else{big('0.00');rec=null}
@@ -389,8 +418,8 @@ function sound(){ // one continuous piece, with any gap left silent
 }
 function countAt(x,v){
   let zero=rec.start;const out=[],d=new Detector(rec.sr,m=>{if(m.heard)zero=m.heard;if(m.shot!==undefined&&(!rec.cut||m.shot<rec.cut))out.push(m.shot)});
-  d.msg({mode:'live',t0:rec.t0,dur:BEEP,par:rec.par,skip:isDry()?+cfg.hd:0,...params(v)});d.run(x,rec.parts[0].at);
-  return out.map(s=>Math.max(0,s-zero));
+  d.msg({mode:'live',t0:rec.t0,dur:BEEP,par:rec.par,skip:skipFor(rec.par),...params(v)});d.run(x,rec.parts[0].at);
+  const t=out.map(s=>Math.max(0,s-zero));return want?t.slice(0,want):t;
 }
 // Move the level just far enough to change the count, and keep it for next time.
 function recount(dir){
@@ -401,7 +430,7 @@ function recount(dir){
   setSens(v);
   if(t.length){if(cur&&hist.includes(cur))cur.t=t;else{cur={d:cur?.d||Date.now(),t};hist.unshift(cur)}}
   else{hist=hist.filter(h=>h!==cur);cur=null;shots=[];big('0.00')}
-  $('state').textContent=t.length?'String saved':'No shots heard';hush();save();draw();$('reT').textContent='Fixed, and remembered for next time.';
+  $('state').textContent=t.length?(want?t.length+' of '+want:'String saved'):'No shots heard';hush();save();draw();$('reT').textContent='Fixed, and remembered for next time.';
 }
 function wav(){
   const x=sound(),b=new DataView(new ArrayBuffer(44+x.length*2)),w=(o,t)=>[...t].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));
@@ -411,34 +440,35 @@ function wav(){
 }
 const stats=t=>{const s=t.slice(1).map((v,i)=>v-t[i]);return{s,best:s.length?Math.min(...s):null,avg:s.length?(t.at(-1)-t[0])/s.length:null}};
 // A set of reps: the time that counts is the last shot of each rep.
-function setStats(reps,par){const e=reps.filter(t=>t.length).map(t=>t[0]);
+function setStats(reps,par,pick){const e=reps.filter(t=>t.length).map(t=>clickOf(t,pick));
   return{e,best:e.length?Math.min(...e):null,avg:e.length?e.reduce((a,b)=>a+b,0)/e.length:null,made:par?e.filter(v=>v<=par).length:null}}
 const lab=(...l)=>['sNL','sFL','sBL','sAL'].forEach((i,k)=>$(i).textContent=l[k]), num=(...v)=>['sN','sF','sB','sA'].forEach((i,k)=>$(i).textContent=v[k]);
 const n2=v=>v===null||v===undefined?'–':f2(v);
 function drawSet(){
-  const reps=set?set.reps:cur.set,par=set?set.par:cur.par,q=setStats(reps,par),top=Math.max(.01,par||0,...q.e);
+  const reps=set?set.reps:cur.set,par=set?set.par:cur.par,pick=set?set.pick:'first',q=setStats(reps,par),top=Math.max(.01,par||0,...q.e);
   lab(set?'Rep':'Reps',par?'Made par':'Last','Best','Average');
-  num(set?Math.min(reps.length+(phase==='rest'?0:1),set.n):reps.length,par?(reps.length?q.made+'/'+reps.length:'–'):n2(reps.at(-1)?.[0]),n2(q.best),n2(q.avg));
+  num(set?Math.min(reps.length+(phase==='rest'?0:1),set.n):reps.length,par?(reps.length?q.made+'/'+reps.length:'–'):n2(reps.length?reps.at(-1)[0]:null),n2(q.best),n2(q.avg));
   if(phase==='idle')big(n2(q.best));
-  if(phase==='live'&&shots.length)big(f2(Math.max(0,shots[0]-start)));
-  const rows=reps.map((t,i)=>{const v=t[0];return`<li><span class="n">${i+1}</span><span class="s"><i style="width:${v===undefined?0:Math.min(100,v/top*100)}%"></i><span>${v===undefined?'Nothing heard':f2(v)}</span></span><span class="t${par&&v<=par?' made':''}">${v===undefined?'':par?(v<=par?'Made':'Late'):''}</span>${phase==='idle'?`<button data-i="${i}" aria-label="Remove rep ${i+1}">×</button>`:''}</li>`});
+  if(phase==='live'&&shots.length){const t=shots.map(s=>Math.max(0,s-start));big(f2(clickOf(t,pick)))}
+  const rows=reps.map((t,i)=>{const v=t[0];return`<li><span class="n">${i+1}</span><span class="s"${phase==='idle'&&t.length>1?` data-r="${i}" role="button" tabindex="0" aria-label="Rep ${i+1}, tap to use another sound"`:''}><i style="width:${v===undefined?0:Math.min(100,v/top*100)}%"></i><span>${v===undefined?'Nothing heard':f2(v)}</span></span><span class="t${par&&v<=par?' made':''}">${v===undefined?'':par?(v<=par?'':'+')+f2(v-par):t.length>1&&phase==='idle'?'1 of '+t.length:''}</span>${phase==='idle'?`<button data-i="${i}" aria-label="Remove rep ${i+1}">×</button>`:''}</li>`});
   $('list').innerHTML=(phase==='idle'?rows:rows.reverse()).join(''); if(phase!=='idle')$('list').scrollTop=0;
-  $('re').hidden=true;
+  $('re').hidden=true;$('fixT').hidden=!(phase==='idle'&&reps.some(t=>t.length>1));
 }
 function draw(){
+  $('ear').style.order=cur?1:0; // results come first, the listening bar after them
   if(set||cur?.set)return drawSet();
-  lab('Shots','First','Best split','Avg split');
+  lab('Shots','First','Best split','Avg split');$('fixT').hidden=true;
   const t=cur?cur.t:shots.map(s=>Math.max(0,s-start)), st=stats(t), top=Math.max(.01,...t.map((v,i)=>i?st.s[i-1]:v));
   $('sN').textContent=t.length;$('sF').textContent=t.length?f2(t[0]):'–';$('sB').textContent=st.best===null?'–':f2(st.best);$('sA').textContent=st.avg===null?'–':f2(st.avg);
   if(t.length)big(f2(t.at(-1)));
-  $('list').innerHTML=t.map((v,i)=>{const s=i?st.s[i-1]:v;return`<li><span class="n">${i+1}</span><span class="s"><i style="width:${s/top*100}%"></i><span>${f2(s)}</span></span><span class="t">${f2(v)}</span>${cur?`<button data-i="${i}" aria-label="Remove shot ${i+1}">×</button>`:''}</li>`}).join('');
+  $('list').innerHTML=t.map((v,i)=>{const s=i?st.s[i-1]:v;return`<li${i&&t.length>2&&s===st.best?' class="best"':''}><span class="n">${i+1}</span><span class="s"><i style="width:${s/top*100}%"></i><span>${f2(s)}</span></span><span class="t">${f2(v)}</span>${cur?`<button data-i="${i}" aria-label="Remove shot ${i+1}">×</button>`:''}</li>`}).join('');
   if(phase==='live')$('list').scrollTop=1e6;
   $('re').hidden=phase!=='idle'||!rec;$('reT').textContent='';$('reN').textContent=t.length+(t.length===1?' shot':' shots');
 }
 function save(){store('st.hist',hist);drawHist()}
 function drawHist(){
   $('none').hidden=hist.length>0;$('copy').hidden=!hist.length;$('undo').hidden=!gone;
-  $('hist').innerHTML=hist.map((h,i)=>{if(h.set){const q=setStats(h.set,h.par);return`<li><b>${n2(q.best)}</b><span>${h.set.length} dry reps, average ${n2(q.avg)}${h.par?`, made ${f2(h.par)} par ${q.made} of ${h.set.length}`:''}<small>${new Date(h.d).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><button data-i="${i}" aria-label="Delete set">×</button></li>`}const s=stats(h.t);return`<li><b>${f2(h.t.at(-1))}</b><span>${h.t.length} shot${h.t.length>1?'s':''}, first ${f2(h.t[0])}${s.avg===null?'':', avg split '+f2(s.avg)}<small>${new Date(h.d).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><button data-i="${i}" aria-label="Delete string">×</button></li>`}).join('');
+  $('hist').innerHTML=hist.map((h,i)=>{if(h.set){const q=setStats(h.set,h.par,h.pick);return`<li><b>${n2(q.best)}</b><span>${h.set.length} dry rep${h.set.length>1?'s':''}, average ${n2(q.avg)}${h.par?`, made ${f2(h.par)} par ${q.made} of ${h.set.length}`:''}<small>${new Date(h.d).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><button data-i="${i}" aria-label="Delete set">×</button></li>`}const s=stats(h.t);return`<li><b>${f2(h.t.at(-1))}</b><span>${h.t.length} shot${h.t.length>1?'s':''}, first ${f2(h.t[0])}${s.avg===null?'':', avg split '+f2(s.avg)}<small>${new Date(h.d).toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}</small></span><button data-i="${i}" aria-label="Delete string">×</button></li>`}).join('');
 }
 function say(t,b,fn){$('msg').hidden=false;$('msg').textContent=t;if(b){const x=document.createElement('button');x.textContent=b;x.onclick=fn;$('msg').append(document.createElement('br'),x)}}
 const hush=()=>$('msg').hidden=true;
@@ -448,14 +478,16 @@ $('go').onpointerdown=()=>{if(phase==='live'&&ctx){const c=cut=ctx.currentTime-.
 $('go').onclick=()=>phase==='idle'?begin():finish();
 $('skip').onclick=()=>skipFn?.();
 $('mic').onclick=async()=>{if(micOn){if(phase!=='idle')finish();else run++;cfg.mic=false;store('st.cfg',cfg);closeAudio()}else{const w=await micOnNow();if(w)say(w)}};
-$('list').onclick=e=>{const b=e.target.closest('button');if(!b||!cur)return;if(cur.set){cur.set.splice(+b.dataset.i,1);if(!cur.set.some(t=>t.length)){hist=hist.filter(h=>h!==cur);cur=null;big('0.00')}save();draw();return}cur.t.splice(+b.dataset.i,1);if(!cur.t.length){hist=hist.filter(h=>h!==cur);cur=null;shots=[];big('0.00')}save();draw()};
+$('list').onclick=e=>{const p=e.target.closest('[data-r]');if(p&&cur?.set){const t=cur.set[+p.dataset.r],o=[...t].sort((a,b)=>a-b),n=o[(o.indexOf(t[0])+1)%o.length];t.splice(t.indexOf(n),1);t.unshift(n);save();draw();return}
+  const b=e.target.closest('button');if(!b||!cur)return;if(cur.set){cur.set.splice(+b.dataset.i,1);if(!cur.set.some(t=>t.length)){hist=hist.filter(h=>h!==cur);cur=null;big('0.00')}save();draw();return}cur.t.splice(+b.dataset.i,1);if(!cur.t.length){hist=hist.filter(h=>h!==cur);cur=null;shots=[];big('0.00')}save();draw()};
 $('hist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;gone=[i,hist[i]];hist.splice(i,1);save()};
 $('undo').onclick=()=>{if(!gone)return;hist.splice(gone[0],0,gone[1]);gone=null;save()};
-$('copy').onclick=async()=>{const t=hist.map(h=>new Date(h.d).toLocaleString()+(h.set?'\tdry reps '+h.set.length+(h.par?'\tpar '+f2(h.par):'')+'\ttimes '+h.set.map(t=>t.length?f2(t[0]):'none').join(' '):'\ttotal '+f2(h.t.at(-1))+'\tfirst '+f2(h.t[0])+'\tsplits '+(stats(h.t).s.map(f2).join(' ')||'none'))).join('\n');
+$('copy').onclick=async()=>{const t=hist.map(h=>new Date(h.d).toLocaleString()+(h.set?'\tdry reps '+h.set.length+(h.par?'\tpar '+f2(h.par):'')+'\ttimes '+h.set.map(t=>t.length?f2(clickOf(t,h.pick)):'none').join(' '):'\ttotal '+f2(h.t.at(-1))+'\tfirst '+f2(h.t[0])+'\tsplits '+(stats(h.t).s.map(f2).join(' ')||'none'))).join('\n');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy all as text',1500)};
-for(const k of['mr','dl','par','vo','gap','reps','rs','hd','am']){$(k).value=cfg[k];if($(k).value!==String(cfg[k])&&k!=='par')$(k).value=cfg[k]=k==='reps'?'1':k==='hd'?'0.5':k==='am'?'1':'5';$(k).onchange=()=>{let v=$(k).value;if(k==='par'){v=+v>=.5?String(Math.min(120,+v)):'';$(k).value=v}cfg[k]=v;if(k==='par')$('par2').value=v;store('st.cfg',cfg);tell(params())}}
+for(const k of['mr','dl','par','vo','gap','reps','sh','rs','hdD','hdL','pk2','am']){$(k).value=cfg[k];if($(k).value!==String(cfg[k])&&k!=='par')$(k).value=cfg[k]=k==='reps'?'1':k==='sh'?'0':({hdD:'0.7',hdL:'0',pk2:'last',am:'1'})[k]||'5';$(k).onchange=()=>{let v=$(k).value;if(k==='par'){v=+v>=.5?String(Math.min(120,+v)):'';$(k).value=v}cfg[k]=v;if(k==='par')$('par2').value=v;if(k==='hdD'||k==='hdL')showMode();store('st.cfg',cfg);tell(params())}}
 $('par2').value=cfg.par;$('par2').onchange=()=>{$('par').value=$('par2').value;$('par').onchange()};
-function showMode(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.mode));document.querySelectorAll('.sens').forEach(e=>e.value=sens());$('plan').hidden=cfg.mode!=='dry'}
+function showMode(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.mode));document.querySelectorAll('.sens').forEach(e=>e.value=sens());$('repL').hidden=!isDry();$('shL').hidden=isDry();$('hd2').value=cfg[isDry()?'hdD':'hdL']}
+$('hd2').onchange=()=>{const k=isDry()?'hdD':'hdL';$(k).value=$('hd2').value;$(k).onchange()};
 $('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m||busy)return;cfg.mode=m;store('st.cfg',cfg);tell(params());heardN=0;rec=null;ear();showMode();draw()};
 $('more').onclick=()=>recount(-1);$('less').onclick=()=>recount(1);
 function ear(){
@@ -474,7 +506,7 @@ addEventListener('pointerdown',()=>{if(ctx&&ctx.state!=='running')ctx.resume().t
 const home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches, iOS=/iP(hone|ad|od)/.test(navigator.userAgent);
 const page=n=>{for(const i of[1,2,3])$('h'+i).hidden=i!==n;$('hello').scrollTop=0};
 /* ---- settings ---- */
-const VERSION='3.0', THEMES=[['blackout','Blackout','#000000'],['light','Light','#ffffff'],['topo','Topographic','#000000'],['night','Night','#000000'],['woodland','Woodland','#12150d'],['transitional','Transitional','#1b1d14'],['arid','Arid','#221c13'],['digital','Digital','#10170e'],['tiger','Tiger Stripe','#14140c'],['fleck','Fleck','#11150d'],['alpine','Alpine','#f6f8f9']];
+const VERSION='3.4', THEMES=[['blackout','Blackout','#000000'],['light','Light','#ffffff'],['topo','Topographic','#000000'],['night','Night','#000000'],['woodland','Woodland','#12150d'],['transitional','Transitional','#1b1d14'],['arid','Arid','#221c13'],['digital','Digital','#10170e'],['tiger','Tiger Stripe','#14140c'],['fleck','Fleck','#11150d'],['alpine','Alpine','#f6f8f9']];
 function theme(id){
   const t=THEMES.find(x=>x[0]===id)||THEMES[0];cfg.theme=t[0];store('st.cfg',cfg);
   if(t[0]==='blackout')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t[0];
@@ -518,7 +550,7 @@ $('chk').onclick=async()=>{
   }catch(e){add(false,'The check stopped early',String(e&&e.message||e))}
   onBeep=onSnap=null;go.disabled=false;
   const bad=L.filter(x=>!x[0]).length;$('chkT').textContent=bad?bad+(bad===1?' thing needs':' things need')+' attention.':'Everything works.';
-  report=['Split Second '+VERSION,new Date().toLocaleString(),navigator.userAgent,'home screen '+home+', mode '+cfg.mode+', sensitivity '+sens()+', holster delay '+cfg.hd+', echo guard '+cfg.gap,'sample rate '+(ctx?ctx.sampleRate:'none')+', beep delay '+delay+' ms, engine '+(node?node.port?'worklet':'fallback':'none'),...L.map(x=>(x[0]?'OK   ':'FAIL ')+x[1]),...errs.slice(-5).map(x=>'error '+x)].join('\n');
+  report=['Split Second '+VERSION,new Date().toLocaleString(),navigator.userAgent,'home screen '+home+', mode '+cfg.mode+', sensitivity '+sens()+', holster delay '+cfg.hdD+'/'+cfg.hdL+', counts '+cfg.pk2+', echo guard '+cfg.gap,'sample rate '+(ctx?ctx.sampleRate:'none')+', beep delay '+delay+' ms, engine '+(node?node.port?'worklet':'fallback':'none'),...L.map(x=>(x[0]?'OK   ':'FAIL ')+x[1]),...errs.slice(-5).map(x=>'error '+x)].join('\n');
   $('rep').hidden=false;
 };
 $('rep').onclick=async()=>{if(navigator.share){try{await navigator.share({text:report})}catch{}return}try{await navigator.clipboard.writeText(report);$('rep').textContent='Copied'}catch{$('rep').textContent='Copy was blocked'}setTimeout(()=>$('rep').textContent='Send the report',1500)};
@@ -527,10 +559,20 @@ twice('wipe','Delete all strings',()=>{hist=[];cur=null;gone=null;rec=null;shots
 twice('reset','Reset settings',()=>{try{localStorage.removeItem('st.cfg')}catch{}location.reload()});
 const oops=m=>{errs.push(String(m).slice(0,160));if(phase!=='idle')finish();say('Something went wrong. Open Settings and tap Check everything.')};
 addEventListener('error',e=>{if(e.message)oops(e.message)});addEventListener('unhandledrejection',e=>{const n=e.reason&&e.reason.name;if(n!=='AbortError'&&n!=='NotAllowedError')oops(e.reason&&e.reason.message||e.reason)});
-function welcome(){sheet(false);cfg.mode='dry';showMode();draw();$('hello').hidden=false;$('hErr').textContent='';page(home||framed?2:1);
+function welcome(){sheet(false);$('hMic').textContent='Turn on microphone';$('hWhy').hidden=false;cfg.mode='dry';showMode();draw();$('hello').hidden=false;$('hFix').hidden=true;page(home||framed?2:1);
   $('hWhy').textContent=home?'Tap Allow when your iPhone asks. It asks each time you open the app. Apple gives Home Screen apps no setting to turn that off, but one tap keeps it on the whole time the app is open.':'Tap Allow when your phone asks. To stop Safari asking again, tap the menu button in the address bar, open Website Settings and set Microphone to Allow.'}
 $('hSkip').onclick=()=>page(2);
-$('hMic').onclick=async()=>{$('hErr').textContent='';$('hMic').disabled=true;const w=await micOnNow();$('hMic').disabled=false;if(w)$('hErr').textContent=w;else{heardN=0;ear();page(3)}};
+$('hSaf').href='x-safari-'+location.href.split(/[?#]/)[0];
+$('hLater').onclick=()=>$('hDone').onclick();
+$('hMic').onclick=async()=>{
+  $('hFix').hidden=true;$('hMic').disabled=true;let bad=null;
+  try{await openMic()}catch(e){bad=e;ear()}
+  $('hMic').disabled=false;
+  if(!bad){heardN=0;ear();page(3);return}
+  const refused=bad.name==='NotAllowedError'&&!bad.asked&&!framed;
+  $('hErr').textContent=refused?'Your iPhone said no without asking you. Here is how to make it ask:':await micHelp(bad);
+  $('hSteps').hidden=!refused;$('hSaf').hidden=!(home&&iOS&&bad.name==='NotAllowedError');$('hWhy').hidden=refused;$('hFix').hidden=false;$('hMic').textContent='Try again';
+};
 $('hDone').onclick=()=>{$('hello').hidden=true;store('st.hi',1);heardN=0;ear();scrollTo(0,0)};
 $('again').onclick=()=>welcome();
 document.addEventListener('visibilitychange',()=>{
