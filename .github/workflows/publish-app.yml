@@ -1,0 +1,47 @@
+# Fast publish: puts app changes live in a couple of minutes, without checking dealer prices.
+# Starts by itself whenever you commit. It reuses the prices from the last full publish.
+name: Publish app only (fast)
+on:
+  push:
+    branches: [main]
+    paths-ignore: ['crawler/**', 'logos/**', 'proxy/**', 'tests/**', '**.md', '**.txt']
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get the prices from the last full publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p old
+          for id in $(gh run list --workflow prices.yml --status success --limit 8 --json databaseId --jq '.[].databaseId'); do
+            if gh run download "$id" --name github-pages --dir old; then break; fi
+          done
+          if [ ! -f old/artifact.tar ]; then echo "::error::No saved prices found. Run 'Refresh prices and publish' once, then try again. Nothing was changed."; exit 1; fi
+          mkdir -p old/site && tar -xf old/artifact.tar -C old/site
+          test -s old/site/data/index.json
+      - name: Put the new app files with those prices
+        run: |
+          mkdir -p site
+          rsync -a --exclude site --exclude old --exclude prev --exclude crawler --exclude proxy --exclude tests --exclude node_modules --exclude .git --exclude .github --exclude '*.md' --exclude package.json --exclude '*.txt' ./ site/
+          rm -rf site/data && cp -r old/site/data site/data
+          test -s site/index.html && test -s site/data/index.json
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v4
