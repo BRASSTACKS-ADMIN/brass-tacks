@@ -1,7 +1,8 @@
 // Offline support. Loads the newest version when there is signal, the saved copy when there is not.
-const CACHE='split-second-v1', FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
-const OK=new Set(FILES.map(f=>new URL(f,self.registration.scope).href));
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+const CACHE='split-second-v4', FILES=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
+const THEMES=['alpine','arid','digital','fleck','night','tiger','topo','transitional','woodland'].map(t=>'themes/'+t+'.webp');
+const OK=new Set([...FILES,...THEMES].map(f=>new URL(f,self.registration.scope).href));
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES).then(()=>Promise.allSettled(THEMES.map(t=>c.add(t))))).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('split-second-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{
   const u=new URL(e.request.url), key=u.origin+u.pathname;

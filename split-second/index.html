@@ -9,9 +9,34 @@
 <meta name="apple-mobile-web-app-title" content="Split Second"><meta name="apple-mobile-web-app-status-bar-style" content="black">
 <style>
 /* Brass Tacks look: black, signal red, white */
-:root{color-scheme:dark;--bg:#0a0a0a;--card:#161616;--ink:#f4f4f4;--dim:#9b9b9b;--line:#2c2c2c;--soft:#202020;--accent:#e10600;--accent-text:#ff4d45;--go:#e10600;--go-ink:#fff;--bar:#8f0a06}
+:root{color-scheme:dark;--bg:#0a0a0a;--card:#161616;--ink:#f4f4f4;--dim:#9b9b9b;--line:#2c2c2c;--soft:#202020;--accent:#e10600;--accent-text:#ff4d45;--go:var(--accent);--go-ink:#fff;--bar:color-mix(in srgb,var(--accent) 64%,#000);--top:#000;--top-ink:#fff;--img:none;--veil:transparent}
+:root[data-theme=light]{color-scheme:light;--bg:#f1f1f1;--card:#ffffff;--ink:#121212;--dim:#5f5f5f;--line:#dcdcdc;--soft:#ececec;--accent:#d40000;--accent-text:#c20000;--top:#ffffff;--top-ink:#111111;--img:none;--veil:rgba(240,243,244,.55);--bar:color-mix(in srgb,var(--accent) 38%,#fff)}
+:root[data-theme=woodland]{color-scheme:dark;--bg:#5b6340;--card:rgba(18, 20, 14, .91);--ink:#f1f2e8;--dim:#b4b8a0;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#5f8d3a;--accent-text:#a8d86e;--top:#12150d;--top-ink:#f1f2e8;--img:url(themes/woodland.webp);--veil:rgba(8,8,8,.6)}
+:root[data-theme=arid]{color-scheme:dark;--bg:#c3ad86;--card:rgba(32, 26, 18, .9);--ink:#f5efe2;--dim:#c9bda4;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#b3702a;--accent-text:#f0ab5e;--top:#221c13;--top-ink:#f5efe2;--img:url(themes/arid.webp);--veil:rgba(8,8,8,.6)}
+:root[data-theme=transitional]{color-scheme:dark;--bg:#8e8a66;--card:rgba(24, 24, 17, .9);--ink:#f3f1e6;--dim:#bdb9a2;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#b3702a;--accent-text:#f0ab5e;--top:#1b1d14;--top-ink:#f3f1e6;--img:url(themes/transitional.webp);--veil:rgba(8,8,8,.6)}
+:root[data-theme=digital]{color-scheme:dark;--bg:#55603f;--card:rgba(16, 22, 14, .91);--ink:#eef2e8;--dim:#adb8a2;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#5f8d3a;--accent-text:#a8d86e;--top:#10170e;--top-ink:#eef2e8;--img:url(themes/digital.webp);--veil:rgba(8,8,8,.6)}
+:root[data-theme=tiger]{color-scheme:dark;--bg:#626036;--card:rgba(20, 20, 12, .91);--ink:#f1f1e4;--dim:#b8b79c;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#5f8d3a;--accent-text:#a8d86e;--top:#14140c;--top-ink:#f1f1e4;--img:url(themes/tiger.webp);--veil:rgba(8,8,8,.6)}
+:root[data-theme=fleck]{color-scheme:dark;--bg:#868a62;--card:rgba(18, 21, 14, .91);--ink:#eef2e8;--dim:#adb8a2;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#5f8d3a;--accent-text:#a8d86e;--top:#11150d;--top-ink:#eef2e8;--img:url(themes/fleck.webp);--veil:rgba(8,8,8,.6)}
+:root[data-theme=alpine]{color-scheme:light;--bg:#eef1f2;--card:rgba(255, 255, 255, .93);--ink:#14181c;--dim:#4f5b65;--line:rgba(0, 0, 0, .14);--soft:#e8edf0;--accent:#2f5f86;--accent-text:#1f5a8a;--top:#f6f8f9;--top-ink:#14181c;--img:url(themes/alpine.webp);--veil:rgba(240,243,244,.55);--bar:color-mix(in srgb,var(--accent) 38%,#fff)}
+:root[data-theme=night]{color-scheme:dark;--bg:#161718;--card:rgba(12, 12, 12, .9);--ink:#f4f4f4;--dim:#a3a3a3;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#e10600;--accent-text:#ff4d45;--top:#000000;--top-ink:#f4f4f4;--img:url(themes/night.webp);--veil:rgba(8,8,8,.6)}
+:root[data-theme=topo]{color-scheme:dark;--bg:#0a0a0a;--card:rgba(14, 14, 14, .92);--ink:#f4f4f4;--dim:#a3a3a3;--line:rgba(255, 255, 255, .15);--soft:rgba(255, 255, 255, .1);--accent:#e10600;--accent-text:#ff4d45;--top:#000000;--top-ink:#f4f4f4;--img:url(themes/topo.webp);--veil:rgba(8,8,8,.6)}
+body.idle::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--veil),var(--veil)),var(--img) 0 0/512px}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,Roboto,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%;padding-inline:env(safe-area-inset-left) env(safe-area-inset-right)}
+.pri{background:var(--accent);color:#fff;border-color:transparent}
+.earh{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;min-height:28px}.earh span{color:var(--accent-text);font-weight:800;font-variant-numeric:tabular-nums}
+.bar{height:22px;background:var(--soft);border-radius:7px;position:relative;overflow:hidden;margin:8px 0 2px}.bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}.bar b{position:absolute;top:0;bottom:0;width:4px;left:60%;background:var(--accent-text)}.bar.hit{box-shadow:0 0 0 3px var(--accent-text)}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--accent);display:block}.sl{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--dim)}.sl input{flex:1}
+#hello{position:fixed;inset:0;z-index:50;background:#0a0a0a;color:#f4f4f4;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+#hello .in{max-width:520px;width:100%;margin:auto;display:flex;flex-direction:column;gap:16px}#hello h3{margin:0;font-size:clamp(30px,9vw,42px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
+#hello ol{margin:0;padding:0;list-style:none;counter-reset:a;display:grid;gap:10px}#hello li{counter-increment:a;display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:center;background:#161616;border:1px solid #2c2c2c;border-radius:14px;padding:12px;font-size:17px;line-height:1.35}#hello li::before{content:counter(a);width:40px;height:40px;border-radius:50%;background:#e10600;display:grid;place-items:center;font-weight:900;font-size:20px}
+#hello svg{width:24px;height:24px;vertical-align:-6px;fill:none;stroke:#ff4d45;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#hello .go1{min-height:84px;font-size:24px;font-weight:900;font-style:italic;text-transform:uppercase;border-radius:18px}#hello p:not(.brand){color:#b9b9b9}#hello{--accent:#e10600;--soft:#202020;--ink:#f4f4f4;--card:#161616;--line:#2c2c2c;--accent-text:#ff4d45}#menu{background:none;border:0;padding:0;width:44px;min-height:44px;display:grid;place-items:center}#menu svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}body:not(.idle) #menu{display:none}
+#sheet{position:fixed;inset:0;z-index:40;background:var(--bg);color:var(--ink);overflow-y:auto;overscroll-behavior:contain}#sheet::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--veil),var(--veil)),var(--img) 0 0/512px}
+#sheet header{justify-content:space-between}#sheet header b{font-size:22px;font-weight:900;font-style:italic;text-transform:uppercase}#sheet section{padding-top:20px}#sheet .w{padding-bottom:0}#sheet .end{padding-bottom:calc(30px + env(safe-area-inset-bottom));text-align:center;color:var(--dim);font-size:13px}
+.th{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;padding:10px 0}.th button{padding:0 0 8px;overflow:hidden;font-size:13px;min-height:96px;display:flex;flex-direction:column;gap:7px}.th i{display:block;width:100%;height:60px;background-size:150px}.th [aria-pressed=true]{outline:3px solid var(--accent-text);outline-offset:1px}
+details{border-top:1px solid var(--line)}summary{min-height:50px;display:flex;align-items:center;font-weight:600;cursor:pointer}details p{margin:0 0 12px;font-size:15px}
+#chkL{list-style:none;margin:6px 0;padding:0;font-size:15px}#chkL li{display:grid;grid-template-columns:26px 1fr;gap:8px;padding:8px 0;border-top:1px solid var(--line)}#chkL small{display:block;color:var(--dim);font-size:14px}#chkL li>b{font-size:18px;line-height:1.2}#chkL .no>b{color:var(--accent-text)}
+.cnt{font-size:min(38vw,170px);font-weight:800;line-height:.9;letter-spacing:-.04em;text-align:center;color:#fff!important}
 /* whole-screen state, readable from the line: white = make ready, red = stand by, black = running */
 body.ready{--bg:#fff;--ink:#0a0a0a;--card:#ececec;--line:#dcdcdc;--soft:#dcdcdc;--dim:#5f5f5f}
 body.standby{--bg:#d40000;--ink:#fff;--card:#a80500;--line:#ff4d45;--soft:#a80500;--dim:#ffe3e1;--go:#0a0a0a}
@@ -21,16 +46,16 @@ button{border:1.5px solid var(--line);background:var(--card);border-radius:12px;
 button:active{opacity:.75}button:disabled{opacity:.45}
 :focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
 .w{max-width:720px;margin:auto;padding-inline:14px}h1,h2,p{margin:0}
-.brand{font-family:Futura,Futura-Bold,"Avenir Next",Montserrat,"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;font-size:25px;line-height:1;color:#fff;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:1}
-.slab{background:#e10600;color:#fff;padding:4px 9px 4px 7px;transform:skewX(-9deg)}.slab span{display:inline-block;transform:skewX(9deg)}
+.brand{font-family:Futura,Futura-Bold,"Avenir Next",Montserrat,"Arial Black","Helvetica Neue",Arial,sans-serif;font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;font-size:25px;line-height:1;color:inherit;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;flex:1}
+.slab{background:var(--accent);color:#fff;padding:4px 9px 4px 7px;transform:skewX(-9deg)}.slab span{display:inline-block;transform:skewX(9deg)}
 h2{font-size:13px;font-weight:800;font-style:italic;text-transform:uppercase;letter-spacing:.14em;color:var(--dim);margin:0 0 12px;display:flex;align-items:center;gap:10px}h2::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 14px;margin-bottom:24px}
 @media (max-width:350px){.brand{font-size:21px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:#000;color:#fff;border-bottom:2px solid #e10600;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;min-height:56px}
-#mic{background:#161616;border-color:#2c2c2c;min-height:36px;padding:0 10px;font-size:13px}#mic::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d45;margin-right:6px}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;background:var(--top);color:var(--top-ink);border-bottom:2px solid var(--accent);padding:calc(8px + env(safe-area-inset-top)) 14px 8px;min-height:56px}
+#mic{background:none;border-color:color-mix(in srgb,currentColor 28%,transparent);min-height:36px;padding:0 10px;font-size:13px}#mic.off::before{background:#6b6b6b}#mic::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#ff4d45;margin-right:6px}
 #timer{--h:calc(58px + env(safe-area-inset-top));min-height:calc(100vh - var(--h));min-height:calc(100dvh - var(--h));display:flex;flex-direction:column;padding-block:14px calc(14px + env(safe-area-inset-bottom))}
 .state{white-space:nowrap;font-size:clamp(30px,10vw,60px);font-weight:900;font-style:italic;text-transform:uppercase;letter-spacing:-.02em;line-height:1.05}
 .big{--w:44.5vw;font-size:clamp(90px,min(var(--w),36vh),330px);font-weight:800;line-height:.92;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.04em;margin:2px 0 10px -4px}
@@ -48,13 +73,15 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;b
 .go #skip{font-size:clamp(22px,6.4vw,32px)}.ready .go #go{font-size:clamp(22px,6.4vw,32px)}.live .go button{min-height:128px}
 .go #go{background:var(--go);color:var(--go-ink);border-color:transparent}
 </style>
-<header><h1 class="brand" aria-label="Split Second"><span>Split</span><span class="slab"><span>Second</span></span></h1><button id="mic" aria-label="Turn the microphone off" hidden>Mic on</button></header>
+<header><h1 class="brand" aria-label="Split Second"><span>Split</span><span class="slab"><span>Second</span></span></h1><button id="mic" class="off">Mic off</button><button id="menu" aria-label="Settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></header>
 <main id="timer" class="w">
 <div class="seg" id="modes" role="group" aria-label="What you are shooting"><button data-m="live" aria-pressed="true">Live fire</button><button data-m="dry" aria-pressed="false">Dry fire</button></div>
 <div class="state" id="state" role="status">Press start</div>
 <div class="big" id="big">0.00</div>
 <dl class="stats"><div><dt id="sNL">Shots</dt><dd id="sN">0</dd></div><div><dt id="sFL">First</dt><dd id="sF">–</dd></div><div><dt id="sBL">Best split</dt><dd id="sB">–</dd></div><div><dt id="sAL">Avg split</dt><dd id="sA">–</dd></div></dl>
 <div class="plan" id="plan"><label>Reps<select id="reps"><option value="1">1</option><option value="5">5</option><option value="10">10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option><option value="50">50</option><option value="0">Until I stop</option></select></label><label>Par, seconds<input id="par2" type="number" inputmode="decimal" min="0.5" max="120" step="0.1" placeholder="None"></label></div>
+<div class="card" id="ear" style="padding:12px 14px;margin-bottom:12px"><div class="earh"><b id="earT">Microphone is off</b><span class="heard"></span></div><button id="micGo" class="pri" style="width:100%;min-height:60px;font-size:18px;margin-top:8px">Turn on microphone</button><div id="earOn" hidden><div class="bar" aria-hidden="true"><i></i><b></b></div>
+<label class="sl"><span>Less</span><input class="sens" type="range" min="0" max="100" step="1" aria-label="Sensitivity"><span>More</span></label></div></div>
 <div id="msg" hidden></div>
 <ol id="list" aria-label="Shots: split and time"></ol>
 <div class="card" id="re" hidden><p><b>Wrong number of shots?</b> <span id="reN"></span></p><div class="row"><button id="more">Missed some</button><button id="less">Too many</button></div><p class="hint" id="reT"></p><button id="snd">Share this string's sound</button></div>
@@ -69,7 +96,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;b
 .row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.row button{padding:0 6px;font-size:15px}.row.one{grid-template-columns:1fr}.hint{color:var(--dim);margin:8px 0;font-size:14px}
 body:not(.idle) .below{display:none}
 #re{padding:12px 14px;margin-bottom:12px}#reN{color:var(--accent-text);font-weight:700}.ends{display:flex;justify-content:space-between;margin:0 0 10px}#snd{width:100%}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent-text)}body:not(.idle) .seg,body:not(.idle) .plan{display:none}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:12px}.seg button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent-text)}body:not(.idle) .seg,body:not(.idle) .plan,body:not(.idle) #ear{display:none}
 .plan{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.plan label{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 12px 4px;font-size:13px;font-weight:600;color:var(--dim)}
 .plan select,.plan input{display:block;width:100%;border:0;background:none;padding:0;min-height:44px;font-size:26px;font-weight:800;color:var(--ink);appearance:none;-webkit-appearance:none}.plan ::placeholder{color:var(--dim)}
 .plan select{background:linear-gradient(45deg,transparent 50%,var(--dim) 50%) calc(100% - 7px) 55%/7px 7px no-repeat,linear-gradient(135deg,var(--dim) 50%,transparent 50%) 100% 55%/7px 7px no-repeat}
@@ -78,66 +105,98 @@ body.rest{--bg:#1d1d1d;--card:#2a2a2a;--line:#3a3a3a;--go:#fff;--go-ink:#0a0a0a}
 #hist b{font-size:28px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}#hist small{color:var(--dim);font-size:13px;display:block}
 #how ol{margin:8px 0;padding-left:20px}#how li{margin:8px 0}
 </style>
-<div class="below"><section id="setup" class="w"><h2>Setup</h2><div class="card">
+<div class="below"><section id="log" class="w"><h2>Saved strings</h2><div class="card"><p class="hint" id="none">Each string with shots is saved here, on this phone only.</p><ol id="hist"></ol>
+<div class="row"><button id="copy" hidden>Copy all as text</button><button id="undo" hidden>Undo delete</button></div></div></section>
+</div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Settings" hidden><header><b>Settings</b><button id="done" class="pri">Done</button></header>
+<section class="w"><h2>Microphone</h2><div class="card"><div class="f"><label>Microphone<small id="mS"></small></label><button id="mB" style="width:130px"></button></div>
+<div class="f"><label for="am">Turn on when the app opens<small>Your iPhone will still ask you to tap Allow each time.</small></label><select id="am" style="width:110px"><option value="1">Yes</option><option value="0">No</option></select></div>
+<div class="row"><button id="chk" class="pri">Check everything</button><button id="fix">Restart microphone</button></div><p class="hint" id="chkT" role="status"></p><ol id="chkL"></ol><div class="row one"><button id="rep" hidden>Send the report</button></div>
+<details><summary>It asks for the microphone every time</summary><p>iPhones ask each time a Home Screen web app opens. Apple has no setting to stop it. Tap Allow once and it stays on until you close the app.</p><p>In Safari itself you can stop the question: tap the menu button in the address bar, then Website Settings, then set Microphone to Allow.</p></details>
+<details><summary>I tapped Don't Allow</summary><p>Close Split Second fully by swiping it away, open it again and tap Allow.</p><p>If it never asks, open iPhone Settings, then Apps, then Safari, then Microphone, and choose Ask or Allow. Then open Split Second again. If that fails, delete the icon and add it to your Home Screen again.</p></details>
+<details><summary>It does not hear me</summary><p>Tap Restart microphone, then Check everything. Slide Sensitivity toward More on the main screen. Keep the bottom edge of the phone uncovered, because the microphone is there. End any call and turn off Bluetooth headphones.</p></details>
+<details><summary>It counts noises that are not mine</summary><p>Slide Sensitivity toward Less and move the phone closer to you. For holster noise, raise Holster delay under Timer.</p></details>
+<details><summary>I cannot hear the beep</summary><p>Press the volume up button while the timer is running, since the phone keeps a separate volume for it. Turn off Bluetooth headphones and speakers.</p></details></div></section>
+<section id="setup" class="w"><h2>Timer</h2><div class="card">
 <div class="f"><label for="mr">Make ready time</label><select id="mr"><option value="0">Skip it</option><option value="5">5 seconds</option><option value="10">10 seconds</option><option value="20">20 seconds</option><option value="30">30 seconds</option><option value="tap">Until I tap</option></select></div>
 <div class="f"><label for="dl">Delay after stand by</label><select id="dl"><option value="1,4">Random 1–4 s</option><option value="2,5">Random 2–5 s</option><option value="3,8">Random 3–8 s</option><option value="1,1">Fixed 1 s</option><option value="3,3">Fixed 3 s</option></select></div>
 <div class="f"><label for="par">Par time, seconds<small>Second beep. In dry fire, clicks during that beep are not logged.</small></label><input id="par" type="number" inputmode="decimal" min="0.5" max="120" step="0.1" placeholder="None"></div>
+<div class="f"><label for="hd">Holster delay<small>Dry fire only. Ignores sound this long after the beep, so drawing from a holster does not count.</small></label><select id="hd"><option value="0">Off</option><option value="0.5">0.5 seconds</option><option value="0.7">0.7 seconds</option><option value="1">1 second</option><option value="1.5">1.5 seconds</option></select></div>
 <div class="f"><label for="rs">Rest between reps<small>Dry fire reps only. Time to reset the gun.</small></label><select id="rs"><option value="2">2 seconds</option><option value="3">3 seconds</option><option value="5">5 seconds</option><option value="8">8 seconds</option><option value="10">10 seconds</option><option value="15">15 seconds</option><option value="30">30 seconds</option></select></div>
 <div class="f"><label for="vo">Spoken commands</label><select id="vo"><option value="1">On</option><option value="0">Off</option></select></div>
 <div class="f"><label for="gap">Echo guard<small>Ignores sound this long after a shot. Raise it if echoes count as shots.</small></label><select id="gap"><option value="60">0.06 s</option><option value="80">0.08 s</option><option value="100">0.10 s</option><option value="120">0.12 s</option><option value="150">0.15 s</option></select></div></div>
-<h2>Microphone</h2><div class="card">
-<p class="hint">Live fire and Dry fire come preset. For the best results, match them to your gun and where the phone sits.</p>
-<div class="row one"><button id="test">Set with a test shot</button></div><p class="hint" id="tT" role="status"></p><div class="row one"><button id="std" hidden>Back to standard</button></div></div>
 </section>
-<section id="log" class="w"><h2>Saved strings</h2><div class="card"><p class="hint" id="none">Each string with shots is saved here, on this phone only.</p><ol id="hist"></ol>
-<div class="row"><button id="copy" hidden>Copy all as text</button><button id="undo" hidden>Undo delete</button></div></div></section>
+<section class="w"><h2>Theme</h2><div class="card"><div class="th" id="th"></div><p class="hint">The white, red and black screens during a string stay the same in every theme so you can read them from a distance.</p></div></section>
+<section class="w"><h2>Your data</h2><div class="card"><p class="hint">Everything is saved on this phone only.</p><div class="row"><button id="wipe">Delete all strings</button><button id="reset">Reset settings</button></div></div></section>
 <section id="how" class="w"><h2>How to use it</h2><div class="card"><ol>
 <li><b>Allow the microphone</b> when the phone asks. It only listens for shots. The last string stays in memory so you can recount it. Nothing leaves the phone unless you share it.</li>
 <li>Turn the phone's volume all the way up and set it close to you.</li>
-<li>Pick <b>Live fire</b> or <b>Dry fire</b>. The first time, tap <b>Set with a test shot</b> under Microphone.</li>
+<li>Pick <b>Live fire</b> or <b>Dry fire</b>. Turn on the microphone, snap your fingers and make sure it says Heard. If not, slide Sensitivity toward More.</li>
 <li>Press <b>Start</b>. White screen: make ready. Red: stand by. Black and the beep: go. Press <b>Stop</b> when you finish.</li>
-<li><b>Dry fire reps:</b> choose how many and a par time, then press Start once. It beeps, listens, rests and repeats by itself. The last click is your time, so wait for the soft chirp before you rack or reset. Without a par time, each rep ends 2 seconds after your last click.</li>
+<li><b>Dry fire reps:</b> choose how many and a par time, then press Start once. It beeps, listens, rests and repeats by itself. Your first click after the holster delay is your time. Reset the gun when you hear the soft chirp.</li>
 <li>Tap × beside any shot that was not yours, such as an echo or a neighbor. If several are wrong, tap <b>Missed some</b> or <b>Too many</b>.</li></ol>
 <p class="hint" id="inst">To keep it on your phone: in Safari, tap Share, then Add to Home Screen. After that it opens without a signal.</p>
 <p class="hint">A practice aid, not a certified timer. Range commands and gun safety rules always come first.</p>
-<div class="row" id="shareRow"><button id="share">Send to a friend</button></div></div></section></div>
+<div class="row one"><button id="again">Show the setup steps again</button></div><div class="row" id="shareRow"><button id="share">Send to a friend</button></div></div></section><p class="end" id="ver"></p></div>
+<div id="hello" role="dialog" aria-modal="true" aria-label="Welcome" hidden><div class="in">
+<p class="brand" aria-hidden="true" style="flex:none"><span>Split</span><span class="slab"><span>Second</span></span></p>
+<div id="h1" class="in"><h3>Put it on your Home Screen</h3><ol><li><span>Tap <b>Share</b> <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4M6 11H5v10h14V11h-1"/></svg> in Safari. If you do not see it, tap <b>•••</b> or the menu button in the address bar first.</span></li><li><span>Scroll down and tap <b>Add to Home Screen</b>, then <b>Add</b>.</span></li><li><span>Close Safari and open <b>Split Second</b> from its new icon.</span></li></ol><button id="hSkip">Just use it in Safari</button></div>
+<div id="h2" class="in" hidden><h3>Turn on the microphone</h3><p style="font-size:17px">It listens for your shots and clicks. Nothing leaves your phone.</p><button id="hMic" class="pri go1">Turn on microphone</button><p id="hErr" role="alert" style="color:#ff6b63"></p><p id="hWhy"></p></div>
+<div id="h3" class="in" hidden><h3>Snap your fingers 3 times</h3><p class="cnt" id="hN">0</p><div class="bar" aria-hidden="true"><i></i><b></b></div>
+<label class="sl"><span>Less</span><input class="sens" type="range" min="0" max="100" step="1" aria-label="Sensitivity"><span>More</span></label><p id="hTip">Not counting? Slide toward More. Counting by itself? Slide toward Less. Set the phone where you will use it.</p><button id="hDone" class="pri go1">Start using it</button></div></div></div>
 <script>
 // Shot detector. Runs in the audio thread; also used directly by the fallback and the tests.
 // Times are in seconds on the audio clock, taken from sample positions, so screen lag never affects splits.
 function Detector(sr, post){
   const B=128, F=2400, k=2*Math.cos(2*Math.PI*F/sr);
-  let thr=.5, gap=.08, mode='off', t0=0, dur=.3, heard=0, tones=0, toneAt=0, last=-9, parAt=0, bg=[0,0,0,0], res=[0,0,0,0], pk=0, cnt=0, id=0, buf=null, fill=0, bufAt=0;
+  let thr=.5, dry=null, gap=.08, mode='off', t0=0, dur=.3, heard=0, tones=0, toneAt=0, last=-9, parAt=0, bg=[0,0,0,0], res=[0,0,0,0], pk=0, cnt=0, id=0, buf=null, fill=0, bufAt=0, skip=0;
+  let amb=.05, hold=0, db=[0,0,0,0], x1=0,x2=0,y1=0,y2=0;
+  // High-pass filter: clicks and snaps are sharp, while voices, fans and bumps are mostly low
+  const w=2*Math.PI*1500/sr, al=Math.sin(w)/Math.SQRT2, cw=Math.cos(w), a0=1+al, b0=(1+cw)/2/a0, b1=-(1+cw)/a0, a1=-2*cw/a0, a2=(1-al)/a0;
   const flush=()=>{if(fill)post({pcm:buf.slice(0,fill),at:bufAt,id});fill=0};
   this.msg=m=>{
-    if(m.thr)thr=m.thr; if(m.gap)gap=m.gap;
+    if(m.thr)thr=m.thr; if(m.gap)gap=m.gap; if('dry' in m)dry=m.dry; if(m.hold)hold=Math.max(hold,m.hold);
     if(m.mode){if(id)flush();id=m.mode==='live'&&m.id||0;mode=m.mode}
-    if(m.mode==='live'){t0=m.t0;dur=m.dur;parAt=m.par?m.t0+m.par:0;heard=0;tones=0;last=-9}
+    if(m.mode==='live'){t0=m.t0;dur=m.dur;skip=m.skip||0; // skip: ignore holster and draw noise this long after the beep
+      parAt=m.par?m.t0+m.par:0;heard=0;tones=0;last=-9}
   };
   this.run=(x,t)=>{
     if(id){ if(!buf)buf=new Float32Array(8192); if(!fill)bufAt=t; if(fill+x.length>buf.length){flush();bufAt=t} buf.set(x,fill); fill+=x.length }
     for(let o=0;o+B<=x.length;o+=B)block(x,o,t+o/sr) };
   function block(x,o,t){
-    let e=0,p=0,hit=-1,s1=0,s2=0;
+    const T=dry?Math.max(dry.floor,amb*dry.ratio):thr;
+    let e=0,p=0,hit=-1,s1=0,s2=0,de=0,dp=0;
     for(let i=0;i<B;i++){
-      const v=x[o+i],a=v<0?-v:v; e+=v*v; if(a>p)p=a; if(hit<0&&a>=thr)hit=i;
+      const v=x[o+i],a=v<0?-v:v; e+=v*v; if(a>p)p=a;
       const s=v+k*s1-s2; s2=s1; s1=s;
+      const y=b0*v+b1*x1+b0*x2-a1*y1-a2*y2; x2=x1;x1=v;y2=y1;y1=y; const d=y<0?-y:y; de+=y*y; if(d>dp)dp=d;
+      if(hit<0&&(dry?d:a)>=T)hit=i;
     }
     const rms=Math.sqrt(e/B), tone=e>0?2*(s1*s1+s2*s2-k*s1*s2)/(B*e):0; // share of energy at the beep pitch
-    if(p>pk)pk=p;
-    if((cnt+=B)>=sr/20){post({pk});pk=0;cnt=0}
+    const drms=Math.sqrt(de/B), dprev=(db[0]+db[1]+db[2]+db[3])/4; db.shift(); db.push(drms);
+    const lvl=dry?dp:p; if(lvl>pk)pk=lvl;
+    if((cnt+=B)>=sr/20){post({pk,need:T,raw:p});pk=0;cnt=0}
     const prev=(bg[0]+bg[1]+bg[2]+bg[3])/4; bg.shift(); bg.push(rms);
     const rest=rms*Math.sqrt(Math.max(0,1-tone)), prevR=Math.max(...res); res.shift(); res.push(rest); // loudness with the beep pitch taken out
+    const quiet=mode==='live'&&t>=t0?(heard?heard+Math.max(dur+.08,skip):t0+Math.max(dur+.3,skip+.05)):0;
+    // Learn how loud the room is, leaving out the app's own sounds and the clicks themselves
+    if(t>=hold&&t>=quiet+.1&&t-last>.12)amb+=(Math.min(dp,amb*4)-amb)*(dp<amb?.02:.0045);
+    if(amb<1e-5)amb=1e-5;
+    if(mode==='check'){ if(t>=hold&&hit>=0&&t-last>=.15&&(dry?drms>dprev*1.6:rms>prev*1.6)){last=t;post({snap:t})} return }
     if(mode!=='live'||t<t0)return;
     // Time zero is when the mic hears the beep, which cancels speaker and mic delay.
     if(!heard&&t<t0+.6){
       if(tone>.5&&rms>.002){ if(!tones++)toneAt=t; if(tones>=6){heard=toneAt;post({heard})} } else tones=0;
     }
-    if(t<(heard?heard+dur+.08:t0+dur+.3))return;
-    if(parAt&&t>=parAt-.02&&t<parAt+dur+.5&&(tone>.1||bg[2]>res[2]*1.5)){ // the par beep is sounding: judge only what is left without it (at dry-fire levels, ignore everything)
-      if(thr>=.2&&tone<.85&&rest>thr*.25&&rest>prevR*1.6&&t-last>=gap){last=t;post({shot:last,pk:p})}
+    if(t<quiet){ // holster noise still ringing when the delay ends must not count, so wait for it to stop
+      if(dry&&skip&&dp>=T&&t>(heard||t0)+dur+.06)last=t;
       return;
     }
-    if(hit>=0&&t+hit/sr-last>=gap&&rms>prev*1.6){last=t+hit/sr;post({shot:last,pk:p})}
+    if(parAt&&t>=parAt-.02&&t<parAt+dur+.5&&(tone>.1||bg[2]>res[2]*1.5)){ // the par beep is sounding: judge only what is left without it (in dry fire, ignore everything)
+      if(!dry&&tone<.85&&rest>thr*.25&&rest>prevR*1.6&&t-last>=gap){last=t;post({shot:last,pk:p})}
+      return;
+    }
+    if(hit>=0&&t+hit/sr-last>=gap&&(dry?drms>dprev*1.6:rms>prev*1.6)){last=t+hit/sr;post({shot:last,pk:lvl})}
   }
 }
 </script>
@@ -148,32 +207,53 @@ const framed=self!==top;
 async function micHelp(e){
   if(e.name==='NotFoundError')return'No microphone was found.';
   if(e.name==='NotReadableError')return'Another app is using the microphone. End any call or recording, then press start again.';
-  if(!framed)return'The microphone is blocked for this site. In Safari, tap the button at the left of the address bar, open the website settings and set Microphone to Allow, then reload. From the Home Screen icon, close the app and open it again.';
+  if(!framed)return'The microphone is blocked for this site. In Safari, tap the button at the left of the address bar, open the website settings and set Microphone to Allow, then reload. From the Home Screen icon, close the app fully, open it again and tap Allow.';
   let st='';try{const p=await Promise.race([self.claude?.use?.('permissions'),new Promise(r=>setTimeout(r,1500))]);st=p?String(await p.state('microphone')):''}catch{}
   return(st==='denied'?'The microphone was turned down for this page. Open the page menu (the three dots at the top), choose Permissions, and allow it.'
     :st==='unavailable'?'Claude does not offer the microphone to pages in this view. Use the GitHub version of the timer instead.'
     :'The microphone is blocked here. If you just tapped Allow, press start once more. If this message stays, use the GitHub version of the timer.')+' ('+e.name+(st?', '+st:'')+')';
 }
 const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
-const cfg=Object.assign({mr:'5',dl:'2,5',par:'',vo:'1',gap:'80',mode:'live',lv:{},reps:'1',rs:'5'},store('st.cfg')||{});
+const cfg=Object.assign({mr:'5',dl:'2,5',par:'',vo:'1',gap:'80',mode:'live',lv:{},reps:'1',rs:'5',hd:'0.5',am:'1',theme:'blackout',sens:{}},store('st.cfg')||{});
 let hist=store('st.hist')||[], gone=null;
-let ctx,node,stream,micOn=false,phase='idle',run=0,t0=0,start=0,shots=[],raf=0,osc=[],skipFn=null,metering=false,lock=null,cur=null,busy=false,cut=0,rec=null,set=null;
+let ctx,node,stream,micOn=false,phase='idle',run=0,t0=0,start=0,shots=[],raf=0,osc=[],skipFn=null,lock=null,cur=null,busy=false,cut=0,rec=null,set=null;
 
 /* ---- audio ---- */
 const tell=m=>node&&(node.port?node.port.postMessage(m):node.det.msg(m));
-// Preset levels in dB, and how far each may be moved
-const STD={live:-6,dry:-26},LIM={live:[-24,-.5],dry:[-42,-10]};
-if(!STD[cfg.mode])cfg.mode='live'; if(!cfg.lv||typeof cfg.lv!=='object')cfg.lv={};
-const level=()=>cfg.lv[cfg.mode]??STD[cfg.mode], lin=(d=level())=>Math.pow(10,d/20);
-const setLevel=d=>{const[a,b]=LIM[cfg.mode];cfg.lv={...cfg.lv,[cfg.mode]:Math.max(a,Math.min(b,Math.round(d*2)/2))};store('st.cfg',cfg);tell({thr:lin()});showMode()};
+// Sensitivity runs 0 to 100. Live fire uses a fixed level; dry fire adapts to how loud the room is.
+const SENS={live:50,dry:65}; if(!SENS[cfg.mode])cfg.mode='live'; if(!cfg.sens||typeof cfg.sens!=='object')cfg.sens={};
+const sens=()=>cfg.sens[cfg.mode]??SENS[cfg.mode], dB=v=>Math.pow(10,v/20), isDry=()=>cfg.mode==='dry';
+const params=(v=sens())=>isDry()?{dry:{floor:dB(-26-.36*v),ratio:14*Math.pow(3/14,v/100)},gap:Math.max(.15,cfg.gap/1000)}:{dry:null,thr:dB(-.5-23.5*(v/100)**2),gap:cfg.gap/1000};
+const setSens=v=>{cfg.sens={...cfg.sens,[cfg.mode]:Math.max(0,Math.min(100,Math.round(v)))};store('st.cfg',cfg);tell(params());showMode()};
+let onBeep=null,onSnap=null,errs=[];
+let gotSound=false,pkAt=0,liveAt=0,openedAt=0,fixAt=0,fixes=0,micP=null,keep=null,heardN=0,hitT=0;
 function onMsg(m){
   if(m.pcm){if(rec&&m.id===rec.id&&rec.n<rec.sr*180){rec.parts.push(m);rec.n+=m.pcm.length}return}
   if(m.shot!==undefined&&phase==='live'){shots.push(m.shot);draw()}
+  if(m.heard&&onBeep)onBeep(m.heard);
   if(m.heard&&phase==='live'){start=m.heard;draw()}
-  if(m.pk!==undefined&&metering)testHeard(m.pk);
+  if(m.snap){onSnap?.();heardN++;ear();document.querySelectorAll('.bar').forEach(b=>b.classList.add('hit'));clearTimeout(hitT);hitT=setTimeout(()=>document.querySelectorAll('.bar').forEach(b=>b.classList.remove('hit')),220)}
+  if(m.pk!==undefined){
+    const t=performance.now();pkAt=t;if(m.raw>0){liveAt=t;gotSound=true;if(t-fixAt>4000)fixes=0}
+    if(phase==='idle'){const x=v=>Math.max(0,Math.min(1,(20*Math.log10(Math.max(v,1e-4))+66)/66));
+      document.querySelectorAll('.bar').forEach(b=>{b.firstChild.style.transform='scaleX('+x(m.pk)+')';b.lastChild.style.left='calc('+x(m.need)*100+'% - 2px)'})}
+  }
 }
-async function openMic(){
-  if(stream&&stream.getAudioTracks()[0].readyState==='live'&&ctx&&ctx.state!=='closed'){await wake();return}
+// iPhones can hand back a silent microphone with no error. Real sound is never perfectly zero, so silence means it broke.
+function alive(){
+  if(!micOn||!ctx)return false;const t=performance.now(),k=stream.getAudioTracks()[0];
+  if(k.readyState!=='live')return false;if(ctx.state!=='running'||t-openedAt<1600)return true;
+  return t-pkAt<900&&t-liveAt<1500;
+}
+const openMic=force=>micP||(micP=openMic1(force).finally(()=>{micP=null;ear()}));
+async function repair(){
+  const t=performance.now();if(t-fixAt<2500)return;fixAt=t;
+  if(++fixes>3){fixes=0;if(phase!=='idle')finish();closeAudio();say('The phone stopped the microphone. Tap Turn on microphone. If that does not work, open Settings and tap Check everything.');return}
+  try{await openMic(true)}catch{if(phase!=='idle')finish();closeAudio()}
+}
+setInterval(()=>{if(!micOn||micP||document.hidden)return;if(ctx.state!=='running')return ear();if(!alive()&&phase!=='live'&&phase!=='standby')repair()},500);
+async function openMic1(force){
+  if(!force&&alive()){await wake();return}
   closeAudio();
   try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch{}
   if(!navigator.mediaDevices?.getUserMedia)throw Object.assign(new Error,{name:'NotAllowedError'});
@@ -181,7 +261,8 @@ async function openMic(){
   catch(e){if(e.name==='NotAllowedError'||e.name==='NotFoundError')throw e;stream=await navigator.mediaDevices.getUserMedia({audio:true})}
   ctx=new(window.AudioContext||webkitAudioContext)({latencyHint:'interactive'});
   await wake();
-  const src=ctx.createMediaStreamSource(stream), mute=ctx.createGain(); mute.gain.value=0;
+  await loadVoice();
+  const src=ctx.createMediaStreamSource(stream), mute=ctx.createGain(); mute.gain.value=0; keep=[src,mute]; // held on purpose: Safari can drop a source nothing points to
   try{
     const code=Detector.toString()+`;registerProcessor('shots',class extends AudioWorkletProcessor{constructor(){super();this.d=new Detector(sampleRate,m=>this.port.postMessage(m));this.port.onmessage=e=>this.d.msg(e.data)}process(i){if(i[0][0])this.d.run(i[0][0],currentTime);return true}})`;
     const u=URL.createObjectURL(new Blob([code],{type:'text/javascript'}));
@@ -189,26 +270,32 @@ async function openMic(){
   }catch{
     node=ctx.createScriptProcessor(1024,1,1); node.det=new Detector(ctx.sampleRate,onMsg);
     let n=null; node.onaudioprocess=e=>{ // count samples; resync only if the clock jumps
-      const now=ctx.currentTime; if(n===null||Math.abs(now-n)>.25)n=now; node.det.run(e.inputBuffer.getChannelData(0),n); n+=1024/ctx.sampleRate};
+      const now=ctx.currentTime; if(n===null||Math.abs(now-n)>.06)n=now; node.det.run(e.inputBuffer.getChannelData(0),n); n+=1024/ctx.sampleRate};
   }
   src.connect(node);node.connect(mute);mute.connect(ctx.destination);
-  tell({thr:lin(),gap:cfg.gap/1000});
-  micOn=true;$('mic').hidden=false;
-  stream.getAudioTracks()[0].onended=()=>{if(phase!=='idle')finish();closeAudio();say('The microphone was turned off by the phone. Press start to turn it back on.')};
+  micOn=true;gotSound=false;openedAt=pkAt=liveAt=performance.now();heardN=0;cfg.mic=true;store('st.cfg',cfg);
+  tell({...params(),mode:phase==='idle'?'check':'off'});
+  const own=ctx; own.onstatechange=()=>{if(ctx!==own)return;ear();if((phase==='live'||phase==='rest')&&ctx.state!=='running'){finish();say('The phone interrupted the sound, so the timer stopped there.')}};
+  stream.getAudioTracks()[0].onended=()=>{if(phase!=='idle')finish();closeAudio();say('The microphone was turned off by the phone. Tap Turn on microphone.')};
 }
 const wake=async()=>{if(ctx.state!=='running')await Promise.race([ctx.resume(),new Promise(r=>setTimeout(r,800))])};
 function closeAudio(){
-  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()}); if(ctx&&ctx.state!=='closed')ctx.close().catch(()=>{});
-  stream=ctx=node=null;micOn=metering=false;$('mic').hidden=true;testOff();
+  stream?.getTracks().forEach(t=>{t.onended=null;t.stop()}); if(ctx){ctx.onstatechange=null;if(ctx.state!=='closed')ctx.close().catch(()=>{})}
+  stream=ctx=node=keep=null;micOn=false;voice={};ear();
 }
 function beep(at,f=2400,d=BEEP,type='square',ramp=.003){
   const o=ctx.createOscillator(),g=ctx.createGain();o.type=type;o.frequency.value=f;
   g.gain.setValueAtTime(0,at);g.gain.linearRampToValueAtTime(1,at+ramp);g.gain.setValueAtTime(1,at+d-.015);g.gain.linearRampToValueAtTime(0,at+d);
   o.connect(g).connect(ctx.destination);o.start(at);o.stop(at+d);osc.push(o);
 }
+// The phone's own voice can cut off the microphone, so the commands are built in and played like the beep.
+const CLIPS={"Make ready": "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", "Stand by": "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", "Set complete": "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"};
+let voice={};
+async function loadVoice(){for(const k in CLIPS){try{const b=Uint8Array.from(atob(CLIPS[k]),c=>c.charCodeAt(0)).buffer,c=ctx;voice[k]=await new Promise((y,n)=>{const p=c.decodeAudioData(b,y,n);p?.catch?.(n)})}catch{}}}
 function speak(t){
-  if(cfg.vo!=='1'||!window.speechSynthesis){beep(ctx.currentTime+.02,1100,.12);return wait(300)}
-  return new Promise(r=>{const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.onend=u.onerror=r;setTimeout(r,2500);speechSynthesis.cancel();speechSynthesis.speak(u)});
+  const b=voice[t]; if(!ctx)return wait(0);
+  if(cfg.vo!=='1'||!b){tell({hold:ctx.currentTime+.4});beep(ctx.currentTime+.02,1100,.12);return wait(300)}
+  const n=ctx.createBufferSource();n.buffer=b;n.connect(ctx.destination);n.start();osc.push(n);tell({hold:ctx.currentTime+b.duration+.3});return wait(b.duration*1000+80);
 }
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 
@@ -218,19 +305,17 @@ function setPhase(p,label){phase=p;document.body.className=p;$('state').textCont
   $('go').textContent=p==='idle'?'Start':p==='live'||(set&&p!=='ready')?'Stop':'Cancel';$('skip').hidden=p!=='ready'}
 async function begin(noMic){
   if(busy||phase!=='idle')return; busy=true; const me=++run; hush();
-  if(window.speechSynthesis&&cfg.vo==='1')speechSynthesis.speak(new SpeechSynthesisUtterance('')); // unlock speech inside the tap
   $('go').disabled=true;
   try{
-    if(noMic){closeAudio();ctx=new(window.AudioContext||webkitAudioContext)();await wake()}
+    if(noMic){closeAudio();ctx=new(window.AudioContext||webkitAudioContext)();await wake();await loadVoice()}
     else await openMic();
   }catch(e){
     busy=false;$('go').disabled=false;if(me!==run)return;
-    const why=await micHelp(e);if(me===run&&phase==='idle')say(why,'Run beeps only',()=>begin(true));
+    ear();const why=await micHelp(e);if(me===run&&phase==='idle')say(why,'Run beeps only',()=>begin(true));
     return;
   }
   busy=false;$('go').disabled=false; if(me!==run||!ctx)return;
-  ctx.onstatechange=()=>{if(ctx&&(phase==='live'||phase==='rest')&&ctx.state!=='running'){finish();say('The phone interrupted the sound, so the timer stopped there.')}};
-  rec=null;testOff(); shots=[];cut=0;cur=null;set=null;
+  rec=null; shots=[];cut=0;cur=null;set=null;
   if(cfg.mode==='dry'&&cfg.reps!=='1')set={n:+cfg.reps||Infinity,par:+cfg.par,reps:[],last:null};
   start=t0=0;draw();big('0.00');scrollTo(0,0);
   navigator.wakeLock?.request('screen').then(l=>{if(me===run)lock=l;else l.release()}).catch(()=>{});
@@ -248,32 +333,36 @@ async function begin(noMic){
     await oneString(me,'Rep '+i+(set.n<1/0?' of '+set.n:'')); if(me!==run)return;
     while(1){await wait(50);if(me!==run)return;
       if(phase!=='live')continue; const now=ctx.currentTime;
-      if(set.par?now>=start+set.par+.8:now>=start+10||shots.length&&now>=shots.at(-1)+2)break}
+      if(set.par?now>=start+set.par+.8:now>=start+10||shots.length&&now>=shots[0]+1.2)break}
     cancelAnimationFrame(raf);tell({mode:'off'});osc=[];
     set.reps.push(shots.map(s=>Math.max(0,s-start)));shots=[];
-    if(i>=set.n){set.done=true;speak('Set complete');finish(true);return}
-    setPhase('rest','Next rep in');beep(ctx.currentTime+.02,1100,.12);draw();
-    const end=ctx.currentTime+ +cfg.rs;
-    while(ctx.currentTime<end){big(Math.ceil(end-ctx.currentTime));await wait(80);if(me!==run)return}
+    if(i>=set.n){set.done=true;finish();speak('Set complete');return}
+    setPhase('rest','Next rep in');tell({hold:ctx.currentTime+.4});beep(ctx.currentTime+.02,1100,.12);draw();
+    const end=performance.now()+cfg.rs*1000;
+    while(performance.now()<end){big(Math.ceil((end-performance.now())/1000));await wait(80);if(me!==run)return}
   }
 }
 async function oneString(me,label){
   shots=[];setPhase('standby','Stand by');draw();big('0.00');
   await speak('Stand by'); if(me!==run)return;
+  if(micP)await micP.catch(()=>{}); if(me!==run)return; // a repair is under way
+  if(micOn&&!alive()){fixAt=0;await repair();if(me!==run)return}
+  if(!ctx){finish();say('The phone stopped the microphone. Tap Turn on microphone, then press start.');return}
+  if(micOn&&performance.now()-openedAt<700){await wait(700);if(me!==run||!ctx)return} // let it learn how loud the room is
   await wake();
   if(ctx.state!=='running'){finish();say('The phone paused the sound. Press start to try again.');return}
   const [a,b]=cfg.dl.split(',').map(Number); t0=ctx.currentTime+a+Math.random()*(b-a);
   beep(t0); const par=+cfg.par; if(par)beep(t0+par,2400,BEEP,'sine',.015);
   const lag=Math.min(.3,(ctx.outputLatency||0)+(ctx.baseLatency||0)+.02);
-  start=t0+lag; if(micOn&&!set)rec={id:me,sr:ctx.sampleRate,parts:[],n:0,t0,par,start,cut:0}; tell({mode:'live',id:set?0:me,t0,dur:BEEP,par,thr:lin(),gap:cfg.gap/1000});
+  start=t0+lag; if(micOn&&!set)rec={id:me,sr:ctx.sampleRate,parts:[],n:0,t0,par,start,cut:0}; tell({mode:'live',id:set?0:me,t0,dur:BEEP,par,skip:isDry()?+cfg.hd:0,...params()});
   const loop=()=>{ if(me!==run||!ctx)return;
     if(phase==='standby'&&ctx.currentTime>=t0)setPhase('live',label||'Go');
     if(phase==='live'){const e=Math.max(0,ctx.currentTime-start);
       if(!shots.length)big(f2(e));else if(!set)$('state').textContent='Running '+e.toFixed(1)}
     raf=requestAnimationFrame(loop)}; loop();
 }
-function finish(quiet){
-  const was=phase; run++;cancelAnimationFrame(raf);skipFn?.();tell({mode:'off'});if(!quiet)window.speechSynthesis?.cancel();
+function finish(){
+  const was=phase; run++;cancelAnimationFrame(raf);skipFn?.();tell({mode:'check'});heardN=0;setTimeout(ear);
   osc.forEach(o=>{try{o.stop();o.disconnect()}catch{}});osc=[];lock?.release?.().catch(()=>{});lock=null;
   const el=ctx?Math.max(0,ctx.currentTime-start):0;
   // The thump of the finger on Stop is not a shot.
@@ -283,7 +372,7 @@ function finish(quiet){
     const {reps,par,done}=set;set=null;rec=null;if(was==='live'&&!done&&shots.length)reps.push(shots.map(s=>Math.max(0,s-start)));shots=[];
     const heard=reps.some(t=>t.length);
     setPhase('idle',!reps.length?'Press start':heard&&reps.length>1?'Best of '+reps.length:reps.length+(reps.length===1?' rep done':' reps done'));
-    if(heard){cur={d:Date.now(),set:reps,par};hist.unshift(cur);hist=hist.slice(0,200);save()}else{big('0.00');if(reps.length&&micOn)say('No clicks were heard. Tap Set with a test shot under Microphone, or move the phone closer.')}
+    if(heard){cur={d:Date.now(),set:reps,par};hist.unshift(cur);hist=hist.slice(0,200);save()}else{big('0.00');if(reps.length&&micOn)say('No clicks were heard. Slide Sensitivity toward More, snap your fingers and watch for Heard. If nothing shows, open Settings and tap Check everything.')}
     draw();return;
   }
   setPhase('idle',was==='live'?(shots.length?'String saved':micOn?'No shots heard':'Stopped'):'Press start');
@@ -298,18 +387,18 @@ function sound(){ // one continuous piece, with any gap left silent
   for(const p of rec.parts)x.set(p.pcm,Math.round((p.at-a)*rec.sr));
   return x;
 }
-function countAt(x,db){
+function countAt(x,v){
   let zero=rec.start;const out=[],d=new Detector(rec.sr,m=>{if(m.heard)zero=m.heard;if(m.shot!==undefined&&(!rec.cut||m.shot<rec.cut))out.push(m.shot)});
-  d.msg({mode:'live',t0:rec.t0,dur:BEEP,par:rec.par,thr:lin(db),gap:cfg.gap/1000});d.run(x,rec.parts[0].at);
+  d.msg({mode:'live',t0:rec.t0,dur:BEEP,par:rec.par,skip:isDry()?+cfg.hd:0,...params(v)});d.run(x,rec.parts[0].at);
   return out.map(s=>Math.max(0,s-zero));
 }
 // Move the level just far enough to change the count, and keep it for next time.
 function recount(dir){
   if(phase!=='idle'||!rec||!rec.parts.length)return;
-  const x=sound(),[a,b]=LIM[cfg.mode],had=cur?cur.t.length:0;let t=null,db=level();
-  while((db+=dir)>=a&&db<=b){const c=countAt(x,db);if(dir<0?c.length>had:c.length<had){t=c;break}}
+  const x=sound(),had=cur?cur.t.length:0;let t=null,v=sens();
+  while((v-=dir*2)>=0&&v<=100){const c=countAt(x,v);if(dir<0?c.length>had:c.length<had){t=c;break}}
   if(!t){$('reT').textContent=dir<0?'No more shots found in the sound. Move the phone closer next time.':'The extra shots are as loud as yours. Tap × beside each one to remove it.';return}
-  setLevel(db);
+  setSens(v);
   if(t.length){if(cur&&hist.includes(cur))cur.t=t;else{cur={d:cur?.d||Date.now(),t};hist.unshift(cur)}}
   else{hist=hist.filter(h=>h!==cur);cur=null;shots=[];big('0.00')}
   $('state').textContent=t.length?'String saved':'No shots heard';hush();save();draw();$('reT').textContent='Fixed, and remembered for next time.';
@@ -322,17 +411,17 @@ function wav(){
 }
 const stats=t=>{const s=t.slice(1).map((v,i)=>v-t[i]);return{s,best:s.length?Math.min(...s):null,avg:s.length?(t.at(-1)-t[0])/s.length:null}};
 // A set of reps: the time that counts is the last shot of each rep.
-function setStats(reps,par){const e=reps.filter(t=>t.length).map(t=>t.at(-1));
+function setStats(reps,par){const e=reps.filter(t=>t.length).map(t=>t[0]);
   return{e,best:e.length?Math.min(...e):null,avg:e.length?e.reduce((a,b)=>a+b,0)/e.length:null,made:par?e.filter(v=>v<=par).length:null}}
 const lab=(...l)=>['sNL','sFL','sBL','sAL'].forEach((i,k)=>$(i).textContent=l[k]), num=(...v)=>['sN','sF','sB','sA'].forEach((i,k)=>$(i).textContent=v[k]);
 const n2=v=>v===null||v===undefined?'–':f2(v);
 function drawSet(){
   const reps=set?set.reps:cur.set,par=set?set.par:cur.par,q=setStats(reps,par),top=Math.max(.01,par||0,...q.e);
   lab(set?'Rep':'Reps',par?'Made par':'Last','Best','Average');
-  num(set?Math.min(reps.length+(phase==='rest'?0:1),set.n):reps.length,par?(reps.length?q.made+'/'+reps.length:'–'):n2(reps.at(-1)?.at(-1)),n2(q.best),n2(q.avg));
+  num(set?Math.min(reps.length+(phase==='rest'?0:1),set.n):reps.length,par?(reps.length?q.made+'/'+reps.length:'–'):n2(reps.at(-1)?.[0]),n2(q.best),n2(q.avg));
   if(phase==='idle')big(n2(q.best));
-  if(phase==='live'&&shots.length)big(f2(Math.max(0,shots.at(-1)-start)));
-  const rows=reps.map((t,i)=>{const v=t.at(-1);return`<li><span class="n">${i+1}</span><span class="s"><i style="width:${v===undefined?0:Math.min(100,v/top*100)}%"></i><span>${v===undefined?'Nothing heard':f2(v)}</span></span><span class="t${par&&v<=par?' made':''}">${v===undefined?'':par?(v<=par?'Made':'Late'):t.length+(t.length===1?' shot':' shots')}</span>${phase==='idle'?`<button data-i="${i}" aria-label="Remove rep ${i+1}">×</button>`:''}</li>`});
+  if(phase==='live'&&shots.length)big(f2(Math.max(0,shots[0]-start)));
+  const rows=reps.map((t,i)=>{const v=t[0];return`<li><span class="n">${i+1}</span><span class="s"><i style="width:${v===undefined?0:Math.min(100,v/top*100)}%"></i><span>${v===undefined?'Nothing heard':f2(v)}</span></span><span class="t${par&&v<=par?' made':''}">${v===undefined?'':par?(v<=par?'Made':'Late'):''}</span>${phase==='idle'?`<button data-i="${i}" aria-label="Remove rep ${i+1}">×</button>`:''}</li>`});
   $('list').innerHTML=(phase==='idle'?rows:rows.reverse()).join(''); if(phase!=='idle')$('list').scrollTop=0;
   $('re').hidden=true;
 }
@@ -358,42 +447,97 @@ const hush=()=>$('msg').hidden=true;
 $('go').onpointerdown=()=>{if(phase==='live'&&ctx){const c=cut=ctx.currentTime-.05;setTimeout(()=>{if(cut===c)cut=0},1500)}};
 $('go').onclick=()=>phase==='idle'?begin():finish();
 $('skip').onclick=()=>skipFn?.();
-$('mic').onclick=()=>{if(phase!=='idle')finish();else run++;closeAudio()};
+$('mic').onclick=async()=>{if(micOn){if(phase!=='idle')finish();else run++;cfg.mic=false;store('st.cfg',cfg);closeAudio()}else{const w=await micOnNow();if(w)say(w)}};
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b||!cur)return;if(cur.set){cur.set.splice(+b.dataset.i,1);if(!cur.set.some(t=>t.length)){hist=hist.filter(h=>h!==cur);cur=null;big('0.00')}save();draw();return}cur.t.splice(+b.dataset.i,1);if(!cur.t.length){hist=hist.filter(h=>h!==cur);cur=null;shots=[];big('0.00')}save();draw()};
 $('hist').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;gone=[i,hist[i]];hist.splice(i,1);save()};
 $('undo').onclick=()=>{if(!gone)return;hist.splice(gone[0],0,gone[1]);gone=null;save()};
-$('copy').onclick=async()=>{const t=hist.map(h=>new Date(h.d).toLocaleString()+(h.set?'\tdry reps '+h.set.length+(h.par?'\tpar '+f2(h.par):'')+'\ttimes '+h.set.map(t=>t.length?f2(t.at(-1)):'none').join(' '):'\ttotal '+f2(h.t.at(-1))+'\tfirst '+f2(h.t[0])+'\tsplits '+(stats(h.t).s.map(f2).join(' ')||'none'))).join('\n');
+$('copy').onclick=async()=>{const t=hist.map(h=>new Date(h.d).toLocaleString()+(h.set?'\tdry reps '+h.set.length+(h.par?'\tpar '+f2(h.par):'')+'\ttimes '+h.set.map(t=>t.length?f2(t[0]):'none').join(' '):'\ttotal '+f2(h.t.at(-1))+'\tfirst '+f2(h.t[0])+'\tsplits '+(stats(h.t).s.map(f2).join(' ')||'none'))).join('\n');
   try{await navigator.clipboard.writeText(t);$('copy').textContent='Copied'}catch{$('copy').textContent='Copy was blocked'}setTimeout(()=>$('copy').textContent='Copy all as text',1500)};
-for(const k of['mr','dl','par','vo','gap','reps','rs']){$(k).value=cfg[k];if($(k).value!==String(cfg[k])&&k!=='par')$(k).value=cfg[k]=k==='reps'?'1':'5';$(k).onchange=()=>{let v=$(k).value;if(k==='par'){v=+v>=.5?String(Math.min(120,+v)):'';$(k).value=v}cfg[k]=v;if(k==='par')$('par2').value=v;store('st.cfg',cfg);tell({gap:cfg.gap/1000})}}
+for(const k of['mr','dl','par','vo','gap','reps','rs','hd','am']){$(k).value=cfg[k];if($(k).value!==String(cfg[k])&&k!=='par')$(k).value=cfg[k]=k==='reps'?'1':k==='hd'?'0.5':k==='am'?'1':'5';$(k).onchange=()=>{let v=$(k).value;if(k==='par'){v=+v>=.5?String(Math.min(120,+v)):'';$(k).value=v}cfg[k]=v;if(k==='par')$('par2').value=v;store('st.cfg',cfg);tell(params())}}
 $('par2').value=cfg.par;$('par2').onchange=()=>{$('par').value=$('par2').value;$('par').onchange()};
-function showMode(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.mode));$('std').hidden=cfg.lv[cfg.mode]===undefined;$('plan').hidden=cfg.mode!=='dry'}
-$('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m||busy)return;cfg.mode=m;store('st.cfg',cfg);tell({thr:lin()});if(metering)closeAudio();rec=null;$('tT').textContent='';showMode();draw()};
-$('std').onclick=()=>{cfg.lv={...cfg.lv};delete cfg.lv[cfg.mode];store('st.cfg',cfg);tell({thr:lin()});$('tT').textContent='Back to the standard level.';showMode()};
+function showMode(){document.querySelectorAll('#modes button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.mode));document.querySelectorAll('.sens').forEach(e=>e.value=sens());$('plan').hidden=cfg.mode!=='dry'}
+$('modes').onclick=e=>{const m=e.target.closest('button')?.dataset.m;if(!m||busy)return;cfg.mode=m;store('st.cfg',cfg);tell(params());heardN=0;rec=null;ear();showMode();draw()};
 $('more').onclick=()=>recount(-1);$('less').onclick=()=>recount(1);
-/* One test shot: listen to the room, then set the level halfway below the shot. */
-let tst=null;
-function testOff(){metering=false;if(tst){clearTimeout(tst.end);tst=null}$('test').textContent='Set with a test shot'}
-function testHeard(p){
-  if(!tst)return;const t=performance.now()-tst.t0;
-  if(t<900)return; // the tap on the button
-  if(t<2000){tst.room=Math.max(tst.room,p);return}
-  if(!tst.go){tst.go=true;$('tT').textContent=cfg.mode==='live'?'Fire one shot now.':'Dry fire once now.'}
-  const need=Math.max(cfg.mode==='live'?.12:.012,Math.min(tst.room*3,cfg.mode==='live'?.6:.3));
-  if(!tst.hit){if(p>=need){tst.hit=t;tst.pk=p}return}
-  tst.pk=Math.max(tst.pk,p); if(t-tst.hit<300)return;
-  const pk=Math.min(1,tst.pk),room=tst.room;closeAudio();
-  const top=20*Math.log10(pk);setLevel(Math.min(top-1,Math.max(top-6,20*Math.log10(Math.max(room,1e-4))+4)));
-  $('tT').textContent='Set. '+(cfg.mode==='live'?'Live fire':'Dry fire')+' is matched to that shot.';
+function ear(){
+  const on=micOn&&ctx,run=on&&ctx.state==='running';
+  $('mic').textContent=on?'Mic on':'Mic off';$('mic').className=on?'':'off';$('micGo').hidden=!!on;$('earOn').hidden=!on;
+  $('earT').textContent=!on?'Microphone is off':run?'Listening':'Tap the screen to start listening';
+  document.querySelectorAll('.heard').forEach(e=>e.textContent=on&&run?(heardN?'Heard '+heardN:isDry()?'Snap to test':'Clap to test'):'');
+  $('hN').textContent=heardN;$('mB').textContent=on?'Turn off':'Turn on';$('mB').className=on?'':'pri';
+  $('mS').textContent=!on?'Off':run?'On and listening':'Paused. Tap the screen.';
 }
-$('snd').onclick=async()=>{const f=wav();
-  if(navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f]})}catch{}return}
-  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)};
-$('test').onclick=async()=>{if(metering){closeAudio();$('tT').textContent='';return}
-  if(busy||phase!=='idle')return;busy=true;
-  try{await openMic();metering=true;$('test').textContent='Cancel';$('tT').textContent='Listening to the room. Stay quiet.';
-    tst={t0:performance.now(),room:0,end:setTimeout(()=>{if(metering){closeAudio();$('tT').textContent='No shot heard. Move the phone closer and try again.'}},25000)}}
-  catch(e){$('tT').textContent=await micHelp(e)}finally{busy=false}};
-document.addEventListener('visibilitychange',()=>{if(document.hidden){if(phase!=='idle')finish();else run++;closeAudio()}});
+const micOnNow=async()=>{hush();try{await openMic()}catch(e){ear();return micHelp(e)}};
+$('micGo').onclick=async()=>{const w=await micOnNow();if(w)say(w)};
+document.querySelectorAll('.sens').forEach(e=>e.oninput=()=>{setSens(+e.value);heardN=0;ear()});
+addEventListener('pointerdown',()=>{if(ctx&&ctx.state!=='running')ctx.resume().then(()=>{openedAt=performance.now();ear()}).catch(()=>{})},true);
+/* ---- first open ---- */
+const home=navigator.standalone===true||matchMedia('(display-mode: standalone)').matches, iOS=/iP(hone|ad|od)/.test(navigator.userAgent);
+const page=n=>{for(const i of[1,2,3])$('h'+i).hidden=i!==n;$('hello').scrollTop=0};
+/* ---- settings ---- */
+const VERSION='3.0', THEMES=[['blackout','Blackout','#000000'],['light','Light','#ffffff'],['topo','Topographic','#000000'],['night','Night','#000000'],['woodland','Woodland','#12150d'],['transitional','Transitional','#1b1d14'],['arid','Arid','#221c13'],['digital','Digital','#10170e'],['tiger','Tiger Stripe','#14140c'],['fleck','Fleck','#11150d'],['alpine','Alpine','#f6f8f9']];
+function theme(id){
+  const t=THEMES.find(x=>x[0]===id)||THEMES[0];cfg.theme=t[0];store('st.cfg',cfg);
+  if(t[0]==='blackout')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=t[0];
+  document.querySelector('meta[name=theme-color]').content=t[2];
+  document.querySelectorAll('#th button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t[0]));
+}
+$('th').innerHTML=THEMES.map(([i,n])=>`<button data-t="${i}"><i style="background-image:${i==='blackout'?'linear-gradient(135deg,#0a0a0a 60%,#e10600 60%)':i==='light'?'linear-gradient(135deg,#f1f1f1 60%,#d40000 60%)':`url(themes/${i}.webp)`}"></i>${n}</button>`).join('');
+$('th').onclick=e=>{const b=e.target.closest('button');if(b)theme(b.dataset.t)};theme(cfg.theme);
+$('ver').textContent='Split Second '+VERSION;
+const sheet=v=>{$('sheet').hidden=!v;document.documentElement.style.overflow=v?'hidden':'';if(v){$('sheet').scrollTop=0;ear()}};
+$('menu').onclick=()=>{if(phase==='idle'&&!busy)sheet(true)};$('done').onclick=()=>sheet(false);
+$('mB').onclick=()=>$('mic').onclick().then?.(()=>{const m=$('msg');if(!m.hidden)$('chkT').textContent=m.firstChild.textContent});
+$('fix').onclick=async()=>{$('chkT').textContent='Restarting the microphone.';fixes=0;try{await openMic(true);await wait(1700);$('chkT').textContent=gotSound&&alive()?'Restarted. Snap your fingers to test it.':'Still no sound. Close the app fully, open it again and tap Allow.'}catch(e){closeAudio();$('chkT').textContent=await micHelp(e)}};
+let report='';
+$('chk').onclick=async()=>{
+  if(phase!=='idle'||busy)return;const L=[],go=$('chk');go.disabled=true;$('chkL').innerHTML='';$('rep').hidden=true;
+  const add=(ok,n,tip='')=>{L.push([ok,n,tip]);const l=document.createElement('li'),b=document.createElement('b'),d=document.createElement('span'),t=document.createElement('small');l.className=ok?'':'no';b.textContent=ok?'✓':'✕';d.textContent=n;t.textContent=ok?'':tip;d.append(t);l.append(b,d);$('chkL').append(l);return ok};
+  const until=(f,ms)=>new Promise(r=>{const e=performance.now()+ms,k=setInterval(()=>{const v=f();if(v||performance.now()>e){clearInterval(k);r(v)}},50)});
+  let delay=null;
+  try{
+    $('chkT').textContent='Checking the microphone.';
+    let e0=null;try{await openMic()}catch(e){e0=e;closeAudio()}
+    if(add(!e0,'Microphone allowed',e0?await micHelp(e0):'')){
+      add(await until(()=>ctx&&ctx.state==='running',1500),'Sound is running','Tap anywhere on the screen, then check again. If a call is active, end it.');
+      await wait(1700);
+      if(!gotSound||!alive()){await repair();await until(()=>gotSound,2500)}
+      if(add(gotSound&&alive(),'Microphone is sending sound','Your iPhone turned on the microphone but it is silent. Close the app fully, open it again and tap Allow.')){
+        $('chkT').textContent='Listening for the beep.';
+        let h=null;onBeep=t=>h=t;const t=ctx.currentTime+.4;beep(t);tell({...params(),mode:'live',t0:t,dur:BEEP});
+        await until(()=>h,1600);onBeep=null;tell({mode:'check'});if(h)delay=Math.round((h-t)*1000);
+        add(h,'Microphone can hear the beep','Turn the volume all the way up and turn off Bluetooth. The timer still works, but your first time may be a little off.');
+        let sn=0;onSnap=()=>sn=1;$('chkT').textContent='Snap your fingers now.';await wait(200);
+        add(await until(()=>sn,8000),(isDry()?'Dry':'Live')+' fire heard your snap',isDry()?'Slide Sensitivity toward More on the main screen and check again.':'Live fire is set for gunshots, so a snap is often too quiet. Switch to Dry fire to test with a snap.');onSnap=null;
+      }
+    }
+    let sv=false;try{localStorage.setItem('st.t','1');sv=localStorage.getItem('st.t')==='1';localStorage.removeItem('st.t')}catch{}
+    add(sv,'Strings can be saved','This phone is blocking storage. Turn off Private Browsing.');
+    let off=false;try{off=!!(await caches.match(new URL('index.html',location.href)))}catch{}
+    add(off,'Works without a signal','Open the app once more with a signal so it can finish saving itself.');
+    add(home,'Opened from the Home Screen','You are using it in the browser, which is fine. Add it to your Home Screen for full screen.');
+  }catch(e){add(false,'The check stopped early',String(e&&e.message||e))}
+  onBeep=onSnap=null;go.disabled=false;
+  const bad=L.filter(x=>!x[0]).length;$('chkT').textContent=bad?bad+(bad===1?' thing needs':' things need')+' attention.':'Everything works.';
+  report=['Split Second '+VERSION,new Date().toLocaleString(),navigator.userAgent,'home screen '+home+', mode '+cfg.mode+', sensitivity '+sens()+', holster delay '+cfg.hd+', echo guard '+cfg.gap,'sample rate '+(ctx?ctx.sampleRate:'none')+', beep delay '+delay+' ms, engine '+(node?node.port?'worklet':'fallback':'none'),...L.map(x=>(x[0]?'OK   ':'FAIL ')+x[1]),...errs.slice(-5).map(x=>'error '+x)].join('\n');
+  $('rep').hidden=false;
+};
+$('rep').onclick=async()=>{if(navigator.share){try{await navigator.share({text:report})}catch{}return}try{await navigator.clipboard.writeText(report);$('rep').textContent='Copied'}catch{$('rep').textContent='Copy was blocked'}setTimeout(()=>$('rep').textContent='Send the report',1500)};
+const twice=(id,label,fn)=>{let t=0;$(id).onclick=()=>{if(t){clearTimeout(t);t=0;$(id).textContent=label;fn();return}$(id).textContent='Tap again to confirm';t=setTimeout(()=>{t=0;$(id).textContent=label},3500)}};
+twice('wipe','Delete all strings',()=>{hist=[];cur=null;gone=null;rec=null;shots=[];$('state').textContent='Press start';big('0.00');save();draw()});
+twice('reset','Reset settings',()=>{try{localStorage.removeItem('st.cfg')}catch{}location.reload()});
+const oops=m=>{errs.push(String(m).slice(0,160));if(phase!=='idle')finish();say('Something went wrong. Open Settings and tap Check everything.')};
+addEventListener('error',e=>{if(e.message)oops(e.message)});addEventListener('unhandledrejection',e=>{const n=e.reason&&e.reason.name;if(n!=='AbortError'&&n!=='NotAllowedError')oops(e.reason&&e.reason.message||e.reason)});
+function welcome(){sheet(false);cfg.mode='dry';showMode();draw();$('hello').hidden=false;$('hErr').textContent='';page(home||framed?2:1);
+  $('hWhy').textContent=home?'Tap Allow when your iPhone asks. It asks each time you open the app. Apple gives Home Screen apps no setting to turn that off, but one tap keeps it on the whole time the app is open.':'Tap Allow when your phone asks. To stop Safari asking again, tap the menu button in the address bar, open Website Settings and set Microphone to Allow.'}
+$('hSkip').onclick=()=>page(2);
+$('hMic').onclick=async()=>{$('hErr').textContent='';$('hMic').disabled=true;const w=await micOnNow();$('hMic').disabled=false;if(w)$('hErr').textContent=w;else{heardN=0;ear();page(3)}};
+$('hDone').onclick=()=>{$('hello').hidden=true;store('st.hi',1);heardN=0;ear();scrollTo(0,0)};
+$('again').onclick=()=>welcome();
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){if(phase!=='idle')finish();else run++}
+  else if(micOn&&ctx){wake().then(()=>{openedAt=performance.now();ear()})} // the regular check repairs the microphone if it did not come back
+});
+if(!store('st.hi'))setTimeout(welcome);else if(home&&cfg.mic&&cfg.am==='1')openMic().catch(()=>closeAudio()); // already set up: ask right away, so it is on as soon as the app opens
 setPhase('idle','Press start');showMode();drawHist();
 document.documentElement.classList.toggle('framed',framed);$('inst').hidden=$('shareRow').hidden=framed;
 $('share').onclick=async()=>{const url=location.href.split(/[?#]/)[0];
